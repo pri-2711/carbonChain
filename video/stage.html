@@ -22,7 +22,7 @@
 <body>
 <script>
 "use strict";
-const DURATION = 88;
+const DURATION = 75;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (v) => 1 - Math.pow(1 - clamp(v), 3);
 const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
@@ -271,25 +271,9 @@ const tag = (text, colour, ink = "#fff") => `<span class="pill" style="backgroun
   counter(s, total.children[1].children[1], 34.9, 3.3, 1.0);
 }
 
-/* ---------- 6. Forecast, 65-78 s ---------- */
+/* ---------- 6. Closing, 65-75 s ---------- */
 {
-  const s = scene(65, 78);
-  enter(s, el(s.root, "left:72px;top:190px", '<div class="kicker">Looking ahead</div>'), 0.2);
-  enter(s, el(s.root, "left:72px;top:240px;width:600px", '<h2 style="font-size:56px">Tree growth forecast</h2>'), 0.4);
-  enter(s, el(s.root, "left:72px;top:420px;width:580px;font-size:40px;line-height:1.45;color:#286B4B;font-weight:600", "Building a more informed path towards long-term carbon reduction."), 1.2);
-  const pending = el(s.root, "left:72px;top:660px;width:580px;padding:30px 34px;border-radius:24px;background:#FFF6DB;border:2px solid #E8CF7A;color:#5C4A0E;font-size:27px;line-height:1.5",
-    "<b>Verified tree-growth data is pending.</b><br>No tree growth or Net Zero year is predicted until it is supplied.");
-  enter(s, pending, 3.0);
-  const frame = el(s.root, "left:720px;top:50px;width:1128px;height:980px;overflow:hidden", "", "abs card");
-  enter(s, frame, 0.3, { dx: 80, dy: 0 });
-  const page = el(frame, "left:0;top:0;width:1128px", shot("forecast"));
-  const travel = 1128 * (2524 / 1656) - 980;
-  s.anim.push((t) => { page.style.transform = `translateY(${-travel * smooth((t - 3.2) / 7.6)}px)`; });
-}
-
-/* ---------- 7. Closing, 78-88 s ---------- */
-{
-  const s = scene(78, DURATION);
+  const s = scene(65, DURATION);
   const earth = el(s.root, "left:0;bottom:0;transform-origin:50% 100%;width:1920px;height:560px", img("assets/earth.svg", "shot", "height:560px"));
   s.anim.push((t) => { earth.style.transform = `translateY(${90 * (1 - ease(t / 2))}px) scale(${1 + 0.03 * (t / 10)})`; });
   el(s.root, "left:0;right:0;top:480px;height:180px;background:linear-gradient(#F4F7F2,rgba(244,247,242,0))");

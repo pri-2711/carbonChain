@@ -1,6 +1,6 @@
 # Carbon Chain
 
-A carbon footprint transparency web app for one household (university project). It calculates a two-month carbon balance, suggests three ways to reach Net Zero, and has a tree-growth forecast that is waiting for verified growth data.
+A carbon footprint transparency web app for one household (university project). It calculates a two-month carbon balance and suggests three ways to reach Net Zero.
 
 ## Setup
 
@@ -25,11 +25,10 @@ npm run test:api    # API and database; start the server first
 | Endpoint | Purpose |
 |---|---|
 | `POST /api/calculate` | Footprint, result state and recommendations |
-| `POST /api/forecast` | Year-by-year forecast |
 
 ## Documentation
 
 - [Technical documentation](docs/TECHNICAL.md): architecture, database, methods, formulas, security and troubleshooting
-- [Mobile developer integration guide](docs/TECHNICAL.md#10-mobile-application-integration-guide)
+- [Mobile developer integration guide](docs/TECHNICAL.md#9-mobile-application-integration-guide)
 - [API reference](docs/TECHNICAL.md#5-complete-api-reference)
 - [Demo video](video/README.md)

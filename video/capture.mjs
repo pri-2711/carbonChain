@@ -74,7 +74,7 @@ for (let i = 0; i < steps.length; i++) {
 }
 await shot("review");
 
-// 5. Results, strategies and forecast.
+// 5. Results and strategies.
 await size(1440, 900, 2);
 await click("Calculate My Carbon Footprint");
 await sleep(3500);
@@ -86,9 +86,5 @@ await shot("results-breakdown", await box(`${heading("Where your emissions")}.cl
 await shot("strategy-solar", await box(`${heading("Solar Only")}.closest('article')`));
 await shot("strategy-trees", await box(`${heading("Trees Only")}.closest('article')`));
 await shot("strategy-combined", await box(`${heading("Solar + Trees")}.closest('article')`));
-await b.js("document.getElementById('seedlings').focus(); 1");
-await b.send("Input.insertText", { text: "100" });
-await blur(); await sleep(1500);
-await shot("forecast", await box("document.querySelector('[aria-labelledby=forecast-title]')"));
 await b.close();
 console.log("captured");

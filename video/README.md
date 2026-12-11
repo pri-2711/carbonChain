@@ -1,6 +1,6 @@
 # Carbon Chain demo video
 
-Final video: `out/carbon-chain-demo.mp4` (1920×1080, 30 fps, 88 seconds, H.264 with AAC audio).
+Final video: `out/carbon-chain-demo.mp4` (1920×1080, 30 fps, 75 seconds, H.264 with AAC audio).
 
 ## Method
 
@@ -33,8 +33,7 @@ Capturing is needed only when the application changes. Editing text or timing ne
 | 16–30 | Calculator, filled in step by step |
 | 30–45 | Results, breakdown and net debit |
 | 45–65 | Three strategies |
-| 65–78 | Tree growth forecast (data pending) |
-| 78–88 | Closing |
+| 65–75 | Closing |
 
 ## Demonstration data
 

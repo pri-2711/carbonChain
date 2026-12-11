@@ -1,4 +1,3 @@
-import ForecastSection from "@/components/forecast/ForecastSection";
 import Icon from "@/components/Icon";
 import Methodology from "./Methodology";
 import NetHero from "./NetHero";
@@ -69,7 +68,6 @@ export default function Results({ result, onEdit, onRestart }) {
           <Totals result={result} />
           <Breakdown sources={result.sources} />
           {status !== "zero-reported" && <Recommendations result={result} />}
-          {status === "debit" && <ForecastSection debit={result.net} />}
         </>
       )}
 

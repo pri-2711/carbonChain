@@ -3,7 +3,7 @@ import wave
 from pathlib import Path
 import numpy as np
 
-RATE, LENGTH = 48000, 88.0
+RATE, LENGTH = 48000, 75.0
 BPM = 84
 BEAT = 60 / BPM
 rng = np.random.default_rng(7)
@@ -44,19 +44,19 @@ for n in range(int(np.ceil(LENGTH / (2 * bar)))):
     add(start, pad(chord[0] - 12, 2 * bar + 0.8), gain=0.07)
     for step in range(16):
         at = start + step * BEAT / 2
-        if 8 <= at < 80:  # arpeggio joins after the introduction
+        if 8 <= at < 67:  # arpeggio joins after the introduction
             add(at, pluck(chord[PATTERN[step % 8]] + 12), pan=0.35 * (-1) ** step, gain=0.07 if step % 4 == 0 else 0.045)
     for beat in range(8):
         at = start + beat * BEAT
-        if 16 <= at < 78 and beat % 2 == 0:
+        if 16 <= at < 65 and beat % 2 == 0:
             add(at, kick(), gain=0.16)
-        if 30 <= at < 78:
+        if 30 <= at < 65:
             hat = rng.standard_normal(int(RATE * 0.05))
             hat = np.diff(hat, prepend=0) * np.exp(-np.arange(len(hat)) / (RATE * 0.008))
             add(at + BEAT / 2, hat, pan=0.2, gain=0.012)
 
 # A short bell at each scene change.
-for at in (0.4, 8, 16, 30, 45, 65, 78):
+for at in (0.4, 8, 16, 30, 45, 65):
     for note, delay in ((84, 0), (91, 0.12)):
         add(at + delay, pluck(note), gain=0.05)
 

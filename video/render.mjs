@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { launch } from "./cdp.mjs";
 
 const DIR = fileURLToPath(new URL(".", import.meta.url));
-const FPS = 30, DURATION = 88;
+const FPS = 30, DURATION = 75;
 const stills = process.argv[2] === "--stills" ? process.argv[3].split(",").map(Number) : null;
 
 const b = await launch(9412);
