@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carbon Chain demo video stage</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root { --forest:#173D32; --primary:#286B4B; --leaf:#8BBF63; --bg:#F4F7F2; --surface:#fff; --text:#242D29; --muted:#55635C; --tint:#EAF3E3; --sun:#D8A92B; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:Inter,sans-serif; font-variant-numeric:tabular-nums; }
+  .scene, .abs { position:absolute; }
+  .scene { inset:0; overflow:hidden; background:var(--bg); }
+  h1,h2,h3,.head { font-family:Manrope,sans-serif; font-weight:800; color:var(--forest); letter-spacing:-0.025em; line-height:1.1; }
+  .center { left:0; right:0; text-align:center; }
+  .card { background:var(--surface); border-radius:32px; box-shadow:0 24px 60px rgba(23,61,50,.12); }
+  .shot { display:block; width:100%; }
+  .kicker { font-size:24px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:.14em; }
+  .pill { display:inline-block; border-radius:999px; padding:12px 28px; font-weight:700; font-size:24px; }
+  .period { right:72px; top:56px; background:var(--forest); color:#fff; font-size:22px; }
+</style>
+</head>
+<body>
+<script>
+"use strict";
+const DURATION = 88;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (v) => 1 - Math.pow(1 - clamp(v), 3);
+const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+const updates = [];   // functions of local scene time
+const scenes = [];
+
+function el(parent, css = "", html = "", cls = "abs") {
+  const e = document.createElement("div");
+  e.className = cls;
+  e.style.cssText = css;
+  e.innerHTML = html;
+  parent.appendChild(e);
+  return e;
+}
+const img = (src, cls = "shot", css = "") => `<img src="${src}" class="${cls}" style="${css}">`;
+const shot = (name) => img(`assets/shots/${name}.png`);
+
+// Fade and rise in at `at` seconds (scene time), optionally leave at `out`.
+function enter(scene, node, at, { dx = 0, dy = 36, scale = 0, out = null, dur = 0.7 } = {}) {
+  scene.anim.push((t) => {
+    const p = ease((t - at) / dur);
+    const q = out === null ? 0 : smooth((t - out) / 0.4);
+    node.style.opacity = p * (1 - q);
+    node.style.transform = `translate(${dx * (1 - p)}px, ${dy * (1 - p)}px) scale(${1 - scale * (1 - p)})`;
+  });
+  return node;
+}
+
+function scene(start, end) {
+  const root = el(document.body, "", "", "scene");
+  const s = { start, end, root, anim: [] };
+  scenes.push(s);
+  return s;
+}
+
+function counter(s, node, to, at, dur = 1.4, decimals = 2) {
+  s.anim.push((t) => {
+    node.textContent = (to * ease((t - at) / dur)).toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  });
+}
+
+const ICONS = {
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  flame: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 1-2 2-5 1-9z"/>',
+  car: '<path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M3 12h18M6 16v3M18 16v3"/><path d="M7 14h1M16 14h1"/>',
+  home: '<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>',
+};
+const icon = (name, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#286B4B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+
+/* ---------- 1. Introduction, 0-8 s ---------- */
+{
+  const s = scene(0, 8);
+  const earth = el(s.root, "left:0;bottom:0;transform-origin:50% 100%;width:1920px;height:620px", img("assets/earth.svg", "shot", "height:620px"));
+  s.anim.push((t) => { earth.style.transform = `translateY(${120 * (1 - ease(t / 2.4))}px) scale(${1 + 0.04 * (t / 8)})`; });
+  el(s.root, "left:0;right:0;top:420px;height:200px;background:linear-gradient(#F4F7F2,rgba(244,247,242,0))");
+  const logo = el(s.root, "left:0;right:0;top:92px;display:flex;justify-content:center;align-items:center;gap:30px",
+    img("assets/logo.svg", "", "width:132px;height:132px") + '<h1 style="font-size:112px">Carbon Chain</h1>');
+  enter(s, logo, 0.4, { scale: 0.08 });
+  enter(s, el(s.root, "top:278px", '<h2 style="font-size:48px;color:#286B4B;font-weight:700">Understand Your Carbon Footprint.</h2>', "abs center"), 1.8);
+  enter(s, el(s.root, "top:350px", '<h2 style="font-size:48px;color:#173D32">Plan Your Path to Net Zero.</h2>', "abs center"), 3.0);
+}
+
+/* ---------- 2. The problem, 8-16 s ---------- */
+{
+  const s = scene(8, 16);
+  for (let i = 0; i < 22; i++) {
+    const x = (i * 337) % 1880, base = (i * 191) % 1080, r = 26 + ((i * 47) % 54);
+    const dot = el(s.root, `left:${x}px;top:0;width:${r}px;height:${r}px;border-radius:50%;background:#8BBF63;opacity:.16`);
+    s.anim.push((t) => { dot.style.transform = `translateY(${((base - t * (22 + (i % 5) * 9)) % 1180 + 1180) % 1180 - 60}px)`; });
+  }
+  enter(s, el(s.root, "top:150px", '<div class="kicker">The problem</div>', "abs center"), 0.2);
+  enter(s, el(s.root, "top:210px", '<h2 style="font-size:70px">Everyday choices contribute<br>to our carbon footprint.</h2>', "abs center"), 0.5);
+  [["bolt", "Electricity consumption"], ["flame", "Cooking fuel"], ["car", "Transportation"], ["home", "Household energy use"]].forEach(([name, label], i) => {
+    const card = el(s.root, `left:${150 + i * 415}px;top:520px;width:375px;height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:30px;text-align:center`,
+      `<div style="width:170px;height:170px;border-radius:48px;background:#EAF3E3;display:flex;align-items:center;justify-content:center">${icon(name, 100)}</div><div class="head" style="font-size:32px">${label}</div>`, "abs card");
+    enter(s, card, 1.5 + i * 0.55, { dy: 90 });
+  });
+}
+
+/* ---------- 3. The calculator, 16-30 s ---------- */
+{
+  const s = scene(16, 30);
+  const titles = ["Grid electricity", "Solar energy", "Kitchen usage", "Vehicle usage", "Tree count", "Review"];
+  enter(s, el(s.root, "left:72px;top:46px", '<h2 style="font-size:52px">Calculate your footprint</h2>'), 0.1);
+  const chips = el(s.root, "left:72px;top:122px;display:flex;gap:12px");
+  const chip = titles.map((title) => el(chips, "font-size:22px;padding:9px 22px;transition:none", title, "pill"));
+  const frame = el(s.root, "left:264px;top:190px;width:1392px;height:870px;overflow:hidden", "", "abs card");
+  enter(s, frame, 0.15, { dy: 60 });
+  // Frames recorded from the app, grouped by step.
+  const FRAMES = [5, 6, 7, 4, 4];
+  const STARTS = [0.6, 3.1, 5.7, 8.2, 10.2, 12.2, 14];
+  const groups = FRAMES.map((n, step) => Array.from({ length: n }, (_, i) => `calc-${step + 1}-${String(i).padStart(2, "0")}`));
+  groups.push(["review"]);
+  const layers = groups.map((names) => {
+    const layer = el(frame, "left:-150px;top:0;width:1684px");
+    layer.images = names.map((name) => { const d = el(layer, "left:0;top:0;width:1684px", shot(name)); return d; });
+    return layer;
+  });
+  s.anim.push((t) => {
+    let current = 0;
+    for (let i = 0; i < layers.length; i++) if (t >= STARTS[i]) current = i;
+    layers.forEach((layer, i) => {
+      const p = smooth((t - STARTS[i]) / 0.22);
+      layer.style.opacity = i === 0 ? 1 : p;
+      layer.style.transform = `translateX(${i === 0 ? 0 : 50 * (1 - p)}px)`;
+      layer.style.visibility = i > current || i < current - 1 ? "hidden" : "visible";
+      const span = STARTS[i + 1] - STARTS[i];
+      const k = Math.round(clamp((t - STARTS[i] - 0.35) / (span * 0.62)) * (layer.images.length - 1));
+      layer.images.forEach((d, j) => { d.style.visibility = j === k ? "inherit" : "hidden"; });
+    });
+    chip.forEach((c, i) => {
+      c.style.background = i === current ? "#173D32" : i < current ? "#286B4B" : "#fff";
+      c.style.color = i <= current ? "#fff" : "#55635C";
+    });
+  });
+}
+
+/* ---------- 4a. Results as the app shows them, 30-35.5 s ---------- */
+{
+  const s = scene(30, 35.5);
+  s.root.style.background = "#EEF4EA";
+  enter(s, el(s.root, "left:72px;top:46px", '<h2 style="font-size:52px">Your carbon balance</h2>'), 0.1);
+  enter(s, el(s.root, "", "Reporting period: two months", "abs pill period"), 0.3);
+  enter(s, el(s.root, "left:300px;top:150px;width:1320px;filter:drop-shadow(0 24px 40px rgba(23,61,50,.18))", shot("results-hero")), 0.3, { dy: 50 });
+  enter(s, el(s.root, "left:410px;top:580px;width:1100px", shot("results-totals")), 1.7, { dy: 60 });
+}
+
+/* ---------- 4b. Animated breakdown and equation, 35.5-45 s ---------- */
+{
+  const s = scene(35.5, 45);
+  enter(s, el(s.root, "left:72px;top:46px", '<h2 style="font-size:52px">Where the emissions come from</h2>'), 0);
+  enter(s, el(s.root, "", "Reporting period: two months", "abs pill period"), 0);
+  const panel = el(s.root, "left:72px;top:150px;width:1060px;height:630px;padding:34px 44px", '<div style="font-size:23px;color:#55635C">kg CO₂e / 2 months</div>', "abs card");
+  enter(s, panel, 0.1);
+  [["Electricity", 816], ["PNG", 225.6], ["Petrol", 34.5], ["Firewood", 21], ["LPG", 0], ["Diesel", 0], ["CNG", 0]].forEach(([label, value], i) => {
+    const row = el(panel, `left:44px;top:${88 + i * 75}px;width:972px;height:52px;display:flex;align-items:center;gap:24px`,
+      `<div style="width:170px;font-size:28px;font-weight:600">${label}</div>
+       <div style="flex:1;height:26px;border-radius:13px;background:#EAF0EA;overflow:hidden"><div style="height:100%;width:0;border-radius:13px;background:#286B4B"></div></div>
+       <div style="width:150px;text-align:right;font-size:30px;font-weight:700;color:#173D32"></div>`);
+    const bar = row.children[1].firstElementChild;
+    s.anim.push((t) => { bar.style.width = `${(value / 816) * 100 * ease((t - 0.4 - i * 0.12) / 1.3)}%`; });
+    counter(s, row.children[2], value, 0.4 + i * 0.12, 1.3);
+  });
+
+  const side = el(s.root, "left:1172px;top:150px;width:676px;height:630px;padding:38px 44px", '<h3 style="font-size:34px">Existing offsets</h3>', "abs card");
+  enter(s, side, 1.4, { dx: 60, dy: 0 });
+  [["Solar", 122.4, "#D8A92B", 130], ["Trees", 60, "#8BBF63", 262], ["Total sequestration", 182.4, "#286B4B", 424]].forEach(([label, value, colour, y], i) => {
+    const row = el(side, `left:44px;top:${y}px;width:588px`,
+      `<div style="font-size:26px;color:#55635C;display:flex;align-items:center;gap:14px"><span style="width:20px;height:20px;border-radius:6px;background:${colour}"></span>${label}</div>
+       <div class="head" style="font-size:${i === 2 ? 76 : 58}px;margin-top:6px"><span></span> <span style="font-size:26px;font-weight:600;color:#55635C;letter-spacing:0">kg CO₂e</span></div>`);
+    counter(s, row.querySelector(".head span"), value, 1.8 + i * 0.4);
+    enter(s, row, 1.7 + i * 0.4, { dy: 24 });
+  });
+  enter(s, el(side, "left:44px;top:394px;width:588px;height:2px;background:#D8E5D6"), 2.4, { dy: 0 });
+
+  const eq = el(s.root, "left:72px;top:815px;width:1776px;height:215px;background:#173D32;border-radius:32px;color:#fff;display:flex;align-items:center;justify-content:center;gap:44px");
+  enter(s, eq, 3.4, { dy: 70 });
+  const part = (label, size, colour = "#fff") => {
+    const box = el(eq, "text-align:center", `<div style="font-size:23px;color:#CFE6BE;margin-bottom:8px">${label}</div><div class="head" style="font-size:${size}px;color:${colour}"></div>`, "");
+    return box;
+  };
+  const sign = (text) => el(eq, "font-size:60px;color:#8BBF63;margin-top:34px", text, "");
+  const gross = part("Gross emissions", 68), minus = sign("−"), offsets = part("Total sequestration", 68), equals = sign("="),
+    net = part("Net Carbon Debit (kg CO₂e)", 104, "#8BBF63");
+  counter(s, gross.lastElementChild, 1097.1, 3.7, 1.1);
+  counter(s, offsets.lastElementChild, 182.4, 4.5, 1.0);
+  counter(s, net.lastElementChild, 914.7, 5.5, 1.5);
+  enter(s, gross, 3.7); enter(s, minus, 4.3); enter(s, offsets, 4.5); enter(s, equals, 5.2); enter(s, net, 5.5, { scale: 0.2 });
+  const ring = el(eq, "width:170px;height:170px;position:relative;margin-left:24px",
+    `<svg width="170" height="170" viewBox="0 0 190 190"><circle cx="95" cy="95" r="80" fill="none" stroke="#2E5A4B" stroke-width="18"/><circle cx="95" cy="95" r="80" fill="none" stroke="#8BBF63" stroke-width="18" stroke-linecap="round" transform="rotate(-90 95 95)"/></svg>
+     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font-size:42px"></b><span style="font-size:15px;color:#CFE6BE">toward Net Zero</span></div>`, "");
+  enter(s, ring, 6.4);
+  const arc = ring.querySelectorAll("circle")[1], pct = ring.querySelector("b"), around = 2 * Math.PI * 80;
+  s.anim.push((t) => {
+    const p = ease((t - 6.6) / 1.4);
+    arc.setAttribute("stroke-dasharray", `${(182.4 / 1097.1) * around * p} ${around}`);
+    arc.style.opacity = p > 0 ? 1 : 0;
+    pct.textContent = `${Math.floor(16 * p + 0.001)}%`;
+  });
+}
+
+/* ---------- 5. Three strategies, 45-65 s ---------- */
+const DISCLAIMER = "Tree estimates use the established-tree assumption of 5 kg CO₂e per tree per two months. They do not predict seedling growth.";
+function strategyScene(start, end, title, subtitle) {
+  const s = scene(start, end);
+  enter(s, el(s.root, "left:72px;top:42px", `<h2 style="font-size:52px">${title}</h2>`), 0);
+  enter(s, el(s.root, "left:72px;top:112px;font-size:27px;color:#55635C", subtitle), 0.1);
+  enter(s, el(s.root, "", "Reporting period: two months", "abs pill period"), 0);
+  el(s.root, "bottom:22px;font-size:22px;color:#55635C", DISCLAIMER, "abs center");
+  return s;
+}
+function fact(s, parent, at, x, y, width, value, label, accent, size = 70) {
+  const box = el(parent, `left:${x}px;top:${y}px;width:${width}px;border-left:8px solid ${accent};padding-left:24px`,
+    `<div class="head" style="font-size:${size}px">${value}</div><div style="font-size:25px;color:#55635C;margin-top:4px">${label}</div>`);
+  enter(s, box, at, { dx: 40, dy: 0 });
+}
+const tag = (text, colour, ink = "#fff") => `<span class="pill" style="background:${colour};color:${ink}">${text}</span>`;
+{
+  const s = strategyScene(45, 50, "Three paths to Net Zero", "Three alternatives. Each one covers the remaining debit of 914.70 kg CO₂e.");
+  [["1 · Solar Only", "#D8A92B", "#2b2200", "strategy-solar", "3.75 kWp"], ["2 · Trees Only", "#8BBF63", "#10291F", "strategy-trees", "183 trees"],
+   ["3 · Solar + Trees (50:50)", "#173D32", "#fff", null, "2.00 kWp + 92 trees"]].forEach(([name, colour, ink, picture, headline], i) => {
+    const crop = (name, height, offset) => `<div style="height:${height}px;overflow:hidden"><img src="assets/shots/${name}.png" style="display:block;width:100%;margin-top:${offset}px"></div>`;
+    const art = picture ? crop(picture, 214, 0) : crop("strategy-solar", 107, -78) + crop("strategy-trees", 107, -62);
+    const card = el(s.root, `left:${72 + i * 604}px;top:226px;width:568px;height:700px;overflow:hidden;border-top:14px solid ${colour}`,
+      `${art}<div style="position:absolute;left:0;right:0;top:300px;text-align:center">${tag(name, colour, ink)}<div class="head" style="font-size:${i === 2 ? 50 : 76}px;margin-top:70px">${headline}</div><div style="font-size:30px;color:#55635C;margin-top:24px">${["Solar panels", "Tree plantation", "Half solar, half trees"][i]}</div></div>`, "abs card");
+    enter(s, card, 0.5 + i * 0.5, { dy: 90 });
+  });
+}
+{
+  const s = strategyScene(50, 54.5, "Strategy 1: Solar Only", "Cover the whole debit with solar panels.");
+  enter(s, el(s.root, "left:150px;top:180px;width:577px;filter:drop-shadow(0 24px 40px rgba(23,61,50,.16))", shot("strategy-solar")), 0.1, { dx: -60, dy: 0 });
+  enter(s, el(s.root, "left:900px;top:220px", tag("100% solar", "#D8A92B", "#2b2200")), 0.3);
+  fact(s, s.root, 0.5, 900, 330, 420, "3.74 kWp", "required capacity", "#D8A92B");
+  fact(s, s.root, 0.8, 1380, 330, 460, "15 × 250 Wp", "solar panels", "#D8A92B");
+  fact(s, s.root, 1.1, 900, 520, 420, "3.75 kWp", "actual installed capacity", "#D8A92B");
+  fact(s, s.root, 1.4, 900, 730, 900, "918.00", "estimated offset, kg CO₂e / 2 months", "#D8A92B", 128);
+}
+{
+  const s = strategyScene(54.5, 58.7, "Strategy 2: Trees Only", "Cover the whole debit by planting trees.");
+  enter(s, el(s.root, "left:150px;top:180px;width:577px;filter:drop-shadow(0 24px 40px rgba(23,61,50,.16))", shot("strategy-trees")), 0.1, { dx: -60, dy: 0 });
+  enter(s, el(s.root, "left:900px;top:220px", tag("100% trees", "#8BBF63", "#10291F")), 0.3);
+  fact(s, s.root, 0.5, 900, 330, 800, "183", "trees", "#8BBF63", 150);
+  fact(s, s.root, 0.9, 900, 580, 900, "915.00", "estimated sequestration, kg CO₂e / 2 months", "#8BBF63", 110);
+  fact(s, s.root, 1.3, 900, 800, 700, "0.30", "surplus, kg CO₂e", "#8BBF63");
+}
+{
+  const s = strategyScene(58.7, 65, "Strategy 3: Solar + Trees (50:50)", "Do both together: half the debit through solar, half through trees.");
+  enter(s, el(s.root, "left:72px;top:190px;width:900px;filter:drop-shadow(0 24px 40px rgba(23,61,50,.16))", shot("strategy-combined")), 0.1, { dx: -60, dy: 0 });
+  const solar = el(s.root, "left:1020px;top:190px;width:828px;height:290px", "", "abs card");
+  enter(s, solar, 0.4);
+  el(solar, "left:36px;top:28px", tag("50% Solar", "#D8A92B", "#2b2200"));
+  fact(s, solar, 0.7, 36, 120, 370, "8 × 250 Wp", "solar panels", "#D8A92B", 50);
+  fact(s, solar, 0.9, 440, 120, 360, "2.00 kWp", "installed capacity", "#D8A92B", 50);
+  el(solar, "left:36px;top:230px;font-size:29px", 'Offset <b style="color:#173D32">489.60 kg CO₂e</b>');
+  const plus = el(s.root, "left:1396px;top:468px;width:76px;height:76px;border-radius:50%;background:#173D32;color:#fff;font-size:52px;text-align:center;line-height:70px;z-index:2", "+");
+  enter(s, plus, 1.4, { scale: 0.5, dy: 0 });
+  const trees = el(s.root, "left:1020px;top:532px;width:828px;height:240px", "", "abs card");
+  enter(s, trees, 1.5);
+  el(trees, "left:36px;top:28px", tag("50% Trees", "#8BBF63", "#10291F"));
+  fact(s, trees, 1.8, 36, 112, 370, "92", "trees", "#8BBF63", 56);
+  fact(s, trees, 2.0, 440, 112, 360, "460.00", "sequestration, kg CO₂e", "#8BBF63", 56);
+  const total = el(s.root, "left:1020px;top:800px;width:828px;height:215px;background:#173D32;border-radius:32px;color:#fff;display:flex;align-items:center;justify-content:space-around;text-align:center",
+    '<div><div style="font-size:24px;color:#CFE6BE">Combined total offset</div><div class="head" style="font-size:92px;color:#8BBF63"></div><div style="font-size:22px;color:#CFE6BE">kg CO₂e</div></div><div><div style="font-size:24px;color:#CFE6BE">Surplus</div><div class="head" style="font-size:66px;color:#fff"></div><div style="font-size:22px;color:#CFE6BE">kg CO₂e</div></div>');
+  enter(s, total, 2.6, { dy: 60 });
+  counter(s, total.children[0].children[1], 949.6, 2.9);
+  counter(s, total.children[1].children[1], 34.9, 3.3, 1.0);
+}
+
+/* ---------- 6. Forecast, 65-78 s ---------- */
+{
+  const s = scene(65, 78);
+  enter(s, el(s.root, "left:72px;top:190px", '<div class="kicker">Looking ahead</div>'), 0.2);
+  enter(s, el(s.root, "left:72px;top:240px;width:600px", '<h2 style="font-size:56px">Tree growth forecast</h2>'), 0.4);
+  enter(s, el(s.root, "left:72px;top:420px;width:580px;font-size:40px;line-height:1.45;color:#286B4B;font-weight:600", "Building a more informed path towards long-term carbon reduction."), 1.2);
+  const pending = el(s.root, "left:72px;top:660px;width:580px;padding:30px 34px;border-radius:24px;background:#FFF6DB;border:2px solid #E8CF7A;color:#5C4A0E;font-size:27px;line-height:1.5",
+    "<b>Verified tree-growth data is pending.</b><br>No tree growth or Net Zero year is predicted until it is supplied.");
+  enter(s, pending, 3.0);
+  const frame = el(s.root, "left:720px;top:50px;width:1128px;height:980px;overflow:hidden", "", "abs card");
+  enter(s, frame, 0.3, { dx: 80, dy: 0 });
+  const page = el(frame, "left:0;top:0;width:1128px", shot("forecast"));
+  const travel = 1128 * (2524 / 1656) - 980;
+  s.anim.push((t) => { page.style.transform = `translateY(${-travel * smooth((t - 3.2) / 7.6)}px)`; });
+}
+
+/* ---------- 7. Closing, 78-88 s ---------- */
+{
+  const s = scene(78, DURATION);
+  const earth = el(s.root, "left:0;bottom:0;transform-origin:50% 100%;width:1920px;height:560px", img("assets/earth.svg", "shot", "height:560px"));
+  s.anim.push((t) => { earth.style.transform = `translateY(${90 * (1 - ease(t / 2))}px) scale(${1 + 0.03 * (t / 10)})`; });
+  el(s.root, "left:0;right:0;top:480px;height:180px;background:linear-gradient(#F4F7F2,rgba(244,247,242,0))");
+  const words = el(s.root, "left:0;right:0;top:120px;display:flex;justify-content:center;gap:34px");
+  ["Measure.", "Understand.", "Reduce."].forEach((word, i) => {
+    enter(s, el(words, "", `<h2 style="font-size:96px">${word}</h2>`, ""), 0.4 + i * 0.7, { dy: 50 });
+  });
+  const brand = el(s.root, "left:0;right:0;top:296px;display:flex;justify-content:center;align-items:center;gap:26px",
+    img("assets/logo.svg", "", "width:96px;height:96px") + '<h1 style="font-size:60px">Carbon Chain — Your Path to Net Zero.</h1>');
+  enter(s, brand, 3.0, { scale: 0.06 });
+}
+
+// Draws the frame at time t. Scenes cross-fade over half a second.
+window.seek = (t) => {
+  for (const s of scenes) {
+    const visible = t >= s.start - 0.001 && t < s.end + 0.5;
+    s.root.style.display = visible ? "block" : "none";
+    if (!visible) continue;
+    s.root.style.opacity = s.start === 0 ? 1 : smooth((t - s.start) / 0.5);
+    for (const update of s.anim) update(t - s.start);
+  }
+  // Final fade to the background colour.
+  document.body.style.filter = t > DURATION - 0.8 ? `opacity(${1 - smooth((t - (DURATION - 0.8)) / 0.8)})` : "none";
+};
+window.ready = Promise.all([
+  document.fonts.load("800 40px Manrope"), document.fonts.load("700 40px Manrope"),
+  document.fonts.load("400 20px Inter"), document.fonts.load("600 20px Inter"), document.fonts.load("700 20px Inter"),
+]).then(() => Promise.all([...document.images].map((i) => i.decode()))).then(() => document.fonts.ready).then(() => true);
+window.seek(Number(new URLSearchParams(location.search).get("t") || 0));
+</script>
+</body>
+</html>
