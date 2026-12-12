@@ -32,3 +32,28 @@ test("calculate rejects bad requests", async () => {
   const odd = await calculate({ cng: { toString: 1 }, kwh: "100" });
   assert.deepEqual([odd.status, odd.body.gross], [200, 102]);
 });
+
+test("species list: seven active species, none excluded", async () => {
+  const response = await fetch(BASE + "/api/species");
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.deepEqual(body.species.map((x) => x.id), ["indian-almond", "banyan", "false-ashoka", "date-palm", "copperpod", "mango", "neem"]);
+  assert.equal(JSON.stringify(body).includes("Prosopis"), false);
+});
+
+test("species plan for both strategies", async () => {
+  const net = (await calculate(HOUSE_2)).body.net;
+  const trees = await send("/api/species", { strategy: "trees-only", debit: net, speciesIds: ["neem", "mango"] });
+  const mix = await send("/api/species", { strategy: "solar-trees", debit: net, speciesIds: ["neem"] });
+  assert.deepEqual([trees.status, trees.body.totals.trees, trees.body.totals.coversTarget], [200, 57, true]);
+  assert.deepEqual([mix.status, mix.body.species[0].treesRequired], [200, 26]);
+});
+
+test("species plan rejects bad requests", async () => {
+  const good = { strategy: "trees-only", debit: 10, speciesIds: ["neem"] };
+  const bad = ["not json", "null", [1], { ...good, strategy: "x" }, { ...good, debit: 0 }, { ...good, debit: -1 }, { ...good, speciesIds: [] },
+    { ...good, speciesIds: ["neem", "neem"] }, { ...good, speciesIds: ["rain-tree"] }, { ...good, speciesIds: [1] }];
+  for (const body of bad) assert.equal((await send("/api/species", body)).status, 400, JSON.stringify(body));
+  assert.equal((await send("/api/species", null, "GET")).status, 200);
+  assert.equal((await send("/api/species", null, "DELETE")).status, 405);
+});

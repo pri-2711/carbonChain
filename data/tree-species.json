@@ -1,0 +1,104 @@
+{
+  "reportingPeriod": "2 months",
+  "unit": "kg CO2e per tree per 2 months",
+  "datasetSource": "Species table supplied by the Carbon Chain project team. The original spreadsheet's title, authors, year and method were not provided with it.",
+  "notes": [
+    "CO2 sequestration only. Oxygen production is not calculated.",
+    "Figures are estimates based on the stated established-tree sequestration rates.",
+    "Actual sequestration depends on tree age, growth, survival, health, local climate and environmental conditions.",
+    "Newly planted seeds or seedlings do not immediately reach the rate of an established tree."
+  ],
+  "species": [
+    {
+      "id": "indian-almond",
+      "commonName": "Indian Almond (Badam)",
+      "scientificName": "Terminalia catappa",
+      "co2PerTreePerTwoMonths": 4.75,
+      "reportingPeriod": "2 months",
+      "source": "Supplied by the project team (species spreadsheet)",
+      "publicationYear": null,
+      "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
+      "verification": "Not independently corroborated. The literature search found no comparable per-tree figure for a two-month period."
+    },
+    {
+      "id": "banyan",
+      "commonName": "Banyan",
+      "scientificName": "Ficus benghalensis",
+      "co2PerTreePerTwoMonths": 11.67,
+      "reportingPeriod": "2 months",
+      "source": "Supplied by the project team (species spreadsheet)",
+      "publicationYear": null,
+      "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
+      "verification": "Not independently corroborated. Published figures found are stored carbon or per-tree totals for mature trees and are not comparable."
+    },
+    {
+      "id": "false-ashoka",
+      "commonName": "False Ashoka (Mast Tree)",
+      "scientificName": "Monoon longifolium",
+      "co2PerTreePerTwoMonths": 4.04,
+      "reportingPeriod": "2 months",
+      "source": "Supplied by the project team (species spreadsheet)",
+      "publicationYear": null,
+      "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
+      "verification": "Not independently corroborated. The only published figure found is stored CO2 per tree, not an annual rate."
+    },
+    {
+      "id": "date-palm",
+      "commonName": "Date Palm",
+      "scientificName": "Phoenix dactylifera",
+      "co2PerTreePerTwoMonths": 11.19,
+      "reportingPeriod": "2 months",
+      "source": "Supplied by the project team (species spreadsheet)",
+      "publicationYear": null,
+      "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
+      "verification": "Not independently corroborated. Published figures found are carbon stocks by palm age, not annual rates."
+    },
+    {
+      "id": "copperpod",
+      "commonName": "Copperpod (Yellow Flame Tree)",
+      "scientificName": "Peltophorum pterocarpum",
+      "co2PerTreePerTwoMonths": 5.25,
+      "reportingPeriod": "2 months",
+      "source": "Supplied by the project team (species spreadsheet)",
+      "publicationYear": null,
+      "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
+      "verification": "Not independently corroborated. Published figures found disagree on units and tree size."
+    },
+    {
+      "id": "mango",
+      "commonName": "Mango",
+      "scientificName": "Mangifera indica",
+      "co2PerTreePerTwoMonths": 9.51,
+      "reportingPeriod": "2 months",
+      "source": "Supplied by the project team (species spreadsheet)",
+      "publicationYear": null,
+      "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
+      "verification": "Not independently corroborated. An Indian orchard study reports 30.78 to 78.30 kg of carbon per tree per year, which is a different basis and range."
+    },
+    {
+      "id": "neem",
+      "commonName": "Neem",
+      "scientificName": "Azadirachta indica",
+      "co2PerTreePerTwoMonths": 11.49,
+      "reportingPeriod": "2 months",
+      "source": "Supplied by the project team (species spreadsheet)",
+      "publicationYear": null,
+      "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
+      "verification": "Not independently corroborated. A dryland plantation study reports total biomass carbon for 10-year-old trees, which is not an annual rate."
+    }
+  ],
+  "excluded": [
+    {
+      "id": "vilayati-babul",
+      "commonName": "Vilayati Babul",
+      "scientificName": "Prosopis juliflora",
+      "reason": "No rate was supplied, and no reliable per-tree figure for a two-month period was found in published studies. Not selectable."
+    },
+    {
+      "id": "rain-tree",
+      "commonName": "Rain Tree",
+      "scientificName": "Samanea saman",
+      "reason": "No rate was supplied, and no reliable per-tree figure for a two-month period was found in published studies. Not selectable."
+    }
+  ]
+}

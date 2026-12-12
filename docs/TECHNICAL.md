@@ -43,7 +43,9 @@ Carbon Chain estimates one household's carbon balance over two months:
 |---|---|
 | Footprint calculation | Complete |
 | Three recommendation strategies | Complete; labelled "Estimate pending methodology approval" |
-| Tree species comparison, oxygen production | **Not implemented** (data not supplied) |
+| Tree species plantation plans (inside Strategies 2 and 3) | Complete for **7 species**. Rates are the project team's supplied values; see [8.5](#85-species-dataset-and-research) |
+| Prosopis juliflora and Samanea saman | **Excluded**: no rate was supplied and none could be established |
+| Oxygen production | **Not implemented** |
 | Material usage emissions | **Not implemented** (no quantities or factors supplied) |
 | User accounts, saved households, history | Not implemented. Nothing is stored |
 | Deployed server | **None.** The backend currently runs on a developer's machine |
@@ -68,7 +70,9 @@ Carbon Chain estimates one household's carbon balance over two months:
 | Path | Contents | Mobile developer needs it? |
 |---|---|---|
 | `app/api/calculate/route.js` | Footprint API | Reference |
+| `app/api/species/route.js` | Species list and plantation-plan API | Reference |
 | `lib/server/` | Calculations and database access | Reference |
+| `data/tree-species.json` | Species dataset: names, rates, sources | Reference |
 | `lib/entries.js` | Field list and input rules | Useful (can be shared with a JavaScript app) |
 | `db/` | `schema.sql`, `seed.sql` | To set up a database |
 | `tests/` | Calculation and API tests | Useful |
@@ -90,10 +94,18 @@ flowchart LR
     CALC["lib/server/calculate.js"]
     REC["lib/server/recommend.js"]
     FAC["lib/server/factors.js"]
+    SPC["GET and POST /api/species"]
+    SP["lib/server/species.js"]
   end
+  DATA[("data/tree-species.json")]
   DB[("Supabase PostgreSQL: emission_factors")]
   W -->|JSON over HTTP| C
   M -->|JSON over HTTP| C
+  W -->|JSON over HTTP| SPC
+  M -->|JSON over HTTP| SPC
+  SPC --> SP
+  SP --> DATA
+  SP --> REC
   C --> FAC
   FAC -->|read only, publishable key| DB
   C --> CALC
@@ -102,8 +114,9 @@ flowchart LR
 
 How the three parts communicate:
 
-- **Client to server:** JSON over HTTP, one POST endpoint. No sessions, cookies or tokens.
+- **Client to server:** JSON over HTTP, two endpoints (`/api/calculate` and `/api/species`). No sessions, cookies or tokens.
 - **Server to Supabase:** `/api/calculate` queries it once per request, with the publishable key. Factors are not cached.
+- **Species endpoint:** does not use Supabase. It reads the species dataset from `data/tree-species.json`.
 - **Client to Supabase:** none. Neither the web app nor a mobile app should query Supabase directly.
 - **State:** the server keeps nothing between requests. Household entries are never written to the database, a file or a log.
 
@@ -125,6 +138,9 @@ flowchart TD
   CO --> TO
   SO --> RU["roundUp()"]
   TO --> RU
+  SPA["POST /api/species"] --> SPN["speciesPlan()"]
+  SPN --> RU
+  SPG["GET /api/species"] --> LS["listSpecies()"]
 ```
 
 ---
@@ -196,11 +212,15 @@ Put them in `.env.local` (copy [`.env.example`](../.env.example)). Next.js write
 
 A mobile app needs **neither** variable. It needs only the backend's base URL.
 
+### 4.6 Species data is not in the database
+
+The species dataset is the file [`data/tree-species.json`](../data/tree-species.json), not a Supabase table. The database schema was not changed. Updating species means editing that file and redeploying (see [8.5](#85-species-dataset-and-research)).
+
 ---
 
 ## 5. Complete API reference
 
-There is exactly **one** API endpoint. It accepts and returns JSON, needs no authentication, and sends no CORS headers.
+There are exactly **two** API endpoints: `/api/calculate` and `/api/species`. They accept and return JSON, need no authentication, and send no CORS headers.
 
 | Endpoint | Purpose | Uses Supabase |
 |---|---|---|
@@ -329,6 +349,92 @@ A full example is in [10.1](#101-calculate-a-carbon-debit-house-2).
 
 No sample or fallback figures are ever returned.
 
+### 5.2 `GET /api/species` and `POST /api/species`
+
+**Source:** `app/api/species/route.js`
+
+**Purpose:** the optional tree-species feature inside **Strategy 2 (Trees only)** and **Strategy 3 (Solar + trees, 50:50)**. `GET` lists the selectable species. `POST` works out how many plants of each chosen species cover the strategy's tree target. It does not use Supabase and does not change the footprint or the existing recommendations.
+
+#### `GET /api/species`
+
+No parameters. Response 200:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `reportingPeriod` | string | `"2 months"` |
+| `unit` | string | `"kg CO2e per tree per 2 months"` |
+| `datasetSource` | string | Where the table came from |
+| `notes` | array of strings | Disclosures to show with any species figure |
+| `species` | array | The **active** species only. Each has `id`, `commonName`, `scientificName`, `co2PerTreePerTwoMonths`, `reportingPeriod`, `source`, `publicationYear` (number or `null`), `methodology`, `verification` |
+
+Species that were excluded are never returned.
+
+#### `POST /api/species`
+
+```json
+{ "strategy": "trees-only", "debit": 586.136, "speciesIds": ["neem", "mango"] }
+```
+
+| Field | Type | Required | Rule |
+|---|---|---|---|
+| `strategy` | string | Yes | `"trees-only"` (target is the whole debit) or `"solar-trees"` (target is half the debit) |
+| `debit` | number | Yes | The remaining carbon debit: `net` from `/api/calculate` when `status` is `debit`. Above 0 and at most 1e12 |
+| `speciesIds` | array of strings | Yes | At least one; no repeats; every id must be an active species id from `GET /api/species` |
+
+Send the **whole** debit in both cases. For `"solar-trees"` the server halves it. Do not divide it yourself.
+
+**Execution flow:**
+
+1. Parse the body; if it is not a JSON object, return 400.
+2. `speciesPlan(body)` validates everything and returns the plan. Any rule broken returns 400 with that rule's message.
+3. Return 200.
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant Route as /api/species
+  participant Plan as speciesPlan()
+  Client->>Route: POST { strategy, debit, speciesIds }
+  alt body is not a JSON object
+    Route-->>Client: 400 { error }
+  else
+    Route->>Plan: speciesPlan(body)
+    alt any input rule broken
+      Plan-->>Route: throws SpeciesInputError
+      Route-->>Client: 400 { error }
+    else
+      Plan-->>Route: plan
+      Route-->>Client: 200 plan
+    end
+  end
+```
+
+**Response 200:**
+
+| Field | Type | Meaning |
+|---|---|---|
+| `strategy`, `debit` | | Echo of the request |
+| `target` | number | Carbon the trees must cover: `debit` or `debit ÷ 2` |
+| `speciesCount` | integer | Number of species chosen |
+| `share` | number | `target ÷ speciesCount`: the equal carbon share per species |
+| `species` | array | In the order requested: `id`, `commonName`, `scientificName`, `co2PerTreePerTwoMonths`, `reportingPeriod`, `targetShare`, `treesRequired` (whole number, rounded up), `sequestration` |
+| `totals.trees` | integer | Plants of all species |
+| `totals.sequestration` | number | Sum of the species' sequestration |
+| `totals.surplus` | number | `totals.sequestration − target` |
+| `totals.coversTarget` | boolean | `totals.sequestration ≥ target` (with a 1e-9 tolerance) |
+| `notes` | array of strings | The same disclosures as the `GET` response |
+
+#### Errors
+
+| Status | Cause |
+|---|---|
+| 400 | `Send a JSON body.`, or any rule above broken. The message names the problem (see [10.10](#1010-errors)) |
+| 405 | A method other than `GET`, `POST` or `OPTIONS` |
+
+Unlike `/api/calculate`, nothing invalid is ignored: a bad request is refused whole.
+
+---
+
 ## 6. Complete server-side method reference
 
 This lists every function and exported constant in `app/api/`, `lib/server/` and `lib/`.
@@ -341,6 +447,8 @@ This lists every function and exported constant in `app/api/`, `lib/server/` and
 | `calculate` | `lib/server/calculate.js` | API, Server |
 | `loadFactors` | `lib/server/factors.js` | API only outside Next.js (see below) |
 | `solarOption`, `treeOption`, `combinedOption`, `roundUp` | `lib/server/recommend.js` | API, Server |
+| `listSpecies`, `speciesPlan`, `SpeciesInputError`, `STRATEGY_SHARE` | `lib/server/species.js` | API, Server |
+| `GET`, `POST` (species) | `app/api/species/route.js` | API |
 | `has`, `rejectReason`, `derivedKwp`, `capacityKwp`, `fillBlanks`, `missingItems`, `showNumber` | `lib/entries.js` | Server, Shared |
 
 ### 6.1 Route handlers
@@ -351,6 +459,15 @@ This lists every function and exported constant in `app/api/`, `lib/server/` and
 - **Calls:** `loadFactors`, `calculate`.
 - **Errors:** catches `FactorsUnavailable` (503); rethrows anything else.
 - **Local helper:** `fail(status, error)` builds `{ error }` with a status.
+
+#### `GET()` in `app/api/species/route.js`
+- **Returns:** `Response` with `listSpecies()`.
+
+#### `POST(request)` in `app/api/species/route.js`
+- **Parameters:** `request`, a Web `Request`.
+- **Returns:** `Promise<Response>` as in [5.2](#52-get-apispecies-and-post-apispecies).
+- **Calls:** `speciesPlan`.
+- **Errors:** catches `SpeciesInputError` (400); rethrows anything else.
 
 ### 6.2 Footprint: `lib/server/calculate.js`
 
@@ -421,6 +538,27 @@ Note the argument order differs from `solarOption`.
 | `showNumber(n)` | number | string | Rounds to 3 decimals for display | no |
 
 Messages from `rejectReason`: `Negative values are not allowed.`, `Enter a whole number.`, `Use digits only, with a dot for decimals.`
+
+### 6.6 Species plans: `lib/server/species.js`
+
+Pure: no I/O, no React. Imports the dataset `data/tree-species.json` and `roundUp` from `recommend.js`.
+
+**Exports:** `STRATEGY_SHARE` = `{ "trees-only": 1, "solar-trees": 0.5 }`.
+
+#### `class SpeciesInputError extends Error`
+Marks an invalid request so the route can answer 400.
+
+#### `listSpecies()`
+- **Returns:** `{ reportingPeriod, unit, datasetSource, notes, species }` with the **active** species.
+
+#### `speciesPlan({ strategy, debit, speciesIds })`
+- **Purpose:** plants needed per species so that, together, they cover the strategy's tree target.
+- **Parameters:** `strategy` (a key of `STRATEGY_SHARE`), `debit` (number), `speciesIds` (array of strings).
+- **Returns:** the response in [5.2](#52-get-apispecies-and-post-apispecies).
+- **Logic:** [8.4](#84-species-plantation-plans-strategies-2-and-3).
+- **Calls:** `roundUp`.
+- **Validation:** throws `SpeciesInputError` for an unknown strategy; a debit that is not a finite number above 0 and at most 1e12; `speciesIds` that is not a non-empty array, contains a non-string, repeats an id, or contains an id that is not an active species (including excluded species and `"__proto__"`).
+- **Reuse:** callable by other server-side JavaScript. A mobile app uses it through `POST /api/species`.
 
 ---
 
@@ -552,6 +690,90 @@ surplus = offset − E_Net
 ```
 
 Both parts are done together. Each is rounded up separately, so the surplus can be noticeably above zero.
+
+### 8.4 Species plantation plans (Strategies 2 and 3)
+
+An optional refinement of the two tree strategies. It adds nothing to the three strategies and changes none of their figures. It appears in exactly two places on the results page: a **Choose Tree Species** button inside the Trees Only card, and one inside the **50% through trees** sub-card of the Solar + Trees card. The two selections are independent. Solar Only has no such button.
+
+Let `D` be the remaining carbon debit, `T` the strategy's tree target, `N` the number of chosen species, and `Rᵢ` the rate of species `i` in kg CO₂e per tree per two months.
+
+```
+T       = D          (Strategy 2, trees only)
+T       = D ÷ 2      (Strategy 3, the tree half)
+Targetᵢ = T ÷ N                      equal carbon share per species
+Treesᵢ  = ceil(Targetᵢ ÷ Rᵢ)         whole plants, always rounded up
+Sᵢ      = Treesᵢ × Rᵢ
+S_Total = Σ Sᵢ
+Surplus = S_Total − T
+```
+
+- Carbon values are kept at full precision and shown to 2 decimals. Plant counts are whole numbers.
+- `roundUp` ignores floating-point noise below 1e-9, so an exact multiple does not gain a plant.
+- The solar half of Strategy 3 is not touched.
+- This is a **CO₂ sequestration** estimate only. Oxygen production is not calculated.
+- The rates describe **established trees**. They are not seedling growth predictions. The same disclosures are returned in `notes` by the species endpoint.
+
+**Worked example** (House 2, `D = 586.136`, Neem 11.49 and Mango 9.51):
+
+```
+Trees only:   T = 586.136, share = 293.068
+              Neem  ceil(293.068 ÷ 11.49) = 26  →  298.74
+              Mango ceil(293.068 ÷ 9.51)  = 31  →  294.81
+              total 57 plants, 593.55 kg, surplus 7.41 kg
+Solar + trees: T = 293.068, share = 146.534
+              Neem  ceil(146.534 ÷ 11.49) = 13  →  149.37
+              Mango ceil(146.534 ÷ 9.51)  = 16  →  152.16
+              total 29 plants, 301.53 kg, surplus 8.46 kg
+```
+
+### 8.5 Species dataset and research
+
+The dataset is [`data/tree-species.json`](../data/tree-species.json). Each active species has: `id`, `commonName`, `scientificName`, `co2PerTreePerTwoMonths`, `reportingPeriod`, `source`, `publicationYear`, `methodology` and `verification`. The file also lists `excluded` species with a `reason`, which are never selectable. To add or change a species, edit this file only.
+
+#### Active species (7)
+
+| `id` | Common name | Scientific name | kg CO₂e / tree / 2 months |
+|---|---|---|---:|
+| `indian-almond` | Indian Almond (Badam) | *Terminalia catappa* | 4.75 |
+| `banyan` | Banyan | *Ficus benghalensis* | 11.67 |
+| `false-ashoka` | False Ashoka (Mast Tree) | *Monoon longifolium* | 4.04 |
+| `date-palm` | Date Palm | *Phoenix dactylifera* | 11.19 |
+| `copperpod` | Copperpod (Yellow Flame Tree) | *Peltophorum pterocarpum* | 5.25 |
+| `mango` | Mango | *Mangifera indica* | 9.51 |
+| `neem` | Neem | *Azadirachta indica* | 11.49 |
+
+#### Excluded
+
+| Species | Reason |
+|---|---|
+| Vilayati Babul (*Prosopis juliflora*) | No rate was supplied, and none could be established from published studies |
+| Rain Tree (*Samanea saman*) | As above |
+| "Unconfirmed" entry in the original spreadsheet | Its identity is unknown, so it is not included at all |
+
+#### Provenance: please read
+
+- **Source of the seven rates:** the table supplied by the project team. The original spreadsheet's title, authors, publication year, method and tree-size assumptions were **not provided**, so `publicationYear` is `null` and `methodology` says it is not stated. This is deliberately not filled in with guesses.
+- **Period:** all rates are already per two months, the same period as the rest of the application. No conversion was applied.
+- **Independent verification:** **not achieved.** The rates are labelled "not independently corroborated" in the data file.
+
+#### Literature check (11 December 2026)
+
+Web searches were made for each species and for the two missing rates. This is a record of what was found, taken from search summaries. **The full papers were not read** (one page was refused, HTTP 403), so none of it is verified detail.
+
+| Finding | Why it cannot confirm or replace the supplied rates |
+|---|---|
+| A 2025 Porbandar (Gujarat) study of 40 urban tree species reports about 4,477 kg CO₂ "per tree annually" for banyan | That figure equals the tree's stored carbon (1,221.08 kg C) × 3.667, so it is a lifetime stock for a mature tree, not an annual rate |
+| An Indian mango orchard study reports 30.78 to 78.30 kg of **carbon** per tree per year (average 50.55) | Carbon, not CO₂ (×3.667), for orchard trees; the range is far from the supplied 9.51 per two months (about 57 per year) |
+| An ICAR study of 10-year-old dryland neem reports 31.82 kg C above ground and 17.97 kg C below ground per tree | Total biomass carbon at one age, not an annual rate |
+| An Odisha urban study reports 3,355 kg C per tree per year for banyan | Implausibly large and in carbon units; not usable |
+| A date palm study reports carbon stocks by palm age (for example 159.5 kg C per mature palm) | Stocks, not annual rates |
+| A Surabaya study reports about 255 kg CO₂ stored per *Polyalthia longifolia* tree | Stored CO₂ (this species is the synonym of *Monoon longifolium*), not an annual rate |
+| Studies of copperpod disagree on units and tree size | No comparable per-tree figure |
+| For *Terminalia catappa*, *Prosopis juliflora* and *Samanea saman* no per-tree annual rate was found | |
+
+Published values mix carbon with CO₂, stored carbon with annual uptake, and trees of very different ages, with results that differ by orders of magnitude. **No source was found that confirms or contradicts any supplied rate, so none was changed.** Prosopis and Samanea were excluded because there is no value to use.
+
+Recommended next step: obtain the original spreadsheet's source and method from whoever prepared it, then fill in `source`, `publicationYear` and `methodology` and update `verification`.
 
 ---
 
@@ -744,7 +966,44 @@ interface CalculateResponse {
   blankFieldsCountedAsZero: string[];
   notes: string[];
 }
+
+interface Species { id: string; commonName: string; scientificName: string; co2PerTreePerTwoMonths: number;
+  reportingPeriod: string; source: string; publicationYear: number | null; methodology: string; verification: string; }
+interface SpeciesList { reportingPeriod: string; unit: string; datasetSource: string; notes: string[]; species: Species[]; }
+
+interface SpeciesPlan {
+  strategy: "trees-only" | "solar-trees"; debit: number; target: number; speciesCount: number; share: number;
+  species: { id: string; commonName: string; scientificName: string; co2PerTreePerTwoMonths: number; reportingPeriod: string;
+    targetShare: number; treesRequired: number; sequestration: number }[];
+  totals: { trees: number; sequestration: number; surplus: number; coversTarget: boolean };
+  notes: string[];
+}
 ```
+
+### 9.9 Tree species plans (Strategies 2 and 3)
+
+Show a **Choose Tree Species** control in exactly two places: inside your Trees Only strategy and inside the tree half of your Solar + Trees strategy. Do not add it to Solar Only, to a separate screen, or anywhere else. Keep the two selections **independent**: choosing Neem in one must not choose it in the other.
+
+1. Call `GET /api/species` once and list the returned species. Never hard-code species or rates in the app, and never show a species that the endpoint does not return.
+2. Show for each species: the common name large and bold, the scientific name smaller and in italics underneath, then the rate as "11.49 kg CO₂e / tree / 2 months". Let the user pick one or several, and un-pick.
+3. Whenever the selection changes (and is not empty) call `POST /api/species` with:
+   - the `strategy` of that location: `"trees-only"` or `"solar-trees"`;
+   - `debit`: **`result.net` from `/api/calculate`, unrounded and undivided.** The server halves it for `"solar-trees"`;
+   - the selected `speciesIds`.
+4. Show per species the common name, scientific name, rate, `treesRequired` and `sequestration`. Then show `target`, `totals.trees`, `totals.sequestration`, `totals.surplus` and whether `totals.coversTarget` is true.
+5. Always show the response's `notes`: the figures are estimates for established trees, actual results depend on age, growth, survival, health and climate, and new seedlings do not immediately reach these rates. Never describe the figures as a seedling growth prediction.
+6. Do not calculate plant counts in the app. If the user clears the selection, hide the plan; do not call the endpoint with an empty list (it returns 400).
+7. Offer the control only when `status` is `debit`, as the strategies themselves are only returned then.
+8. Handle a 400 or a failed request by showing a message and a Retry. Ignore a response that arrives after the selection has changed again.
+
+```js
+const species = await (await fetch(base + "/api/species")).json();           // list for the checkboxes
+const plan = await api.post("/api/species", {                                  // `api.post` as in 9.3
+  strategy: "solar-trees", debit: result.net, speciesIds: ["neem", "mango"],
+});
+```
+
+Add this to the client in [9.3](#93-a-minimal-client) by returning `post` from `createClient` if you want a shared helper.
 
 ---
 
@@ -1086,13 +1345,165 @@ Full response (200):
 }
 ```
 
-### 10.8 Errors
+### 10.8 Species: the list
+
+`GET /api/species`. Only the first two of the seven species are shown; the others have the same shape.
+
+```json
+{
+  "reportingPeriod": "2 months",
+  "unit": "kg CO2e per tree per 2 months",
+  "datasetSource": "Species table supplied by the Carbon Chain project team. The original spreadsheet's title, authors, year and method were not provided with it.",
+  "notes": [
+    "CO2 sequestration only. Oxygen production is not calculated.",
+    "Figures are estimates based on the stated established-tree sequestration rates.",
+    "Actual sequestration depends on tree age, growth, survival, health, local climate and environmental conditions.",
+    "Newly planted seeds or seedlings do not immediately reach the rate of an established tree."
+  ],
+  "species": [
+    {
+      "id": "indian-almond",
+      "commonName": "Indian Almond (Badam)",
+      "scientificName": "Terminalia catappa",
+      "co2PerTreePerTwoMonths": 4.75,
+      "reportingPeriod": "2 months",
+      "source": "Supplied by the project team (species spreadsheet)",
+      "publicationYear": null,
+      "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
+      "verification": "Not independently corroborated. The literature search found no comparable per-tree figure for a two-month period."
+    },
+    {
+      "id": "banyan",
+      "commonName": "Banyan",
+      "scientificName": "Ficus benghalensis",
+      "co2PerTreePerTwoMonths": 11.67,
+      "reportingPeriod": "2 months",
+      "source": "Supplied by the project team (species spreadsheet)",
+      "publicationYear": null,
+      "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
+      "verification": "Not independently corroborated. Published figures found are stored carbon or per-tree totals for mature trees and are not comparable."
+    }
+  ]
+}
+```
+
+### 10.9 Species: plantation plans
+
+Strategy 2, Neem and Mango (House 2, `debit` is `net`):
+
+```json
+{ "strategy": "trees-only", "debit": 586.136, "speciesIds": ["neem", "mango"] }
+```
+
+```json
+{
+  "strategy": "trees-only",
+  "debit": 586.136,
+  "target": 586.136,
+  "speciesCount": 2,
+  "share": 293.068,
+  "species": [
+    {
+      "id": "neem",
+      "commonName": "Neem",
+      "scientificName": "Azadirachta indica",
+      "co2PerTreePerTwoMonths": 11.49,
+      "reportingPeriod": "2 months",
+      "targetShare": 293.068,
+      "treesRequired": 26,
+      "sequestration": 298.74
+    },
+    {
+      "id": "mango",
+      "commonName": "Mango",
+      "scientificName": "Mangifera indica",
+      "co2PerTreePerTwoMonths": 9.51,
+      "reportingPeriod": "2 months",
+      "targetShare": 293.068,
+      "treesRequired": 31,
+      "sequestration": 294.81
+    }
+  ],
+  "totals": {"trees": 57, "sequestration": 593.55, "surplus": 7.413999999999987, "coversTarget": true},
+  "notes": [
+    "CO2 sequestration only. Oxygen production is not calculated.",
+    "Figures are estimates based on the stated established-tree sequestration rates.",
+    "Actual sequestration depends on tree age, growth, survival, health, local climate and environmental conditions.",
+    "Newly planted seeds or seedlings do not immediately reach the rate of an established tree."
+  ]
+}
+```
+
+Strategy 3, three species (the target is half the debit):
+
+```json
+{ "strategy": "solar-trees", "debit": 586.136, "speciesIds": ["neem", "banyan", "date-palm"] }
+```
+
+```json
+{
+  "strategy": "solar-trees",
+  "debit": 586.136,
+  "target": 293.068,
+  "speciesCount": 3,
+  "share": 97.68933333333332,
+  "species": [
+    {
+      "id": "neem",
+      "commonName": "Neem",
+      "scientificName": "Azadirachta indica",
+      "co2PerTreePerTwoMonths": 11.49,
+      "reportingPeriod": "2 months",
+      "targetShare": 97.68933333333332,
+      "treesRequired": 9,
+      "sequestration": 103.41
+    },
+    {
+      "id": "banyan",
+      "commonName": "Banyan",
+      "scientificName": "Ficus benghalensis",
+      "co2PerTreePerTwoMonths": 11.67,
+      "reportingPeriod": "2 months",
+      "targetShare": 97.68933333333332,
+      "treesRequired": 9,
+      "sequestration": 105.03
+    },
+    {
+      "id": "date-palm",
+      "commonName": "Date Palm",
+      "scientificName": "Phoenix dactylifera",
+      "co2PerTreePerTwoMonths": 11.19,
+      "reportingPeriod": "2 months",
+      "targetShare": 97.68933333333332,
+      "treesRequired": 9,
+      "sequestration": 100.71
+    }
+  ],
+  "totals": {"trees": 27, "sequestration": 309.15, "surplus": 16.081999999999994, "coversTarget": true},
+  "notes": [
+    "CO2 sequestration only. Oxygen production is not calculated.",
+    "Figures are estimates based on the stated established-tree sequestration rates.",
+    "Actual sequestration depends on tree age, growth, survival, health, local climate and environmental conditions.",
+    "Newly planted seeds or seedlings do not immediately reach the rate of an established tree."
+  ]
+}
+```
+
+### 10.10 Errors
 
 | Endpoint | Body | Status | `error` |
 |---|---|---|---|
 | `/api/calculate` | `not json` | 400 | `Send a JSON body shaped like { "values": { ... } }.` |
 | `/api/calculate` | `{"values":[]}` | 400 | `Send a JSON body shaped like { "values": { ... } }.` |
 | `/api/calculate` | `{"values":{"kwh":"178000... (309 digits)"}}` | 400 | `An entry is too large to calculate.` |
+| `/api/species` | `{"strategy":"solar-only","debit":100,"speciesIds":["neem"]}` | 400 | `strategy must be one of: trees-only, solar-trees.` |
+| `/api/species` | `{"strategy":"trees-only","debit":0,"speciesIds":["neem"]}` | 400 | `debit must be a number above 0 and no more than 1e12.` |
+| `/api/species` | `{"strategy":"trees-only","debit":100,"speciesIds":[]}` | 400 | `speciesIds must be a list with at least one species id.` |
+| `/api/species` | `{"strategy":"trees-only","debit":100,"speciesIds":["neem","neem"]}` | 400 | `speciesIds must not repeat a species.` |
+| `/api/species` | `{"strategy":"trees-only","debit":100,"speciesIds":["oak"]}` | 400 | `Unknown species id: oak` |
+| `/api/species` | `{"strategy":"trees-only","debit":100,"speciesIds":["rain-tree"]}` | 400 | `Unknown species id: rain-tree` |
+| `/api/species` | `{"strategy":"trees-only","debit":100,"speciesIds":[5]}` | 400 | `speciesIds must contain only text ids.` |
+| `/api/species` | `not json` | 400 | `Send a JSON body.` |
 
 503, captured during a simulated Supabase outage:
 
@@ -1132,16 +1543,30 @@ These are current behaviour, recorded so they do not surprise you. None affects 
 - `/api/calculate` accepts any JSON number it can print without an exponent.
 - No request size limit is set by the application.
 
+### 11.4 Species endpoint validation
+
+`/api/species` refuses a bad request completely, with status 400 and one message:
+
+| Rule | Message |
+|---|---|
+| Body is not a JSON object | `Send a JSON body.` |
+| `strategy` not `trees-only` or `solar-trees` | `strategy must be one of: trees-only, solar-trees.` |
+| `debit` not a number above 0 and at most 1e12 (so no strings, zero, negatives, NaN or Infinity) | `debit must be a number above 0 and no more than 1e12.` |
+| `speciesIds` empty or not an array | `speciesIds must be a list with at least one species id.` |
+| `speciesIds` holds a non-string | `speciesIds must contain only text ids.` |
+| `speciesIds` repeats an id | `speciesIds must not repeat a species.` |
+| An id that is not an active species (including excluded species) | `Unknown species id: <id>` (the id is cut to 40 characters) |
+
 ---
 
 ## 12. Testing and verification
 
 ### 12.1 Tests in the repository
 
-| Suite | File | Command | Needs | Latest result (11 December 2026) |
+| Suite | File | Command | Needs | Latest result (12 December 2026) |
 |---|---|---|---|---|
-| Calculation unit tests | `tests/calculation.test.mjs` | `npm test` | Node only | **10 of 10 pass** |
-| API integration tests | `tests/api.test.mjs` | `npm run test:api` | Running server and Supabase | **3 of 3 pass** |
+| Calculation unit tests | `tests/calculation.test.mjs` | `npm test` | Node only | **17 of 17 pass** |
+| API integration tests | `tests/api.test.mjs` | `npm run test:api` | Running server and Supabase | **6 of 6 pass** |
 | Browser tests | **not in the repository** | | | see 13.3 |
 
 `tests/factors.mjs` reads the factors out of `db/seed.sql`, so unit tests check the seeded values. They do **not** check the live database; the API tests do.
@@ -1155,9 +1580,9 @@ BASE_URL=http://host:3000 npm run test:api   # another server (Git Bash or macOS
 
 ### 12.2 What is covered
 
-**Unit (10):** seed values; all seven factors; House 1 and 2 nets; result states; invalid entries including objects; entry helpers; solar capacity precedence; three strategies for both houses; panel rounding.
+**Unit (17):** seed values; all seven factors; House 1 and 2 nets; result states; invalid entries including objects; entry helpers; solar capacity precedence; three strategies for both houses; panel rounding; the species dataset (7 active species, supplied rates, 2 excluded with no rate); Strategy 2 with one and several species; Strategy 3 with one and several species (target is half the debit); independence of the two plans and no effect on the footprint; whole-number rounding and exact multiples; 19 kinds of invalid species request.
 
-**API (3):** pages respond; live calculation for both houses; bad calculate requests and 405.
+**API (6):** pages respond; live calculation for both houses; bad calculate requests and 405; species list; species plans for both strategies; bad species requests and 405.
 
 **Not covered by automated tests:** the `loadFactors` failure paths, Supabase permissions, and all interface behaviour.
 
@@ -1165,7 +1590,8 @@ BASE_URL=http://host:3000 npm run test:api   # another server (Git Bash or macOS
 
 These were done with temporary scripts during development. They cannot be rerun from this repository; add them if you need them repeatable.
 
-- **Browser run** (headless Edge, 16 checks: navigation, negative input, five result states, three strategies, phone width, console errors): all passed on 11 December 2026.
+- **Browser run, general** (headless Edge, 16 checks: navigation, negative input, five result states, three strategies, phone width, console errors): all passed on 12 December 2026.
+- **Browser run, species** (39 checks: exactly two Choose Tree Species buttons, none in Solar Only, calculator, landing or onboarding pages; expand and collapse; single and multiple selection and deselection; Strategy 2 and 3 plans; independent selections; Strategy 1 text unchanged after all interactions; no panel for net-negative, offsets-only or empty results; phone width): all passed on 12 December 2026.
 - **Live permission check:** update with the publishable key refused.
 
 ### 12.4 Reproducing a Supabase outage
@@ -1198,6 +1624,7 @@ Result on 10 December 2026: `/api/calculate` returned 503 after about 7 seconds 
 - `.env.local` and PDF files are listed in `.gitignore`.
 - Household entries are not stored or logged. The server logs only the reason factors could not be loaded.
 - `npm audit` reported no known vulnerabilities on 10 December 2026.
+- The species dataset is a public data file. It is sent to the browser, which lists species from it, and contains no secrets. `/api/species` has the same missing authentication and rate limiting as `/api/calculate`.
 
 ### 13.2 What is missing
 
@@ -1238,7 +1665,9 @@ There is **no deployment configuration** in the project (no Dockerfile, CI or ho
 - Several spreadsheet rows total gross emissions without LPG or firewood. The app includes all seven sources, so House 2 is 586.14 here and 491.32 in the sheet.
 - One column heading says "Monthly" while the figures are two-monthly. The app treats them as two-monthly.
 - The sheet's "Suggested" columns have no stated formula and do not match this method.
-- Species and oxygen data have not been supplied.
+- Oxygen production data has not been supplied.
+- The species table's original source (title, authors, year, method and tree size) was not provided. The seven rates are labelled as supplied and **not independently verified**; the literature check could not confirm or replace them ([8.5](#85-species-dataset-and-research)).
+- No rate could be established for Prosopis juliflora or Samanea saman, so they are not selectable.
 
 ---
 
@@ -1255,6 +1684,8 @@ There is **no deployment configuration** in the project (no Dockerfile, CI or ho
 | Everything is "Zero emissions reported" | The client sends auto-filled zeros | See [9.4](#94-blank-skipped-and-zero) |
 | An entry is ignored | Comma, space, sign, or a decimal in a whole-number field | See `invalidFields` |
 | Panel count is `null` | `wp` blank, zero or invalid | Ask for the panel rating |
+| 400 from `/api/species` | Empty, repeated or unknown `speciesIds`, a `debit` of 0 or less, or a wrong `strategy` | See [11.4](#114-species-endpoint-validation) |
+| A species is missing from the list | It is excluded or not in `data/tree-species.json` | See [8.5](#85-species-dataset-and-research) |
 | Mobile app cannot connect | Wrong host, cleartext blocked, or firewall | See [9.1](#91-base-url) |
 | Web build of the app is blocked | No CORS headers | See [9.1](#91-base-url) |
 | `Cannot find package 'server-only'` | `lib/server/factors.js` imported outside Next.js | Use the API instead |
@@ -1282,5 +1713,7 @@ Server-side messages appear in the terminal running `npm start` or `npm run dev`
 | PNG / LPG / CNG | Piped natural gas / liquefied petroleum gas / compressed natural gas |
 | DBH | Diameter at breast height, about 130 cm above ground |
 | Established tree | A grown tree, assumed to absorb 5 kg CO₂e per two months |
+| Species plan | The number of plants of each chosen species needed to cover a strategy's tree target |
+| Tree target | The carbon the trees must cover: the whole debit (Strategy 2) or half of it (Strategy 3) |
 | RLS | Row Level Security, PostgreSQL's per-row access rules |
 | Publishable key | Supabase's public, limited client key |

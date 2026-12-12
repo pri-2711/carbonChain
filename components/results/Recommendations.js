@@ -1,5 +1,6 @@
 import GroveScene from "@/components/art/GroveScene";
 import SolarScene from "@/components/art/SolarScene";
+import SpeciesPicker from "./SpeciesPicker";
 import { kg, kwpUp, num } from "./format";
 
 const CARD = "rounded-3xl bg-surface shadow-soft";
@@ -18,7 +19,7 @@ function Stat({ value, label, wide = false }) {
   );
 }
 
-function Option({ Scene, tag, title, note, children }) {
+function Option({ Scene, tag, title, note, footer, children }) {
   return (
     <article className={`${CARD} flex flex-col overflow-hidden`}>
       <Scene className="aspect-[13/5] h-auto" />
@@ -28,7 +29,8 @@ function Option({ Scene, tag, title, note, children }) {
           <h3 className="font-heading text-xl font-bold text-forest">{title}</h3>
         </div>
         <div className="grid grid-cols-2 gap-4">{children}</div>
-        <p className="mt-auto text-[13px] leading-relaxed text-muted">{note}</p>
+        {footer}
+        {note && <p className="mt-auto text-[13px] leading-relaxed text-muted">{note}</p>}
       </div>
     </article>
   );
@@ -51,20 +53,19 @@ const solarNote = (solar) => (solar.panels !== null
   ? "Offset is for the whole panels installed. Check roof space and shading with an installer."
   : "Panel count cannot be estimated because no panel wattage was entered. Add the capacity of one panel in step 2. The offset shown is for the required kWp.");
 
-const treeNote = (factor) => `Estimate: assumes each is an established tree absorbing ${num(factor)} kg CO₂e over two months. It does not predict how seedlings grow.`;
-
-function Half({ Scene, title, note, children }) {
+function Half({ Scene, title, note, footer, children }) {
   return (
     <div className="flex flex-col gap-4 rounded-[20px] border-[1.5px] border-[#E1EAE3] bg-[#FBFCFA] p-4.5">
       <Scene className="aspect-[13/4] h-auto rounded-2xl" />
       <h4 className="font-heading text-base font-bold text-forest">{title}</h4>
       <div className="grid grid-cols-2 gap-4">{children}</div>
-      <p className="mt-auto text-[13px] leading-relaxed text-muted">{note}</p>
+      {footer}
+      {note && <p className="mt-auto text-[13px] leading-relaxed text-muted">{note}</p>}
     </div>
   );
 }
 
-function CombinedCard({ combined, treeFactor }) {
+function CombinedCard({ combined, debit }) {
   const { share, solar, trees, offset, surplus } = combined;
   return (
     <article className={`${CARD} flex flex-col gap-4 p-5 sm:p-6`}>
@@ -77,7 +78,7 @@ function CombinedCard({ combined, treeFactor }) {
         <Half Scene={SolarScene} title="50% through solar" note={solarNote(solar)}>
           <SolarStats solar={solar} />
         </Half>
-        <Half Scene={GroveScene} title="50% through trees" note={treeNote(treeFactor)}>
+        <Half Scene={GroveScene} title="50% through trees" footer={<SpeciesPicker strategy="solar-trees" debit={debit} />}>
           <Stat value={num(trees.count)} label="trees required" />
           <Stat value={kg(trees.sequestration)} label={`estimated sequestration, ${PER}`} />
         </Half>
@@ -92,7 +93,6 @@ function CombinedCard({ combined, treeFactor }) {
 
 export default function Recommendations({ result }) {
   const rec = result.recommendations;
-  const { treeFactor } = result.method;
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
@@ -113,14 +113,14 @@ export default function Recommendations({ result }) {
             <Option Scene={SolarScene} tag="Strategy 1 · 100% solar" title="Solar Only" note={solarNote(rec.solarOnly)}>
               <SolarStats solar={rec.solarOnly} />
             </Option>
-            <Option Scene={GroveScene} tag="Strategy 2 · 100% trees" title="Trees Only" note={treeNote(treeFactor)}>
+            <Option Scene={GroveScene} tag="Strategy 2 · 100% trees" title="Trees Only" footer={<SpeciesPicker strategy="trees-only" debit={result.net} />}>
               <Stat value={num(rec.treesOnly.count)} label="trees required in total" />
               <Stat value={kg(rec.treesOnly.sequestration)} label={`estimated sequestration, ${PER}`} />
               <Stat value={kg(rec.treesOnly.debitCovered)} label="carbon debit covered, kg CO₂e" />
               <Stat value={kg(rec.treesOnly.surplus)} label="surplus beyond the debit, kg CO₂e" />
             </Option>
           </div>
-          <CombinedCard combined={rec.combined} treeFactor={treeFactor} />
+          <CombinedCard combined={rec.combined} debit={result.net} />
         </>
       )}
     </section>
