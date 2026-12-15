@@ -1,14 +1,21 @@
+"use client";
+
+import { useCallback, useState } from "react";
+import { useT } from "@/components/i18n/LanguageProvider";
+import Report from "@/components/report/Report";
 import Icon from "@/components/Icon";
 import Methodology from "./Methodology";
 import NetHero from "./NetHero";
 import Recommendations from "./Recommendations";
 import { Breakdown, Totals } from "./Totals";
+import { FIELDS } from "@/lib/entries";
 
 const PANEL = "rounded-3xl bg-surface p-6 shadow-soft sm:p-8";
 const OUTLINE = "min-h-12 cursor-pointer rounded-full border-[1.5px] border-[#C5D6CB] bg-surface px-7 text-[15px] font-semibold text-forest";
 const SOLID = "min-h-12 cursor-pointer rounded-full bg-forest px-7 text-[15px] font-semibold text-white";
 
 export function Loading() {
+  const t = useT();
   return (
     <section role="status" className={`${PANEL} fade flex min-h-[460px] flex-col items-center justify-center gap-6 text-center`}>
       <div className="relative size-35">
@@ -18,65 +25,81 @@ export function Loading() {
         </svg>
         <span className="absolute inset-0 flex items-center justify-center"><Icon name="leaf" size={48} /></span>
       </div>
-      <h1 className="font-heading text-2xl font-bold text-forest">Preparing your carbon balance</h1>
-      <p className="text-muted">Adding up emissions and sequestration</p>
+      <h1 className="font-heading text-2xl font-bold text-forest">{t("Preparing your carbon balance")}</h1>
+      <p className="text-muted">{t("Adding up emissions and sequestration")}</p>
     </section>
   );
 }
 
 export function ErrorPanel({ message, onRetry, onEdit }) {
+  const t = useT();
   return (
     <section role="alert" className={`${PANEL} fade flex flex-col gap-4`}>
-      <h1 className="font-heading text-2xl font-bold text-forest">Nothing was calculated</h1>
-      <p className="text-muted">{message}</p>
+      <h1 className="font-heading text-2xl font-bold text-forest">{t("Nothing was calculated")}</h1>
+      <p className="text-muted">{t(message)}</p>
       <div className="flex flex-wrap justify-between gap-3">
-        <button type="button" onClick={onEdit} className={OUTLINE}>Back to review</button>
-        <button type="button" onClick={onRetry} className={SOLID}>Try again</button>
+        <button type="button" onClick={onEdit} className={OUTLINE}>{t("Back to review")}</button>
+        <button type="button" onClick={onRetry} className={SOLID}>{t("Try again")}</button>
       </div>
     </section>
   );
 }
 
-export default function Results({ result, onEdit, onRestart }) {
+export default function Results({ result, values, autoFilled, onEdit, onRestart, name = "" }) {
+  const t = useT();
   const { status, invalidFields, blankFieldsCountedAsZero: blank } = result;
+  const [plans, setPlans] = useState({}); // species plans the user built, for the report
+  const keepPlan = useCallback((strategy, plan) => setPlans((old) => (old[strategy] === plan ? old : { ...old, [strategy]: plan })), []);
   return (
     <div className="fade flex flex-col gap-5">
+      <p className="font-heading text-lg font-bold text-primary">{name ? t("{name}’s Carbon Footprint Report", { name }) : t("Household Carbon Footprint Report")}</p>
       {invalidFields.length > 0 && (
         <div role="alert" className="rounded-2xl border border-[#E8CF7A] bg-[#FFF6DB] px-4.5 py-3.5 text-[13px] leading-normal text-[#5C4A0E]">
-          <strong>Incomplete assessment.</strong> These entries are not valid and were left out:{" "}
-          {invalidFields.map((f) => `${f.label} (“${f.entered}”)`).join(", ")}.
+          <strong>{t("Incomplete assessment.")}</strong>{" "}
+          {t("These entries are not valid and were left out: {list}.", { list: invalidFields.map((f) => `${t(f.label)} (“${f.entered}”)`).join(", ") })}
         </div>
+      )}
+
+      {result.incompleteEstimates.length > 0 && (
+        <p role="alert" className="rounded-2xl border border-[#E8CF7A] bg-[#FFF6DB] px-4.5 py-3.5 text-[13px] leading-normal text-[#5C4A0E]">
+          <strong>{t("Incomplete assessment.")}</strong>{" "}
+          {t("No quantity could be estimated for: {list}. Enter the quantity instead.", { list: result.incompleteEstimates.map((k) => t(FIELDS[k].short)).join(", ") })}
+        </p>
       )}
 
       {status === "none" ? (
         <section className={`${PANEL} flex flex-col items-start gap-3`}>
-          <h1 className="font-heading text-3xl font-extrabold text-forest">No usage entered</h1>
-          <p className="text-muted">There is nothing to assess yet. Add your electricity or fuel use to see a carbon balance.</p>
+          <h1 className="font-heading text-3xl font-extrabold text-forest">{t("No usage entered")}</h1>
+          <p className="text-muted">{t("There is nothing to assess yet. Add your electricity or fuel use to see a carbon balance.")}</p>
         </section>
       ) : status === "no-consumption" ? (
         <>
           <section className={`${PANEL} flex flex-col items-start gap-3`}>
-            <h1 className="font-heading text-3xl font-extrabold text-forest">No consumption entered</h1>
-            <p className="text-muted">Your offsets are shown below. Add your electricity or fuel use to get a net carbon balance.</p>
+            <h1 className="font-heading text-3xl font-extrabold text-forest">{t("No consumption entered")}</h1>
+            <p className="text-muted">{t("Your offsets are shown below. Add your electricity or fuel use to get a net carbon balance.")}</p>
           </section>
           <Totals result={result} offsetsOnly />
         </>
       ) : (
         <>
           <NetHero result={result} />
-          {blank.length > 0 && <p className="text-[13px] text-muted">{blank.length} blank {blank.length === 1 ? "field was" : "fields were"} counted as 0.</p>}
+          {blank.length > 0 && <p className="text-[13px] text-muted">{t("Blank fields counted as 0: {n}", { n: blank.length })}</p>}
           <Totals result={result} />
           <Breakdown sources={result.sources} />
-          {status !== "zero-reported" && <Recommendations result={result} />}
+          {status !== "zero-reported" && <Recommendations result={result} onPlan={keepPlan} />}
         </>
       )}
 
       <Methodology result={result} />
+      <p className="text-[13px] text-muted">{t("Save as PDF opens your print window. Choose “Save as PDF” as the printer.")}</p>
 
       <div className="flex flex-wrap justify-between gap-3">
-        <button type="button" onClick={onEdit} className={OUTLINE}>Edit my entries</button>
-        <button type="button" onClick={onRestart} className={SOLID}>Start a new calculation</button>
+        <button type="button" onClick={onEdit} className={OUTLINE}>{t("Edit my entries")}</button>
+        <button type="button" onClick={() => window.print()} className={OUTLINE}>{t("Save as PDF")}</button>
+        <button type="button" onClick={onRestart} className={SOLID}>{t("Start a new calculation")}</button>
       </div>
+
+      <Report result={result} values={values} autoFilled={autoFilled} plans={plans} name={name} />
     </div>
   );
 }

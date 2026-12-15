@@ -1,3 +1,4 @@
+import { isTariff } from "@/lib/location";
 import { calculate } from "@/lib/server/calculate";
 import { FactorsUnavailable, loadFactors } from "@/lib/server/factors";
 
@@ -11,8 +12,10 @@ export async function POST(request) {
     return fail(400, "Send a JSON body shaped like { \"values\": { ... } }.");
   }
 
+  const tariff = body.tariff ?? undefined;
+  if (tariff !== undefined && !isTariff(tariff)) return fail(400, "Unknown tariff category.");
   try {
-    const result = calculate(values, await loadFactors());
+    const result = calculate(values, await loadFactors(), { tariff });
     if (!Number.isFinite(result.gross - result.sequestration.total)) return fail(400, "An entry is too large to calculate.");
     return Response.json(result);
   } catch (error) {

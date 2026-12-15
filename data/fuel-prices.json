@@ -1,0 +1,13 @@
+{
+  "note": "Reference prices per city. Not live: they are read from the page named in 'source' on 'asOf'. The service refuses a price older than FUEL_PRICE_MAX_AGE_DAYS (default 30) and never falls back to another city. To update, replace the values and asOf date.",
+  "source": { "name": "GoodReturns city fuel price pages", "url": "https://www.goodreturns.in", "kind": "aggregator, not an oil company or government site" },
+  "asOf": "2026-12-15",
+  "conflicts": "BankBazaar showed Ahmedabad petrol at 101.83 on the same date; GoodReturns showed 102.15 (used).",
+  "cities": {
+    "Ahmedabad": { "district": "Ahmedabad", "petrol": 102.15, "diesel": 98.27, "cng": 100.77 },
+    "Surat": { "district": "Surat", "petrol": 101.82, "diesel": 97.95, "cng": 93.76 },
+    "Vadodara": { "district": "Vadodara", "petrol": 101.46, "diesel": 97.57, "cng": 98.95 },
+    "Rajkot": { "district": "Rajkot", "petrol": 101.59, "diesel": 97.72, "cng": 93.76 },
+    "Gandhinagar": { "district": "Gandhinagar", "petrol": 102.04, "diesel": 98.15, "cng": 93.76 }
+  }
+}

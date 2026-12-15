@@ -1,0 +1,43 @@
+{
+  "note": "Energy-charge slabs for the state-owned DISCOMs, as supplied in the project brief for FY 2026-27 (GERC, effective 1 April 2026). The GERC site (gercin.org) could not be opened from the build machine (certificate error), so these figures were NOT checked against the published order. Components set to null are not known and are never assumed.",
+  "financialYear": "2026-27",
+  "effectiveFrom": "2026-04-01",
+  "source": { "name": "GERC tariff schedule", "url": "https://gercin.org/tariff_schedule", "verifiedByBuilder": false },
+  "billingMonthsInAssessment": 2,
+  "categories": {
+    "rgp-urban": {
+      "label": "RGP (urban residential)",
+      "slabs": [
+        { "upTo": 50, "rate": 3.05 },
+        { "upTo": 100, "rate": 3.50 },
+        { "upTo": 250, "rate": 4.15 },
+        { "upTo": null, "rate": 5.20 }
+      ]
+    },
+    "rgp-rural": {
+      "label": "RGP Rural (Gram Panchayat)",
+      "slabs": [
+        { "upTo": 50, "rate": 2.65 },
+        { "upTo": 100, "rate": 3.10 },
+        { "upTo": 250, "rate": 3.75 },
+        { "upTo": null, "rate": 4.90 }
+      ]
+    }
+  },
+  "components": {
+    "fixedChargePerMonth": null,
+    "electricityDutyRate": null,
+    "fuelAdjustmentPerUnit": null
+  },
+  "supplyAreas": {
+    "unverified": true,
+    "note": "District to DISCOM follows the regional split stated by GUVNL (UGVCL north, DGVCL south, MGVCL central, PGVCL west). The district lists and the Torrent Power areas below were NOT confirmed from an official page.",
+    "stateDiscomByDistrict": {
+      "UGVCL": ["Banaskantha", "Patan", "Mehsana", "Sabarkantha", "Aravalli", "Gandhinagar", "Ahmedabad", "Vav-Tharad"],
+      "MGVCL": ["Vadodara", "Anand", "Kheda", "Panchmahal", "Mahisagar", "Dahod", "Chhota Udepur"],
+      "DGVCL": ["Surat", "Bharuch", "Narmada", "Navsari", "Valsad", "Dang", "Tapi"],
+      "PGVCL": ["Rajkot", "Jamnagar", "Devbhumi Dwarka", "Junagadh", "Gir Somnath", "Porbandar", "Amreli", "Bhavnagar", "Botad", "Surendranagar", "Morbi", "Kutch"]
+    },
+    "torrentCities": ["Ahmedabad", "Gandhinagar", "Surat"]
+  }
+}

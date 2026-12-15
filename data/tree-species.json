@@ -22,7 +22,7 @@
     },
     {
       "id": "banyan",
-      "commonName": "Banyan",
+      "commonName": "Banyan (Vad)",
       "scientificName": "Ficus benghalensis",
       "co2PerTreePerTwoMonths": 11.67,
       "reportingPeriod": "2 months",
@@ -33,7 +33,7 @@
     },
     {
       "id": "false-ashoka",
-      "commonName": "False Ashoka (Mast Tree)",
+      "commonName": "Ashopalav (False Ashoka)",
       "scientificName": "Monoon longifolium",
       "co2PerTreePerTwoMonths": 4.04,
       "reportingPeriod": "2 months",
@@ -52,17 +52,6 @@
       "publicationYear": null,
       "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
       "verification": "Not independently corroborated. Published figures found are carbon stocks by palm age, not annual rates."
-    },
-    {
-      "id": "copperpod",
-      "commonName": "Copperpod (Yellow Flame Tree)",
-      "scientificName": "Peltophorum pterocarpum",
-      "co2PerTreePerTwoMonths": 5.25,
-      "reportingPeriod": "2 months",
-      "source": "Supplied by the project team (species spreadsheet)",
-      "publicationYear": null,
-      "methodology": "Not stated in the supplied spreadsheet. Tree size and age are not stated.",
-      "verification": "Not independently corroborated. Published figures found disagree on units and tree size."
     },
     {
       "id": "mango",
@@ -88,6 +77,12 @@
     }
   ],
   "excluded": [
+    {
+      "id": "copperpod",
+      "commonName": "Copperpod (Yellow Flame Tree)",
+      "scientificName": "Peltophorum pterocarpum",
+      "reason": "Removed from the list at the project team's request. Not selectable."
+    },
     {
       "id": "vilayati-babul",
       "commonName": "Vilayati Babul",

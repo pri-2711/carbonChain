@@ -1,9 +1,13 @@
+"use client";
+
+import { useT } from "@/components/i18n/LanguageProvider";
 import { House, SolarPanel, Tree, Turbine } from "./shapes";
 
 export default function EarthScene() {
+  const t = useT();
   return (
     <svg viewBox="0 0 1160 500" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" role="img"
-      aria-label="Illustration of the Earth rising behind green hills with forests, wind turbines, solar panels and a home">
+      aria-label={t("Illustration of the Earth rising behind green hills with forests, wind turbines, solar panels and a home")}>
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#D9ECEA" />

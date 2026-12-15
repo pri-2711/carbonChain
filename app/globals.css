@@ -8,8 +8,8 @@
   --color-surface: #ffffff;
   --color-text: #242d29;
   --color-muted: #55635c;
-  --font-heading: var(--font-manrope), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
+  --font-heading: var(--font-manrope), var(--font-gujarati), var(--font-devanagari), sans-serif;
+  --font-body: var(--font-inter), var(--font-gujarati), var(--font-devanagari), sans-serif;
   --shadow-soft: 0 12px 32px rgba(23, 61, 50, 0.07);
   --shadow-lift: 0 14px 28px rgba(23, 61, 50, 0.28);
 }
@@ -28,4 +28,17 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+}
+
+/* Gujarati and Devanagari letters must not be tightened and need more line height. */
+:root:lang(gu) *, :root:lang(hi) * { letter-spacing: normal !important; }
+:root:lang(gu) :is(h1, h2, h3), :root:lang(hi) :is(h1, h2, h3) { line-height: 1.35 !important; }
+
+/* The PDF report. It is attached to <body> and appears only when printing. */
+#print-report { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body:has(> #print-report) { background: #fff; }
+  body:has(> #print-report) > *:not(#print-report) { display: none !important; }
+  #print-report { display: block; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

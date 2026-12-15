@@ -25,6 +25,10 @@ This is the reference for the Carbon Chain backend. It is written so that a deve
 13. [Security and deployment](#13-security-and-deployment)
 14. [Troubleshooting](#14-troubleshooting)
 15. [Glossary](#15-glossary)
+16. [Localisation](#16-localisation)
+17. [PDF export](#17-pdf-export)
+18. [Input features](#18-input-features)
+19. [Guided journey and community assessment](#19-guided-journey-and-community-assessment)
 
 ---
 
@@ -43,12 +47,22 @@ Carbon Chain estimates one household's carbon balance over two months:
 |---|---|
 | Footprint calculation | Complete |
 | Three recommendation strategies | Complete; labelled "Estimate pending methodology approval" |
-| Tree species plantation plans (inside Strategies 2 and 3) | Complete for **7 species**. Rates are the project team's supplied values; see [8.5](#85-species-dataset-and-research) |
+| Tree species plantation plans (inside Strategies 2 and 3) | Complete for **6 species**. Rates are the project team's supplied values; see [8.5](#85-species-dataset-and-research) |
 | Prosopis juliflora and Samanea saman | **Excluded**: no rate was supplied and none could be established |
 | Oxygen production | **Not implemented** |
 | Material usage emissions | **Not implemented** (no quantities or factors supplied) |
-| User accounts, saved households, history | Not implemented. Nothing is stored |
+| Guided journey: Home → choose assessment → calculator or workbook → results → report | Built. See [section 19](#19-guided-journey-and-community-assessment) |
+| Village or city assessment from an uploaded Excel workbook (template, validation, preview, totals, report) | Built; tested with made-up households only |
+| Accounts, sign-in, saved records, Sarpanch and city dashboards, CSV import, WhatsApp and email sharing | **Removed** in the revised workflow. `db/community.sql` is no longer used; see [19.2](#192-what-was-removed) |
+| Plantation discovery | `/plantation`: a small OpenStreetMap map and cards of nearby nurseries, plantation organisations and forest offices. Data from Google Places if `GOOGLE_PLACES_API_KEY` is set, otherwise OpenStreetMap. **Not verified live**: the public OpenStreetMap servers were down when it was built, so it was tested with a stubbed provider. See [19.12](#1912-organisations) |
+| Fuel prices for the money-spent estimate | Per-city reference prices dated 15 December 2026 (Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar) from an aggregator website, **not a live feed and not an official price page**. See [19.5](#195-fuel-prices-and-the-vehicle-cards) |
+| Electricity from money spent | Slab energy charges for the state DISCOMs as supplied in the brief. **Not checked against the GERC order** (the GERC site could not be opened). Fixed charge, electricity duty and fuel adjustment are not included. See [19.14](#1914-electricity-estimate-from-money-spent) |
 | Deployed server | **None.** The backend currently runs on a developer's machine |
+| English, Gujarati and Hindi interface | Complete; translations need review by a native speaker. See [section 16](#16-localisation) |
+| PDF export of the household report | Complete in the web app, through the browser's print window. See [section 17](#17-pdf-export) |
+| Electricity bill upload and OCR | Complete; tested with synthetic bills only, **not yet with real bills**. See [section 18](#18-input-features) |
+| Fuel quantity estimated from money spent | Complete. See [18.3](#183-fuel-estimate-from-money-spent) |
+| Default panel capacity | 350 Wp, configurable. See [18.2](#182-defaults-and-configuration) |
 
 ---
 
@@ -71,9 +85,18 @@ Carbon Chain estimates one household's carbon balance over two months:
 |---|---|---|
 | `app/api/calculate/route.js` | Footprint API | Reference |
 | `app/api/species/route.js` | Species list and plantation-plan API | Reference |
+| `app/api/bill/route.js` | Bill upload API | Reference |
+| `app/api/community/` | Workbook check and calculation; `template/` returns the blank workbook | Reference |
+| `app/assess/`, `app/assess/community/` | Assessment choice and village or city pages | Reference |
+| `components/assess/` | Choice page, community workflow, community report, shared page shell | Reference |
+| `lib/server/workbook.js`, `lib/server/community.js` | Template, workbook reading and checking; community totals | Reference |
+| `data/fuel-prices.json`, `lib/fuel-prices.js` | Reference fuel prices | Edit to update prices |
+| `db/community.sql`, `db/community-setup-example.sql`, `tests/rls.test.mjs` | From the removed account workflow. **Not used by the app.** Kept so nothing is deleted without a decision | Unused |
 | `lib/server/` | Calculations and database access | Reference |
 | `data/tree-species.json` | Species dataset: names, rates, sources | Reference |
 | `lib/entries.js` | Field list and input rules | Useful (can be shared with a JavaScript app) |
+| `lib/i18n/` | `messages.json` (all translations) and `translate.js` | **Reuse** |
+| `components/i18n/`, `components/report/` | Language switching and the printable report (web only) | No |
 | `db/` | `schema.sql`, `seed.sql` | To set up a database |
 | `tests/` | Calculation and API tests | Useful |
 | `app/`, `components/` | Web pages and interface | No |
@@ -114,11 +137,11 @@ flowchart LR
 
 How the three parts communicate:
 
-- **Client to server:** JSON over HTTP, two endpoints (`/api/calculate` and `/api/species`). No sessions, cookies or tokens.
+- **Client to server:** JSON over HTTP; `/api/bill` and `/api/community` take a file. No endpoint needs sign-in, cookies or tokens.
 - **Server to Supabase:** `/api/calculate` queries it once per request, with the publishable key. Factors are not cached.
 - **Species endpoint:** does not use Supabase. It reads the species dataset from `data/tree-species.json`.
 - **Client to Supabase:** none. Neither the web app nor a mobile app should query Supabase directly.
-- **State:** the server keeps nothing between requests. Household entries are never written to the database, a file or a log.
+- **State:** the server keeps nothing between requests. Household entries and uploaded workbooks are never written to the database, a file or a log.
 
 ### API to method call relationships
 
@@ -147,7 +170,7 @@ flowchart TD
 
 ## 4. Database architecture and schema
 
-The database is a hosted Supabase PostgreSQL project holding reference constants only. There is **one table**, no relationships, no foreign keys, no functions, triggers or views, and no household data.
+The database is a hosted Supabase PostgreSQL project. This section covers `emission_factors`, the reference constants used by every calculation, and it is the only table the app uses. The tables of the earlier account workflow are described in [19.2](#192-what-was-removed).
 
 ### 4.1 Table `public.emission_factors`
 
@@ -220,7 +243,7 @@ The species dataset is the file [`data/tree-species.json`](../data/tree-species.
 
 ## 5. Complete API reference
 
-There are exactly **two** API endpoints: `/api/calculate` and `/api/species`. They accept and return JSON, need no authentication, and send no CORS headers.
+There are eight endpoints and none needs sign-in: `/api/calculate` (optional `tariff`, [19.14](#1914-electricity-estimate-from-money-spent)), `/api/species`, `/api/bill`, `/api/community` (with `/api/community/template`), `/api/fuel-prices` ([19.5](#195-fuel-prices-and-the-vehicle-cards)), `/api/places` ([19.12](#1912-organisations)) and the read-only `/api/organisations`. They send no CORS headers. `/api/bill` takes a file ([18.1](#181-post-apibill)); `/api/community` takes a workbook ([19.7](#197-api-reference)).
 
 | Endpoint | Purpose | Uses Supabase |
 |---|---|---|
@@ -241,7 +264,7 @@ Common behaviour:
 #### Request
 
 ```json
-{ "values": { "kwh": "1424", "lpg": "14.2", "wood": "30", "petrol": "40", "panels": "12", "wp": "350", "trees": "5" } }
+{ "values": { "kwh": "1424", "lpgCylinders": "1", "wood": "30", "petrol": "40", "panels": "12", "wp": "350", "trees": "5" } }
 ```
 
 | Body field | Type | Required | Notes |
@@ -254,17 +277,15 @@ Every key inside `values` is optional. Unknown keys are ignored. Omitted, `null`
 |---|---|---|---|---|
 | `kwh` | Grid electricity used | kWh | no | yes |
 | `png` | Piped natural gas used | SCM | no | yes |
-| `lpg` | LPG used | kg | no | yes |
+| `lpgCylinders` | LPG cylinders used (each counted as 14.2 kg) | cylinders | no | yes |
 | `wood` | Firewood used | kg | no | yes |
 | `petrol` | Petrol used | litres | no | yes |
 | `diesel` | Diesel used | litres | no | yes |
 | `cng` | CNG used | kg | no | yes |
 | `panels` | Existing solar panels | count | **yes** | yes |
 | `wp` | Rating of one panel | Wp | no | yes |
-| `kwp` | Total existing solar capacity | kWp | no | yes |
+| `petrolSpend`, `petrolPrice`, `dieselSpend`, `dieselPrice`, `cngSpend`, `cngPrice` | Money spent in two months, and price per litre (CNG: per kg). See [18.3](#183-fuel-estimate-from-money-spent) | ₹, ₹ per unit | no | only when the quantity is blank |
 | `trees` | Existing trees | count | **yes** | yes |
-| `height` | Average tree height | cm | no | **no** |
-| `dbh` | Average trunk diameter at 130 cm | cm | no | **no** |
 
 #### Validation and defaults
 
@@ -329,10 +350,12 @@ sequenceDiagram
 | `netZeroOrBetter` | boolean | `true` only for `net-zero` and `net-negative` |
 | `progress` | number 0–1 or **null** | `total ÷ gross`, capped at 1. `null` for `none`, `no-consumption` and `zero-reported` |
 | `method` | object | `solarPerKwp`, `solarYield`, `gridFactor`, `periodMonths`, `treeFactor` |
-| `sources` | array of 7 | `key`, `label`, `unit`, `quantity`, `factor`, `emissions`, `excluded` (true if the entry was invalid). Order: kwh, png, lpg, wood, petrol, diesel, cng |
+| `sources` | array of 7. Vehicle fuels also have `estimated` (boolean) and, if true, `estimate: { spend, price }` | `key`, `label`, `unit`, `quantity`, `factor`, `emissions`, `excluded` (true if the entry was invalid). Order: kwh, png, lpg, wood, petrol, diesel, cng. The `lpg` item also has `cylinders`; its `quantity` is in kg |
 | `recommendations` | object or **null** | Present only when `status` is `debit`. See [section 8](#8-recommendation-calculation-methodology) |
 | `invalidFields` | array | `{ key, label, entered }` |
 | `blankFieldsCountedAsZero` | array of strings | Keys that were blank |
+| `defaultedFields` | array | `{ key, value }` for blank fields that took a default (`wp` = 350) |
+| `incompleteEstimates` | array of strings | Fuels with spend or price but not both (or a price of 0) and no quantity |
 | `notes` | array of strings | Two fixed disclosures about materials and blank fields |
 
 A full example is in [10.1](#101-calculate-a-carbon-debit-house-2).
@@ -450,6 +473,10 @@ This lists every function and exported constant in `app/api/`, `lib/server/` and
 | `listSpecies`, `speciesPlan`, `SpeciesInputError`, `STRATEGY_SHARE` | `lib/server/species.js` | API, Server |
 | `GET`, `POST` (species) | `app/api/species/route.js` | API |
 | `has`, `rejectReason`, `derivedKwp`, `capacityKwp`, `fillBlanks`, `missingItems`, `showNumber` | `lib/entries.js` | Server, Shared |
+| `estimatedQuantity`, `incompleteEstimates` | `lib/entries.js` | Server, Shared |
+| `parseBill` | `lib/server/bill-parser.js` | API, Server, Shared |
+| `readBill`, `fileKind`, `BillError` | `lib/server/bill-reader.js` | API, Server |
+| `POST` (bill) | `app/api/bill/route.js` | API |
 
 ### 6.1 Route handlers
 
@@ -525,17 +552,19 @@ Note the argument order differs from `solarOption`.
 
 ### 6.5 Input rules: `lib/entries.js`
 
-**Exports:** `FIELDS` (for each of the 13 keys: `label`, `short`, `unit`, optional `whole`, optional `tip`) and `STEPS` (the five form steps with `title`, `icon`, `intro`, `fields`).
+**Exports:** `FIELDS` (for each of the 16 keys: `label`, `short`, `unit`, optional `whole`, optional `tip`) and `STEPS` (the five form steps, ordered electricity, kitchen, vehicle, solar, trees, each with `id`, `title`, `icon`, `intro`, `fields`).
 
 | Function | Parameters | Returns | Logic and calls | Used on server |
 |---|---|---|---|---|
 | `has(values, key)` | object, field key | boolean | Non-blank, passes `rejectReason`, finite number | yes |
 | `rejectReason(key, text)` | field key, **string** | `null` or message | Minus sign; whole-number pattern; decimal pattern. `""` returns `null`. Throws for an unknown key | via `has` |
 | `derivedKwp(values)` | object | number or `null` | `panels × wp ÷ 1000` when both are valid. Calls `has` | via `capacityKwp` |
-| `capacityKwp(values)` | object | number | `kwp` if valid and above 0, else `derivedKwp`, else 0 | yes |
-| `fillBlanks(values)` | object | new object with all 13 keys | Falsy values become `"0"`; other keys are dropped | yes |
+| `capacityKwp(values)` | object | number | `derivedKwp`, else 0. A typed total is not accepted | yes |
+| `fillBlanks(values)` | object | new object with all 16 keys | Blank values become the field default, else `"0"`; spend, price and estimated fuels stay blank; other keys are dropped | yes |
 | `missingItems(values)` | object | array of names | Result-changing items not provided. Calls `has`, `derivedKwp` | no (web review screen) |
 | `showNumber(n)` | number | string | Rounds to 3 decimals for display | no |
+
+`LPG_CYLINDER_KG`, `DEFAULT_PANEL_WP` and `FUELS` are also exported from this file.
 
 Messages from `rejectReason`: `Negative values are not allowed.`, `Enter a whole number.`, `Use digits only, with a dot for decimals.`
 
@@ -559,6 +588,22 @@ Marks an invalid request so the route can answer 400.
 - **Calls:** `roundUp`.
 - **Validation:** throws `SpeciesInputError` for an unknown strategy; a debit that is not a finite number above 0 and at most 1e12; `speciesIds` that is not a non-empty array, contains a non-string, repeats an id, or contains an id that is not an active species (including excluded species and `"__proto__"`).
 - **Reuse:** callable by other server-side JavaScript. A mobile app uses it through `POST /api/species`.
+
+### 6.x Methods added in the revision of 15 December 2026
+
+| Method | File | Purpose |
+|---|---|---|
+| `buildTemplate()` | `lib/server/workbook.js` | Returns the blank workbook as a `Buffer` |
+| `readTable(buffer)` | `workbook.js` | Checks size and zip signature, opens the workbook, returns `{ table }` of trimmed text or `{ fileError }` |
+| `checkTable(table)` | `workbook.js` | Checks columns and rows; returns `{ total, ready, errors, preview }` or `{ fileError }` ([19.8](#198-workbook-template)) |
+| `COLUMNS`, `HEADER`, `MAX_BYTES`, `MAX_ROWS`, `MAX_VALUE` | `workbook.js` | The template definition and limits |
+| `assess(ready, factors, excludedRows)` | `lib/server/community.js` | Calculates each household with `calculate()`, then adds up ([19.10](#1910-community-calculation)) |
+| `strategies(net, factors)` | `community.js` | Trees Only, Solar Only and Both Combined for a community debit, or `null` |
+| `fuelPricesFor({ city })` | `lib/fuel-prices.js` | Prices for a listed city from `data/fuel-prices.json`, or `{ available: false, reason }` |
+| `useProfile()`, `saveProfile(p)`, `readProfile()` | `lib/profile.js` | Name, city, district and urban or rural, kept in `sessionStorage` (replaces `lib/assessor-name.js`) |
+| `LPG_CHOICES` | `lib/entries.js` | The numbers offered in the LPG dropdown |
+
+Removed: `signedIn`, `check`, `fetchAll`, `jsonBody`, `ApiError`, `getMe`, `requireRole`, `householdFor`, `householdRecords`, `villageOverview`, `cityOverview`, `cleanInputs`, `checkImport`, `parseCsv` and `toCsv`.
 
 ---
 
@@ -591,9 +636,9 @@ S_Trees     = existing tree count × 5
 S_Total     = S_Solar + S_Trees
 ```
 
-Existing capacity is `kwp` if above 0, otherwise `panels × wp ÷ 1000`, otherwise 0.
+Existing capacity is always `panels × wp ÷ 1000` (0 if either is missing). LPG mass is `lpgCylinders × 14.2` kg; the 14.2 is a constant in `lib/entries.js`, taken from the household data sheet.
 
-The 5 kg is a **generalised figure for an established tree** over two months, whatever its species or size. Height and DBH are collected but change nothing. This figure says nothing about seedlings.
+The 5 kg is a **generalised figure for an established tree** over two months, whatever its species or size. This figure says nothing about seedlings.
 
 ### 7.3 Net balance
 
@@ -608,7 +653,7 @@ The state depends on what was **typed**, not on blanks counted as zero. "Typed" 
 
 ```mermaid
 flowchart TD
-  A{"Any of the 7 consumption sources typed?"} -->|no| B{"panels, wp, kwp or trees typed?"}
+  A{"Any of the 7 consumption sources typed?"} -->|no| B{"panels, wp or trees typed?"}
   B -->|no| N["none"]
   B -->|yes| NC["no-consumption"]
   A -->|yes| C{"gross = 0 and sequestration = 0?"}
@@ -625,7 +670,7 @@ flowchart TD
 | `no-consumption` | null | null | null | No consumption entered |
 | `zero-reported` | 0 | null | null | Zero emissions reported |
 | `net-zero` | about 0 | number | null | Net Zero balance |
-| `net-negative` | negative | number | null | Net-negative balance |
+| `net-negative` | 0 (the surplus is not shown as a negative) | 1 | null | Net Zero reached: offsets exceed emissions |
 | `debit` | positive | number | object | Carbon debit remaining |
 
 `zero-reported` is deliberately not presented as an achievement.
@@ -656,6 +701,8 @@ E_Net   = 1639.296 − 1053.16 = 586.136
 ## 8. Recommendation calculation methodology
 
 Given only when `status` is `debit`. All are **estimates pending methodology approval**. The three are **alternatives**; each covers the whole debit.
+
+**Which strategies are returned.** Whenever there is a remaining debit, all three: `treesOnly`, `solarOnly` and `combined`. A home without solar gets them too: its required capacity is the full debit ÷ solar per kWp, and panels use the typed or default (350 Wp) rating. If a typed panel rating of `0` is sent, `panels` is `null` and only the kWp figures are given. (Before the revision of 15 December 2026 the two solar strategies were `null` for homes without solar.) The web app shows all three at once, in the order Trees Only, Solar Only, Both Combined, each with its offset, surplus and remaining debit; each keeps its own species selection.
 
 ### 8.1 Solar only (`recommendations.solarOnly`)
 
@@ -730,15 +777,14 @@ Solar + trees: T = 293.068, share = 146.534
 
 The dataset is [`data/tree-species.json`](../data/tree-species.json). Each active species has: `id`, `commonName`, `scientificName`, `co2PerTreePerTwoMonths`, `reportingPeriod`, `source`, `publicationYear`, `methodology` and `verification`. The file also lists `excluded` species with a `reason`, which are never selectable. To add or change a species, edit this file only.
 
-#### Active species (7)
+#### Active species (6)
 
 | `id` | Common name | Scientific name | kg CO₂e / tree / 2 months |
 |---|---|---|---:|
 | `indian-almond` | Indian Almond (Badam) | *Terminalia catappa* | 4.75 |
-| `banyan` | Banyan | *Ficus benghalensis* | 11.67 |
-| `false-ashoka` | False Ashoka (Mast Tree) | *Monoon longifolium* | 4.04 |
+| `banyan` | Banyan (Vad) | *Ficus benghalensis* | 11.67 |
+| `false-ashoka` | Ashopalav (False Ashoka) | *Monoon longifolium* | 4.04 |
 | `date-palm` | Date Palm | *Phoenix dactylifera* | 11.19 |
-| `copperpod` | Copperpod (Yellow Flame Tree) | *Peltophorum pterocarpum* | 5.25 |
 | `mango` | Mango | *Mangifera indica* | 9.51 |
 | `neem` | Neem | *Azadirachta indica* | 11.49 |
 
@@ -746,13 +792,14 @@ The dataset is [`data/tree-species.json`](../data/tree-species.json). Each activ
 
 | Species | Reason |
 |---|---|
+| Copperpod (*Peltophorum pterocarpum*) | Removed from the list at the project team's request |
 | Vilayati Babul (*Prosopis juliflora*) | No rate was supplied, and none could be established from published studies |
 | Rain Tree (*Samanea saman*) | As above |
 | "Unconfirmed" entry in the original spreadsheet | Its identity is unknown, so it is not included at all |
 
 #### Provenance: please read
 
-- **Source of the seven rates:** the table supplied by the project team. The original spreadsheet's title, authors, publication year, method and tree-size assumptions were **not provided**, so `publicationYear` is `null` and `methodology` says it is not stated. This is deliberately not filled in with guesses.
+- **Source of the rates:** the table supplied by the project team. The original spreadsheet's title, authors, publication year, method and tree-size assumptions were **not provided**, so `publicationYear` is `null` and `methodology` says it is not stated. This is deliberately not filled in with guesses.
 - **Period:** all rates are already per two months, the same period as the rest of the application. No conversion was applied.
 - **Independent verification:** **not achieved.** The rates are labelled "not independently corroborated" in the data file.
 
@@ -773,11 +820,15 @@ Web searches were made for each species and for the two missing rates. This is a
 
 Published values mix carbon with CO₂, stored carbon with annual uptake, and trees of very different ages, with results that differ by orders of magnitude. **No source was found that confirms or contradicts any supplied rate, so none was changed.** Prosopis and Samanea were excluded because there is no value to use.
 
+**Second search, 15 December 2026** (Peepal, Jamun, Amla, Tamarind and other local species): no per-tree annual figure was found that states CO₂ rather than carbon, an annual rate rather than a stored total, and tree size or age, consistently enough to use. One Gujarat study reports averages by age for all species together, which is not a species factor. **No species was added.**
+
 Recommended next step: obtain the original spreadsheet's source and method from whoever prepared it, then fill in `source`, `publicationYear` and `methodology` and update `verification`.
 
 ---
 
 ## 9. Mobile application integration guide
+
+**Changes of 14 December 2026** (update any client written before this): `lpg` (kg) was replaced by `lpgCylinders`; `kwp`, `height` and `dbh` are no longer accepted; `net` is never negative; `solarOnly` and `combined` can be `null`; Copperpod was removed from the species list.
 
 The mobile app should be an **input and display layer**. It sends what the user typed and shows what the server returns. Do not reimplement carbon formulas in the app: a second copy would drift from this one, and factor changes in Supabase would not reach it.
 
@@ -945,6 +996,8 @@ interface SolarOption { requiredKwp: number; panelWp: number | null; panels: num
 interface TreeOption { count: number; sequestration: number; debitCovered: number; surplus: number; }
 
 interface CalculateResponse {
+  defaultedFields: { key: string; value: string }[];
+  incompleteEstimates: ("petrol" | "diesel" | "cng")[];
   period: string; unit: string;
   gross: number;
   sequestration: { solar: number; trees: number; total: number };
@@ -955,12 +1008,12 @@ interface CalculateResponse {
   progress: number | null;
   method: { solarPerKwp: number; solarYield: number; gridFactor: number; periodMonths: number; treeFactor: number };
   sources: { key: string; label: string; unit: string; quantity: number; factor: number;
-    emissions: number; excluded: boolean }[];
+    emissions: number; excluded: boolean; cylinders?: number; estimated?: boolean; estimate?: { spend: number; price: number } }[];
   recommendations: null | {
     status: string;
-    solarOnly: SolarOption;
+    solarOnly: SolarOption | null;
     treesOnly: TreeOption;
-    combined: { share: number; solar: SolarOption; trees: TreeOption; offset: number; surplus: number };
+    combined: null | { share: number; solar: SolarOption; trees: TreeOption; offset: number; surplus: number };
   };
   invalidFields: { key: string; label: string; entered: string }[];
   blankFieldsCountedAsZero: string[];
@@ -1016,7 +1069,7 @@ Captured from the backend on 10 December 2026. In the shortened examples, `sourc
 Request:
 
 ```json
-{"values":{"kwh":"1424","lpg":"14.2","wood":"30","petrol":"40","panels":"12","wp":"350","trees":"5"}}
+{"values":{"kwh":"1424","lpgCylinders":"1","wood":"30","petrol":"40","panels":"12","wp":"350","trees":"5"}}
 ```
 
 Full response (200):
@@ -1026,13 +1079,21 @@ Full response (200):
   "period": "2 months",
   "unit": "kg CO2e per 2 months",
   "gross": 1639.296,
-  "sequestration": { "solar": 1028.16, "trees": 25, "total": 1053.16 },
+  "sequestration": {"solar": 1028.16, "trees": 25, "total": 1053.16},
   "solarCapacityKwp": 4.2,
   "net": 586.136,
   "status": "debit",
   "netZeroOrBetter": false,
   "progress": 0.6424465136253612,
-  "method": { "solarPerKwp": 244.8, "solarYield": 120, "gridFactor": 1.02, "periodMonths": 2, "treeFactor": 5 },
+  "method": {
+    "solarPerKwp": 244.8,
+    "solarYield": 120,
+    "gridFactor": 1.02,
+    "periodMonths": 2,
+    "treeFactor": 5,
+    "lpgCylinderKg": 14.2,
+    "defaultPanelWp": 350
+  },
   "sources": [
     {
       "key": "kwh",
@@ -1057,6 +1118,7 @@ Full response (200):
       "label": "LPG",
       "unit": "kg",
       "quantity": 14.2,
+      "cylinders": 1,
       "factor": 2.98,
       "emissions": 42.315999999999995,
       "excluded": false
@@ -1075,6 +1137,7 @@ Full response (200):
       "label": "Petrol",
       "unit": "litres",
       "quantity": 40,
+      "estimated": false,
       "factor": 2.3,
       "emissions": 92,
       "excluded": false
@@ -1084,6 +1147,7 @@ Full response (200):
       "label": "Diesel",
       "unit": "litres",
       "quantity": 0,
+      "estimated": false,
       "factor": 2.7,
       "emissions": 0,
       "excluded": false
@@ -1093,6 +1157,7 @@ Full response (200):
       "label": "CNG",
       "unit": "kg",
       "quantity": 0,
+      "estimated": false,
       "factor": 2.7,
       "emissions": 0,
       "excluded": false
@@ -1108,7 +1173,7 @@ Full response (200):
       "offset": 599.7600000000001,
       "surplus": 13.624000000000137
     },
-    "treesOnly": { "count": 118, "sequestration": 590, "debitCovered": 586.136, "surplus": 3.8640000000000327 },
+    "treesOnly": {"count": 118, "sequestration": 590, "debitCovered": 586.136, "surplus": 3.8640000000000327},
     "combined": {
       "share": 293.068,
       "solar": {
@@ -1119,13 +1184,15 @@ Full response (200):
         "offset": 342.71999999999997,
         "surplus": 49.65199999999999
       },
-      "trees": { "count": 59, "sequestration": 295, "debitCovered": 293.068, "surplus": 1.9320000000000164 },
+      "trees": {"count": 59, "sequestration": 295, "debitCovered": 293.068, "surplus": 1.9320000000000164},
       "offset": 637.72,
       "surplus": 51.58400000000006
     }
   },
   "invalidFields": [],
-  "blankFieldsCountedAsZero": [ "kwp", "png", "diesel", "cng", "height", "dbh" ],
+  "blankFieldsCountedAsZero": ["png", "diesel", "cng"],
+  "defaultedFields": [],
+  "incompleteEstimates": [],
   "notes": [
     "Material usage is not included because no material quantities or emission factors were supplied.",
     "Fields left blank are counted as 0."
@@ -1133,10 +1200,10 @@ Full response (200):
 }
 ```
 
-### 10.2 Calculate: no panel wattage (House 1)
+### 10.2 Calculate: no solar, petrol estimated from spending
 
 ```json
-{"values":{"kwh":"1680","lpg":"28.4","wood":"40","petrol":"10"}}
+{"values":{"kwh":"1680","lpgCylinders":"2","wood":"40","petrolSpend":"1000","petrolPrice":"100"}}
 ```
 
 ```json
@@ -1144,7 +1211,7 @@ Full response (200):
   "period": "2 months",
   "unit": "kg CO2e per 2 months",
   "gross": 1891.2320000000002,
-  "sequestration": { "solar": 0, "trees": 0, "total": 0 },
+  "sequestration": {"solar": 0, "trees": 0, "total": 0},
   "solarCapacityKwp": 0,
   "net": 1891.2320000000002,
   "status": "debit",
@@ -1152,32 +1219,14 @@ Full response (200):
   "progress": 0,
   "recommendations": {
     "status": "Estimate pending methodology approval",
-    "solarOnly": {
-      "requiredKwp": 7.72562091503268,
-      "panelWp": null,
-      "panels": null,
-      "actualKwp": null,
-      "offset": 1892.304,
-      "surplus": 1.071999999999889
-    },
-    "treesOnly": { "count": 379, "sequestration": 1895, "debitCovered": 1891.2320000000002, "surplus": 3.7679999999998017 },
-    "combined": {
-      "share": 945.6160000000001,
-      "solar": {
-        "requiredKwp": 3.86281045751634,
-        "panelWp": null,
-        "panels": null,
-        "actualKwp": null,
-        "offset": 947.3760000000001,
-        "surplus": 1.759999999999991
-      },
-      "trees": { "count": 190, "sequestration": 950, "debitCovered": 945.6160000000001, "surplus": 4.383999999999901 },
-      "offset": 1897.3760000000002,
-      "surplus": 6.1440000000000055
-    }
+    "solarOnly": null,
+    "treesOnly": {"count": 379, "sequestration": 1895, "debitCovered": 1891.2320000000002, "surplus": 3.7679999999998017},
+    "combined": null
   },
   "invalidFields": [],
-  "blankFieldsCountedAsZero": [ "panels", "wp", "kwp", "png", "diesel", "cng", "trees", "height", "dbh" ],
+  "blankFieldsCountedAsZero": ["panels", "png", "diesel", "cng", "trees"],
+  "defaultedFields": [{"key": "wp", "value": "350"}],
+  "incompleteEstimates": [],
   "notes": [
     "Material usage is not included because no material quantities or emission factors were supplied.",
     "Fields left blank are counted as 0."
@@ -1196,7 +1245,7 @@ Full response (200):
   "period": "2 months",
   "unit": "kg CO2e per 2 months",
   "gross": 0,
-  "sequestration": { "solar": 0, "trees": 0, "total": 0 },
+  "sequestration": {"solar": 0, "trees": 0, "total": 0},
   "solarCapacityKwp": 0,
   "net": null,
   "status": "none",
@@ -1204,7 +1253,9 @@ Full response (200):
   "progress": null,
   "recommendations": null,
   "invalidFields": [],
-  "blankFieldsCountedAsZero": [ "kwh", "panels", "wp", "kwp", "lpg", "png", "wood", "petrol", "diesel", "cng", "trees", "height", "dbh" ],
+  "blankFieldsCountedAsZero": ["kwh", "panels", "lpgCylinders", "png", "wood", "petrol", "diesel", "cng", "trees"],
+  "defaultedFields": [{"key": "wp", "value": "350"}],
+  "incompleteEstimates": [],
   "notes": [
     "Material usage is not included because no material quantities or emission factors were supplied.",
     "Fields left blank are counted as 0."
@@ -1215,7 +1266,7 @@ Full response (200):
 ### 10.4 Calculate: only offsets entered
 
 ```json
-{"values":{"kwp":"1","trees":"2"}}
+{"values":{"panels":"4","trees":"2"}}
 ```
 
 ```json
@@ -1223,15 +1274,17 @@ Full response (200):
   "period": "2 months",
   "unit": "kg CO2e per 2 months",
   "gross": 0,
-  "sequestration": { "solar": 244.8, "trees": 10, "total": 254.8 },
-  "solarCapacityKwp": 1,
+  "sequestration": {"solar": 342.71999999999997, "trees": 10, "total": 352.71999999999997},
+  "solarCapacityKwp": 1.4,
   "net": null,
   "status": "no-consumption",
   "netZeroOrBetter": false,
   "progress": null,
   "recommendations": null,
   "invalidFields": [],
-  "blankFieldsCountedAsZero": [ "kwh", "panels", "wp", "lpg", "png", "wood", "petrol", "diesel", "cng", "height", "dbh" ],
+  "blankFieldsCountedAsZero": ["kwh", "lpgCylinders", "png", "wood", "petrol", "diesel", "cng"],
+  "defaultedFields": [{"key": "wp", "value": "350"}],
+  "incompleteEstimates": [],
   "notes": [
     "Material usage is not included because no material quantities or emission factors were supplied.",
     "Fields left blank are counted as 0."
@@ -1250,7 +1303,7 @@ Full response (200):
   "period": "2 months",
   "unit": "kg CO2e per 2 months",
   "gross": 0,
-  "sequestration": { "solar": 0, "trees": 0, "total": 0 },
+  "sequestration": {"solar": 0, "trees": 0, "total": 0},
   "solarCapacityKwp": 0,
   "net": 0,
   "status": "zero-reported",
@@ -1258,7 +1311,9 @@ Full response (200):
   "progress": null,
   "recommendations": null,
   "invalidFields": [],
-  "blankFieldsCountedAsZero": [ "panels", "wp", "kwp", "lpg", "png", "wood", "petrol", "diesel", "cng", "trees", "height", "dbh" ],
+  "blankFieldsCountedAsZero": ["panels", "lpgCylinders", "png", "wood", "petrol", "diesel", "cng", "trees"],
+  "defaultedFields": [{"key": "wp", "value": "350"}],
+  "incompleteEstimates": [],
   "notes": [
     "Material usage is not included because no material quantities or emission factors were supplied.",
     "Fields left blank are counted as 0."
@@ -1269,7 +1324,7 @@ Full response (200):
 ### 10.6 Calculate: net-negative
 
 ```json
-{"values":{"kwh":"10","kwp":"5"}}
+{"values":{"kwh":"10","panels":"20","wp":"250"}}
 ```
 
 ```json
@@ -1277,15 +1332,17 @@ Full response (200):
   "period": "2 months",
   "unit": "kg CO2e per 2 months",
   "gross": 10.2,
-  "sequestration": { "solar": 1224, "trees": 0, "total": 1224 },
+  "sequestration": {"solar": 1224, "trees": 0, "total": 1224},
   "solarCapacityKwp": 5,
-  "net": -1213.8,
+  "net": 0,
   "status": "net-negative",
   "netZeroOrBetter": true,
   "progress": 1,
   "recommendations": null,
   "invalidFields": [],
-  "blankFieldsCountedAsZero": [ "panels", "wp", "lpg", "png", "wood", "petrol", "diesel", "cng", "trees", "height", "dbh" ],
+  "blankFieldsCountedAsZero": ["lpgCylinders", "png", "wood", "petrol", "diesel", "cng", "trees"],
+  "defaultedFields": [],
+  "incompleteEstimates": [],
   "notes": [
     "Material usage is not included because no material quantities or emission factors were supplied.",
     "Fields left blank are counted as 0."
@@ -1296,7 +1353,7 @@ Full response (200):
 ### 10.7 Calculate: an invalid entry
 
 ```json
-{"values":{"kwh":"100","lpg":"-3"}}
+{"values":{"kwh":"100","lpgCylinders":"-3"}}
 ```
 
 ```json
@@ -1304,7 +1361,7 @@ Full response (200):
   "period": "2 months",
   "unit": "kg CO2e per 2 months",
   "gross": 102,
-  "sequestration": { "solar": 0, "trees": 0, "total": 0 },
+  "sequestration": {"solar": 0, "trees": 0, "total": 0},
   "solarCapacityKwp": 0,
   "net": 102,
   "status": "debit",
@@ -1312,32 +1369,14 @@ Full response (200):
   "progress": 0,
   "recommendations": {
     "status": "Estimate pending methodology approval",
-    "solarOnly": {
-      "requiredKwp": 0.41666666666666663,
-      "panelWp": null,
-      "panels": null,
-      "actualKwp": null,
-      "offset": 102.816,
-      "surplus": 0.8160000000000025
-    },
-    "treesOnly": { "count": 21, "sequestration": 105, "debitCovered": 102, "surplus": 3 },
-    "combined": {
-      "share": 51,
-      "solar": {
-        "requiredKwp": 0.20833333333333331,
-        "panelWp": null,
-        "panels": null,
-        "actualKwp": null,
-        "offset": 51.408,
-        "surplus": 0.40800000000000125
-      },
-      "trees": { "count": 11, "sequestration": 55, "debitCovered": 51, "surplus": 4 },
-      "offset": 106.408,
-      "surplus": 4.408000000000001
-    }
+    "solarOnly": null,
+    "treesOnly": {"count": 21, "sequestration": 105, "debitCovered": 102, "surplus": 3},
+    "combined": null
   },
-  "invalidFields": [ { "key": "lpg", "label": "LPG", "entered": "-3" } ],
-  "blankFieldsCountedAsZero": [ "panels", "wp", "kwp", "png", "wood", "petrol", "diesel", "cng", "trees", "height", "dbh" ],
+  "invalidFields": [{"key": "lpgCylinders", "label": "LPG cylinders used", "entered": "-3"}],
+  "blankFieldsCountedAsZero": ["panels", "png", "wood", "petrol", "diesel", "cng", "trees"],
+  "defaultedFields": [{"key": "wp", "value": "350"}],
+  "incompleteEstimates": [],
   "notes": [
     "Material usage is not included because no material quantities or emission factors were supplied.",
     "Fields left blank are counted as 0."
@@ -1347,7 +1386,7 @@ Full response (200):
 
 ### 10.8 Species: the list
 
-`GET /api/species`. Only the first two of the seven species are shown; the others have the same shape.
+`GET /api/species`. Only the first two of the six species are shown; the others have the same shape.
 
 ```json
 {
@@ -1374,7 +1413,7 @@ Full response (200):
     },
     {
       "id": "banyan",
-      "commonName": "Banyan",
+      "commonName": "Banyan (Vad)",
       "scientificName": "Ficus benghalensis",
       "co2PerTreePerTwoMonths": 11.67,
       "reportingPeriod": "2 months",
@@ -1563,10 +1602,10 @@ These are current behaviour, recorded so they do not surprise you. None affects 
 
 ### 12.1 Tests in the repository
 
-| Suite | File | Command | Needs | Latest result (12 December 2026) |
+| Suite | File | Command | Needs | Latest result (15 December 2026) |
 |---|---|---|---|---|
-| Calculation unit tests | `tests/calculation.test.mjs` | `npm test` | Node only | **17 of 17 pass** |
-| API integration tests | `tests/api.test.mjs` | `npm run test:api` | Running server and Supabase | **6 of 6 pass** |
+| Calculation unit tests | `tests/calculation.test.mjs` | `npm test` | Node only | **50 of 50 pass** |
+| API integration tests | `tests/api.test.mjs` | `npm run test:api` | Running server and Supabase | **11 of 11 pass** |
 | Browser tests | **not in the repository** | | | see 13.3 |
 
 `tests/factors.mjs` reads the factors out of `db/seed.sql`, so unit tests check the seeded values. They do **not** check the live database; the API tests do.
@@ -1580,9 +1619,9 @@ BASE_URL=http://host:3000 npm run test:api   # another server (Git Bash or macOS
 
 ### 12.2 What is covered
 
-**Unit (17):** seed values; all seven factors; House 1 and 2 nets; result states; invalid entries including objects; entry helpers; solar capacity precedence; three strategies for both houses; panel rounding; the species dataset (7 active species, supplied rates, 2 excluded with no rate); Strategy 2 with one and several species; Strategy 3 with one and several species (target is half the debit); independence of the two plans and no effect on the footprint; whole-number rounding and exact multiples; 19 kinds of invalid species request.
+**Unit (54):** seed values; all seven factors; House 1 and 2 nets; result states; invalid entries including objects; entry helpers; solar capacity from panels × Wp; LPG cylinders; surplus reported as 0; all three strategies offered with or without solar; panel rounding and default; bill parser; periods; **workbook template matches the calculator fields; blank cells kept apart from an entered 0; missing, invalid, negative, duplicate, empty, solar-only and incomplete-estimate rows all reported; bad files refused; community totals equal the sum of the households; averages; localities; a community is not one household times a count; community strategies; fuel price file has no invented values**; translations (every string in three languages, same placeholders, correct script); database access rules of the unused `community.sql` on an embedded Postgres.
 
-**API (6):** pages respond; live calculation for both houses; bad calculate requests and 405; species list; species plans for both strategies; bad species requests and 405.
+**API (16):** pages respond (including `/assess`, `/assess/community`, `/plantation`); live calculation for both houses; bad calculate requests and 405; species list and plans; bill upload and bad files; panel default and fuel estimate; **template download; workbook validate then calculate with live factors; rejected requests (wrong file, bad details, bad period, no valid rows, 413 over 5 MB, no file, unknown column); privacy (no route returns an earlier upload, nothing left in the temp folder, no file or database writes in the community code); removed routes return 404**; organisations list.
 
 **Not covered by automated tests:** the `loadFactors` failure paths, Supabase permissions, and all interface behaviour.
 
@@ -1590,6 +1629,11 @@ BASE_URL=http://host:3000 npm run test:api   # another server (Git Bash or macOS
 
 These were done with temporary scripts during development. They cannot be rerun from this repository; add them if you need them repeatable.
 
+- **Browser journey, 15 December 2026** (85 checks, `tests/browser-journey.mjs`, rerunnable, real server and Supabase factors, made-up workbook): home → assessment choice → name → five steps (LPG dropdown 1 to 10 and "28.4 kg LPG", vehicle cards, estimate, actual-quantity priority, edited price, incomplete diesel estimate) → results with all three strategies in order → report title with and without a name; village flow: details, template link, bad file, preview with errors, calculate, totals, no household rows in the report; language kept across navigation, back and reload; no leftover English in Gujarati and Hindi; fixed language selector does not move or overlap at phone width; no sideways scroll; no console errors. All passed.
+- **Removed with the account workflow:** the 37-check browser run of 15 December 2026 for dashboards. The 14 December language run and the 15 December input run were written for the earlier screens (LPG as a typed field, one strategy at a time, a link instead of a button for the estimate); their checks that still apply are covered by the journey above.
+- **Browser run, input features, 15 December 2026** (41 checks, temporary script, **synthetic** bill pictures): default and editable panel capacity, OCR of a picture, review and edit, adding a second bill, amount-only bill leaves units empty, bad file, manual entry, fuel estimate and precedence, results and report labels, translated tab titles across navigation, reload and back, phone width, no console errors. All passed.
+- **Browser run, languages and PDF, 14 December 2026** (41 checks, temporary script: every screen in Gujarati and Hindi with no leftover English words, saved language across pages, Save as PDF, report contents, PDFs rendered in three languages, phone width, no console errors): all passed.
+- **Browser run, 14 December 2026** (17 checks, temporary script: step order, removed fields, calculated solar total, cylinder conversion, negative input, radio selection, hidden solar strategies, surplus shown as 0, species list, phone width): all passed.
 - **Browser run, general** (headless Edge, 16 checks: navigation, negative input, five result states, three strategies, phone width, console errors): all passed on 12 December 2026.
 - **Browser run, species** (39 checks: exactly two Choose Tree Species buttons, none in Solar Only, calculator, landing or onboarding pages; expand and collapse; single and multiple selection and deselection; Strategy 2 and 3 plans; independent selections; Strategy 1 text unchanged after all interactions; no panel for net-negative, offsets-only or empty results; phone width): all passed on 12 December 2026.
 - **Live permission check:** update with the publishable key refused.
@@ -1622,7 +1666,7 @@ Result on 10 December 2026: `/api/calculate` returned 503 after about 7 seconds 
 - Row Level Security is enabled and writes are refused.
 - Calculation and database code is not in the browser bundle (checked after building).
 - `.env.local` and PDF files are listed in `.gitignore`.
-- Household entries are not stored or logged. The server logs only the reason factors could not be loaded.
+- Household entries and uploaded workbooks are not stored or logged. The community route reads the workbook from memory and discards it with the request ([19.9](#199-privacy)).
 - `npm audit` reported no known vulnerabilities on 10 December 2026.
 - The species dataset is a public data file. It is sent to the browser, which lists species from it, and contains no secrets. `/api/species` has the same missing authentication and rate limiting as `/api/calculate`.
 
@@ -1630,7 +1674,7 @@ Result on 10 December 2026: `/api/calculate` returned 503 after about 7 seconds 
 
 | Gap | Risk | Before production |
 |---|---|---|
-| No authentication | Anyone who can reach the server can use the API | Add if data or usage must be restricted |
+| No authentication | Anyone who can reach the server can calculate and upload files | Add rate limits and, if needed, sign-in before a public deployment |
 | No rate limiting | Each calculation queries Supabase; easy to exhaust quotas | Limit at a proxy or in middleware; consider caching factors |
 | No CORS headers | Other web origins are blocked | Add only if a web client needs it |
 | No request size or value limits | Wasteful requests | Add limits |
@@ -1666,7 +1710,7 @@ There is **no deployment configuration** in the project (no Dockerfile, CI or ho
 - One column heading says "Monthly" while the figures are two-monthly. The app treats them as two-monthly.
 - The sheet's "Suggested" columns have no stated formula and do not match this method.
 - Oxygen production data has not been supplied.
-- The species table's original source (title, authors, year, method and tree size) was not provided. The seven rates are labelled as supplied and **not independently verified**; the literature check could not confirm or replace them ([8.5](#85-species-dataset-and-research)).
+- The species table's original source (title, authors, year, method and tree size) was not provided. The six rates are labelled as supplied and **not independently verified**; the literature check could not confirm or replace them ([8.5](#85-species-dataset-and-research)).
 - No rate could be established for Prosopis juliflora or Samanea saman, so they are not selectable.
 
 ---
@@ -1711,9 +1755,569 @@ Server-side messages appear in the terminal running `npm start` or `npm run dev`
 | kWp / Wp | Kilowatt-peak / watt-peak, rated solar capacity |
 | SCM | Standard cubic metre, the PNG billing unit |
 | PNG / LPG / CNG | Piped natural gas / liquefied petroleum gas / compressed natural gas |
-| DBH | Diameter at breast height, about 130 cm above ground |
 | Established tree | A grown tree, assumed to absorb 5 kg CO₂e per two months |
 | Species plan | The number of plants of each chosen species needed to cover a strategy's tree target |
 | Tree target | The carbon the trees must cover: the whole debit (Strategy 2) or half of it (Strategy 3) |
 | RLS | Row Level Security, PostgreSQL's per-row access rules |
 | Publishable key | Supabase's public, limited client key |
+
+---
+
+## 16. Localisation
+
+The interface is available in **English, Gujarati and Hindi**. The API is unchanged and always answers in English; each client translates what it displays.
+
+> The Gujarati and Hindi texts were written for this project and have **not been reviewed by a native speaker**.
+
+### 16.1 Parts
+
+| File | Role | Reusable by mobile |
+|---|---|---|
+| `lib/i18n/messages.json` | Every translatable string: `{ "English text": { "gu": "…", "hi": "…" } }` | **Yes, use it as is** |
+| `lib/i18n/translate.js` | Lookup and placeholders. No React | **Yes**, in a JavaScript app |
+| `components/i18n/LanguageProvider.js` | Web: current language, `useT()`, `<T k>` | No |
+| `components/i18n/LanguageSwitcher.js` | Web: the three-button switch | No |
+
+### 16.2 Methods
+
+| Method | Signature | Behaviour |
+|---|---|---|
+| `LANGUAGES` | constant | `[{ code: "en"\|"gu"\|"hi", name, locale }]` |
+| `lookup(lang, text)` | strings | Translation, or the English text if missing |
+| `parts(lang, text, params)` | | Translation split at `{name}` placeholders, with `params` substituted. Lets a client insert styled elements |
+| `translate(lang, text, params)` | | `parts(...)` joined to a string |
+| `LanguageProvider`, `useLanguage()` | web | Holds `lang`; saves it in `localStorage` under `carbon-chain-language`; sets `<html lang>` |
+| `useT()` | web | Returns `t(text, params)` |
+| `T({ k })` | web | `t(k)` as an element, for server components |
+
+### 16.3 Rules
+
+- The **key is the English sentence**. Placeholders such as `{n}` must appear in all three.
+- What is translated: interface text, field labels and hints, validation messages, result wording, strategy names, species common names, the report.
+- Not translated: the brand name, unit symbols (`kWh`, `Wp`, `kWp`, `SCM`), formula names (`E_Net`, `E_Total`, `S_Total`), scientific names, and digits.
+- The browser tab title and meta description are translated in the browser (see [16.6](#166-tab-titles-and-consistency)). The server-rendered metadata, which search engines read, is English.
+- The server renders English first; the saved language applies as soon as the page loads.
+
+### 16.4 Using the translations in the mobile app
+
+API responses carry English strings. Pass them through `translate`:
+
+| Response value | Translate |
+|---|---|
+| `sources[].label`, `invalidFields[].label` | yes |
+| `recommendations.status` | yes |
+| `status` (a code) | map to the wording in [9.6](#96-interpreting-the-calculation), then translate |
+| species `commonName` | yes (never the scientific name) |
+| `error` | yes; known messages are in the file, others fall back to English |
+| `notes` | not in the message file; show your own translated disclosures |
+
+```js
+import { translate } from "./translate.js";   // copy translate.js and messages.json together
+translate("gu", "Step {n} of 5", { n: 2 });   // "5 માંથી પગલું 2"
+```
+
+To change or add a string, edit `messages.json` and run `npm test`, which fails on a missing language, a wrong script or a mismatched placeholder.
+
+### 16.5 Fonts
+
+The web app loads Noto Sans Gujarati and Noto Sans Devanagari (only when needed). A mobile app must use fonts that shape these scripts; letter spacing should not be tightened.
+
+### 16.6 Tab titles and consistency
+
+`LanguageProvider` exports `PAGE_TITLES` (by path) and `PAGE_DESCRIPTION`. An effect sets `document.title` and the description for the current path and language, and a `MutationObserver` on `<head>` re-applies them when Next.js writes the English metadata during navigation. The choice is stored in `localStorage`, so it survives reloads and navigation, and a `storage` listener updates other open tabs. A new page must be added to `PAGE_TITLES`.
+
+A mobile app should likewise keep one saved language setting and apply it to screen titles.
+
+---
+
+## 17. PDF export
+
+### 17.1 How it works
+
+**Save as PDF** on the results page calls the browser's print function; the user chooses "Save as PDF" as the printer. No library, no server method and **no API endpoint** is involved.
+
+```mermaid
+flowchart LR
+  A["Result from POST /api/calculate"] --> R["components/report/Report.js"]
+  V["Typed entries and auto-filled field names"] --> R
+  P["Species plans from POST /api/species"] --> R
+  R --> PR["#print-report, attached to body"]
+  PR -->|window.print| PDF["PDF made by the browser"]
+```
+
+- `Report` is rendered into `<body>` and hidden on screen. Print styles in `app/globals.css` show only the report, on A4 with 14 mm margins.
+- This approach was chosen because the browser shapes Gujarati and Hindi correctly.
+
+### 17.2 Report contents
+
+Date and period; net result and progress; every field with what was entered (or "counted as 0"); emissions by category with quantity and factor; solar capacity and offsets; all strategies available to the household; any species plans the user built; method, factors and limitations. The language is the one selected on screen.
+
+Household reports come from the results page ("[Name]'s Carbon Footprint Report", or "Household Carbon Footprint Report" without a name). The village or city report is printed from the community results page (`components/assess/CommunityReport.js`).
+
+### 17.3 For the mobile app
+
+The web report cannot be called from outside the browser. A mobile app must build its own PDF from the same `/api/calculate` and `/api/species` responses (for example from an HTML template), using `messages.json` for wording. It must not recalculate any figure.
+
+### 17.4 Limitations
+
+- The user has to pick "Save as PDF" in the print window; the file name and page headers or footers depend on the browser.
+- No file is produced by the app itself; WhatsApp and email sharing were removed with the account workflow.
+
+---
+
+## 18. Input features
+
+### 18.1 `POST /api/bill`
+
+**Source:** `app/api/bill/route.js`. Reads an electricity bill and returns what it found, for the user to check. It does **not** calculate anything or fill in `/api/calculate`.
+
+**Request:** `multipart/form-data` with one part named `file`.
+
+| Rule | Value |
+|---|---|
+| Types | JPG, PNG, WebP, PDF, decided from the file's first bytes |
+| Size | at most 5 MB |
+| PDF | at most 3 pages, containing real text. Scanned PDFs are refused; send a photo |
+| Language | English text. Gujarati-only bills are not read |
+
+```bash
+curl -X POST http://localhost:3000/api/bill -F "file=@bill.jpg"
+```
+
+**Execution flow:**
+
+```mermaid
+flowchart TD
+  A["POST /api/bill"] --> B{"file present and at most 5 MB?"}
+  B -->|no| E["400 or 413"]
+  B -->|yes| C["readBill: fileKind"]
+  C -->|unknown| U["415"]
+  C -->|pdf| P["unpdf: text of up to 3 pages"]
+  C -->|image| O["tesseract.js OCR, 45 s limit"]
+  P --> Q["parseBill"]
+  O --> Q
+  Q --> R["200: fields, candidates, warnings"]
+```
+
+**Response 200** (captured from a synthetic test bill):
+
+```json
+{
+  "source": "pdf-text",
+  "confidence": null,
+  "fields": {
+    "unitsKwh": {"value": 412, "line": "Units Consumed: 412"},
+    "period": {
+      "start": "2026-09-01",
+      "end": "2026-10-31",
+      "days": 61,
+      "line": "Billing Period: 01-09-2026 to 31-10-2026"
+    },
+    "amountPayable": {"value": 2845.5, "line": "Net Amount Payable Rs. 2,845.50"},
+    "tariff": {"value": "RGPR", "line": "Tariff: RGPR"}
+  },
+  "unitCandidates": [],
+  "warnings": []
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `source` | `"ocr"` (picture) or `"pdf-text"` |
+| `confidence` | OCR confidence 0–100, or `null` for PDF text |
+| `fields.unitsKwh` | `{ value, line }` or `null`. `line` is the bill text it came from |
+| `fields.period` | `{ start, end, days, line }` or `null`; dates as `YYYY-MM-DD` |
+| `fields.amountPayable`, `fields.tariff` | `{ value, line }` or `null` |
+| `unitCandidates` | Filled when different units figures were found; `unitsKwh` is then `null` |
+| `warnings` | Codes below |
+
+| Warning | Meaning |
+|---|---|
+| `units_not_found` | No units. The user must type them |
+| `units_ambiguous` | Choose among `unitCandidates` |
+| `units_unlabelled` | Taken from a bare "NNN kWh" |
+| `period_not_found` | Billing period unknown |
+| `one_month_bill` | Under 46 days: add the other month |
+| `long_period` | Over 75 days |
+| `low_confidence` | OCR confidence under 60 |
+
+**Errors** are `{ "error", "code" }`:
+
+| Status | `code` |
+|---|---|
+| 400 | `no_file`, `unreadable`, `too_many_pages` |
+| 413 | `too_large` |
+| 415 | `unsupported_type` |
+| 422 | `scanned_pdf` |
+| 504 | `timeout` |
+
+**Units are never worked out from the amount payable** or from meter readings. A total includes fixed charges, taxes, subsidies and slab rates.
+
+#### Methods
+
+| Method | File | Behaviour |
+|---|---|---|
+| `parseBill(text)` | `bill-parser.js` | Pure. Returns `{ fields, unitCandidates, warnings }`. Looks for labels such as "Units Consumed"; ignores lines about averages, previous periods, rates and load |
+| `readBill(bytes)` | `bill-reader.js` | Detects the type, gets text (`unpdf` or `tesseract.js`), calls `parseBill`, adds `source` and `confidence` |
+| `fileKind(bytes)` | `bill-reader.js` | `"pdf"`, `"image"` or `null` |
+| `class BillError` | `bill-reader.js` | `code`, `message`, HTTP `status` |
+| `MAX_BYTES`, `MAX_PDF_PAGES` | `bill-reader.js` | 5 MB, 3 |
+
+**Dependencies:** `tesseract.js` 7.0.0, `@tesseract.js-data/eng` 1.0.0 (the model, installed with the app, so no internet is needed), `unpdf` 3.1.0. `next.config.mjs` lists `tesseract.js` in `serverExternalPackages`. The host must run a normal Node.js process; OCR may exceed the limits of small serverless plans.
+
+**Privacy:** the file is held in memory for the request only. It is not written to disk, stored or logged. Only the matched lines are returned.
+
+#### Mobile integration
+
+1. Send the photo or PDF as above. Resize very large camera photos below 5 MB, keeping text sharp.
+2. Show each field **editable**, with its `line`, and every warning.
+3. Fill the consumption field only after the user confirms. Offer to add to a value already entered (two monthly bills).
+4. Keep manual entry available at all times.
+5. Send only `kwh` to `/api/calculate`; the period, amount and tariff are for the user's information.
+
+```js
+const form = new FormData();
+form.append("file", { uri, name: "bill.jpg", type: "image/jpeg" }); // React Native
+const res = await fetch(base + "/api/bill", { method: "POST", body: form }); // no Content-Type header
+const bill = await res.json();
+```
+
+### 18.2 Defaults and configuration
+
+| Variable | Default | Effect |
+|---|---|---|
+| `NEXT_PUBLIC_DEFAULT_PANEL_WP` | 350 | Used when `wp` is blank |
+| `NEXT_PUBLIC_LPG_CYLINDER_KG` | 14.2 | kg per LPG cylinder |
+
+Set in `.env.local` and rebuild. A missing or non-positive value gives the default.
+
+- A blank `wp` is counted as the default by the server and listed in `defaultedFields`. A typed value, including `0`, is used as typed.
+- The default alone is not an entry: an empty form is still `none`.
+- A client should **show** 350 in the field but **not send it** unless the user typed it.
+- Solar capacity is `panels × wp ÷ 1000`. Because of the default, entering only a panel count now counts as having solar.
+
+### 18.3 Fuel estimate from money spent
+
+```
+estimated quantity = money spent ÷ price per litre (CNG: per kg)
+```
+
+Precedence for each of petrol, diesel and CNG:
+
+| Sent | Used | `estimated` |
+|---|---|---|
+| a valid quantity (including `0`) | the quantity | false |
+| no valid quantity; spend and a price above 0 | spend ÷ price | true |
+| spend or price only, or price 0 | 0, and the fuel is listed in `incompleteEstimates` | false |
+| nothing | 0 | false |
+
+- Spend must cover the same **two months**. The server uses only the price it is sent. The web app looks the price up itself for the assessment city ([19.5](#195-fuel-prices-and-the-vehicle-cards)) and sends it with the amount spent; the user never sees or types it.
+- Spend and price are validated like other numbers; invalid ones appear in `invalidFields`.
+- `estimatedQuantity(values, fuel)` returns the number or `null`. `incompleteEstimates(values)` returns the fuel list. Both are pure, in `lib/entries.js`.
+- Clients must label each figure as entered or estimated, using `sources[].estimated`.
+
+### 18.4 Known limitations
+
+- Bill reading has been tested only with synthetic bills. Real layouts from Gujarat suppliers have not been tried, so expect missed fields until the labels are tuned on samples.
+- Electricity can be estimated from money spent only through the tariff estimate in [19.14](#1914-electricity-estimate-from-money-spent); it is approximate.
+- A price that changed during the two months gives an approximate quantity.
+
+---
+
+## 19. Guided journey and community assessment
+
+This chapter replaces the earlier account, dashboard and CSV-import design. Revision of 15 December 2026.
+
+### 19.1 The journey
+
+```mermaid
+flowchart LR
+  A["/ Onboarding"] --> B["/home"]
+  B -->|Calculate Your Carbon Footprint| C["/assess<br/>choose assessment"]
+  C -->|Individual / Household<br/>optional name| D["/calculator<br/>five steps"]
+  D --> E["Results and<br/>three strategies"]
+  E --> F["Save as PDF<br/>Name's Carbon Footprint Report"]
+  C -->|Village / City| G["/assess/community"]
+  G --> H["Village or city<br/>details"]
+  H --> I["Upload Excel"]
+  I --> J["Check and preview"]
+  J -->|Confirm| K["Results"]
+  K --> L["Save as PDF<br/>community report"]
+  D -. Back to Home .-> B
+  G -. Back to Home .-> B
+```
+
+| Route | Purpose |
+|---|---|
+| `/` | Onboarding (unchanged) |
+| `/home` | Landing page; one primary button, "Calculate Your Carbon Footprint" |
+| `/assess` | Two choices. The household card asks for an optional name, the city or village, the district and whether the home is in a city or a Gram Panchayat village |
+| `/calculator` | The five steps, review and results (calculation unchanged) |
+| `/assess/community` | Village or city workflow |
+| `/plantation` | Find Plantation Organisations & Nurseries Near You; linked from the recommendations |
+
+There is **no navigation bar**. Every page after the home page has a "Back to Home" link (except the bottom of the results and report pages, where it was removed; the page header and the Edit / Save as PDF / Start again buttons remain) that does not depend on the browser's Back button. The language selector is rendered once in `app/layout.js`, `position: fixed`, outside every page, so it stays in the same place while the page scrolls and is hidden when printing. Pages leave 4 rem at the top for it, so it overlaps no heading or field (checked at 375 px wide). The chosen language is kept in `localStorage` and applied on every page, on reload and on browser back and forward.
+
+**Name and location.** Entered on `/assess`, kept in `sessionStorage` for the browser tab only (`lib/profile.js`). The name titles the report and is never sent to the server. The city and district are sent only to `/api/fuel-prices` and `/api/places` to look up prices and nearby places; no street address is asked for. City and district are required before the calculator opens (the district is chosen from a list of Gujarat districts). For a village or city assessment the district is required and validated on the server (`canonicalDistrict`), and the place name is used as the plantation search location. No name gives "Household Carbon Footprint Report". The location is not printed on the household report.
+
+### 19.2 What was removed
+
+| Removed | Notes |
+|---|---|
+| `/account`, `/dashboard` and all links to them | |
+| "Save this record" and the saved-record workflow | Nothing is saved |
+| `/api/me`, `/api/household/*`, `/api/village/*`, `/api/city` | Now return 404 |
+| Sarpanch, village and city dashboards, drives, CSV import, WhatsApp and email sharing | The Excel workflow replaces the dashboards |
+| `lib/server/api.js`, `lib/server/import.js`, `lib/csv.js`, browser Supabase client | |
+
+**Kept, but unused:** `db/community.sql`, `db/community-setup-example.sql` and `tests/rls.test.mjs` (it tests that SQL on an embedded Postgres). `lib/server/aggregate.js` and `lib/period.js` are still used. `@supabase/supabase-js` is still used by the server to read `emission_factors`.
+
+**Database cleanup, only if you ran `db/community.sql` in Supabase.** The app no longer reads or writes these tables. Dropping them is a separate decision and loses any data in them. To remove them:
+
+```sql
+drop table if exists public.drives, public.assessments, public.memberships, public.households,
+  public.localities, public.villages, public.cities cascade;
+drop function if exists public.city_records(uuid, date), public.claim_household(text),
+  public.release_household(uuid), public.can_use_household(uuid), public.is_city_admin(uuid),
+  public.is_sarpanch(uuid), public.stamp_assessment() cascade;
+```
+
+Check the function signatures in `db/community.sql` before running it. Registered users remain in Supabase Authentication until deleted there. `emission_factors` is untouched.
+
+### 19.3 LPG input
+
+`lpgCylinders` is a dropdown: no choice, or 1 to 10 cylinders. Choosing a count shows the weight in large type and the formula beneath it: **28.4 kg LPG** / "2 cylinders × 14.2 kg per cylinder". The weight comes from `LPG_CYLINDER_KG` (`NEXT_PUBLIC_LPG_CYLINDER_KG`, default 14.2), not from a number typed into the interface. The field stays optional, and the value sent is still the string `"2"`, so validation and the LPG calculation are unchanged. Part cylinders can no longer be entered in the web form; the API and the workbook still accept them.
+
+### 19.4 Vehicle cards
+
+Petrol, diesel and CNG each show an icon, the fuel name, the quantity box and a button, "Estimate using money spent". Pressing it reveals one box, the amount spent (₹). The price is not shown, not asked for and not explained. As the amount is typed the quantity box fills with spend ÷ price and is marked "Estimated"; it updates at once when the amount changes. A quantity the user types always wins, with the note "Your actual quantity is used, not the estimate." If no price is held for the city, the box is replaced by "Automatic estimation is temporarily unavailable. Please enter the quantity." and the quantity box works as before. The results say "entered by you" or "estimated from ₹spend spent" per fuel. The two are never added. Source names, dates and formulas appear only in this document.
+
+### 19.5 Fuel prices and the vehicle cards
+
+One file, `data/fuel-prices.json`, read through `lib/fuel-prices.js`, served by `GET /api/fuel-prices?city=&district=` (cacheable for an hour). No component holds a price. The page `Calculator.js` fetches the prices once for the assessment city and gives them to the cards.
+
+| City | Petrol ₹/litre | Diesel ₹/litre | CNG ₹/kg |
+|---|---|---|---|
+| Ahmedabad | 102.15 | 98.27 | 100.77 |
+| Surat | 101.82 | 97.95 | 93.76 |
+| Vadodara | 101.46 | 97.57 | 98.95 |
+| Rajkot | 101.59 | 97.72 | 93.76 |
+| Gandhinagar | 102.04 | 98.15 | 93.76 |
+
+**Source and trust.** Read on 15 December 2026 from GoodReturns city pages (an aggregator, not an oil company or government site). The pages showed that date. One other aggregator (BankBazaar) gave ₹101.83 for Ahmedabad petrol on the same date against ₹102.15, so these figures can differ from the pump by some rupees. No oil-company or government price feed was found, so **prices are not fetched live**. The file is the cache: edit `asOf` and the values to refresh it.
+
+**Rules.** Only an exact city match gets a price; a town in the same district does not borrow its neighbour's price (`reason: no_data`). A price older than `FUEL_PRICE_MAX_AGE_DAYS` (default 30) is refused (`reason: stale`). In both cases the card says automatic estimation is temporarily unavailable and keeps the quantity box. The held price is sent to `/api/calculate` only once an amount spent is typed.
+
+**To update:** replace the values and `asOf` in `data/fuel-prices.json` and rebuild. `tests/tariff-fuel-places.test.mjs` checks the file (dated, every price above 0) and the refusal rules.
+
+**Limitations:** five cities only; prices are as of one date; a regional price change after that date is not reflected.
+
+### 19.6 The three strategies
+
+The recommendation section first shows only three buttons (tabs): **Trees Only**, **Solar Only** and **Both Combined (Solar + Trees)**. Nothing is open at first. Choosing one highlights it and shows only its card (requirements, expected offset, surplus and remaining debit after the strategy); the other two are hidden but stay mounted, so a species selection is kept when switching. The same tabs are used for the village or city results. The formulas, factors, rounding and species selection are unchanged ([section 8](#8-recommendation-calculation-methodology)). Under the tabs, a button-style card, "Connect with Plantation Organisations & Nurseries →", opens `/plantation` (in a new tab for the village or city results, so the page is not lost).
+
+### 19.7 API reference
+
+#### `POST /api/community`
+
+`multipart/form-data`. Needs no sign-in. Every response has `Cache-Control: no-store`.
+
+| Field | Required | Notes |
+|---|---|---|
+| `file` | yes | An `.xlsx` workbook, up to 5 MB |
+| `mode` | yes | `validate` checks only. `calculate` checks and calculates |
+| `kind` | calculate | `village` or `city` |
+| `name` | calculate | Village or city name, 1 to 100 characters |
+| `district` | no | Up to 100 characters |
+| `state` | calculate | 1 to 100 characters |
+| `period` | calculate | First day of a two-month period, for example `2026-11-01` ([`lib/period.js`](../lib/period.js)) |
+
+The same file is sent again for `calculate`, because the server keeps nothing between requests.
+
+**`validate` returns** `{ summary: { rows, ready, excluded }, errors: [{ line, code, column?, value?, firstLine? }], preview: [{ line, id, locality, inputs }] }`. `preview` holds the first 10 ready rows. `inputs` holds only what was typed.
+
+**`calculate` returns**
+
+```json
+{
+  "details": { "kind": "village", "name": "Rampura", "district": "Anand", "state": "Gujarat", "period": "2026-11-01" },
+  "summary": { "rows": 5, "ready": 3, "excluded": 2 },
+  "errors": [ { "line": 4, "code": "duplicate_household", "column": "household_id", "value": "H-2", "firstLine": 3 } ],
+  "households": 3,
+  "excludedRows": 2,
+  "totals": { "participating": 3, "gross": 3836.53, "solar": 1028.16, "trees": 25, "sequestration": 1053.16, "net": 2783.37,
+              "progress": 0.27, "netZero": false, "categories": { "kwh": 3472.08, "png": 0, "lpg": 126.95, "wood": 122.5, "petrol": 115, "diesel": 0, "cng": 0 },
+              "solarHouseholds": 1, "solarKwp": 4.2, "treeHouseholds": 1, "treeCount": 5 },
+  "averages": { "gross": 1278.84, "net": 927.79 },
+  "distribution": { "inDebit": 3, "netZeroOrBetter": 0 },
+  "incomplete": { "householdsWithBlanks": 3, "blankEntriesCountedAsZero": 12, "bySource": { "kwh": 0, "png": 3, "lpg": 1, "wood": 1, "petrol": 1, "diesel": 3, "cng": 3 } },
+  "localities": [ { "name": "North", "households": 2, "gross": 3530.53, "sequestration": 1053.16, "net": 2477.37 } ],
+  "rows": [ { "id": "H-1", "locality": "North", "status": "debit", "gross": 1891.23, "solar": 0, "trees": 0, "sequestration": 0, "net": 1891.23 } ],
+  "strategies": { "status": "Estimate pending methodology approval", "panelWp": 350,
+                  "treesOnly": {}, "solarOnly": {}, "combined": {} },
+  "method": { "gridFactor": 1.02, "solarYield": 120, "treeFactor": 5 }
+}
+```
+
+`strategies` is `null` when nothing remains. `treesOnly`, `solarOnly` and `combined` have the shapes in [section 8](#8-recommendation-calculation-methodology). `rows` is for the uploader's own screen; the printed report does not include it.
+
+**Errors** (`{ "error", "code" }`; file problems found while checking return `{ "fileError", "columns" }` with status 400):
+
+| Status | `code` or `fileError` | Meaning |
+|---|---|---|
+| 400 | `invalid_request` | No file, bad `mode`, body not multipart |
+| 400 | `invalid_details` | `kind`, `name`, `state` or `period` missing or invalid, `district` too long |
+| 400 | `not_xlsx` | The file is not a zip-based `.xlsx` |
+| 400 | `unreadable` | The workbook could not be opened |
+| 400 | `no_sheet` | Several sheets and none named `Households` |
+| 400 | `missing_columns` | No `household_id` column in the first row |
+| 400 | `unknown_columns` | A column name that is not in the template (`columns` lists up to 10) |
+| 400 | `repeated_columns` | A column appears twice |
+| 400 | `no_rows`, `too_many_rows` | Nothing below the header, or more than 5,000 rows |
+| 400 | `nothing_to_calculate` | `calculate` found no valid row |
+| 405 | | `GET /api/community` |
+| 413 | `too_large` | Over 5 MB |
+| 503 | `no_factors` | Emission factors could not be loaded from Supabase |
+
+#### `GET /api/community/template`
+
+Returns `carbon-chain-community-template.xlsx` as an attachment (`Cache-Control: no-store`).
+
+### 19.8 Workbook template
+
+Three sheets:
+
+| Sheet | Content |
+|---|---|
+| `Instructions` | Rules, and a table of every column with its unit, whether it is required and notes |
+| `Example` | The header and three made-up rows (`EX-001` to `EX-003`) |
+| `Households` | The header only. This is the sheet that is read |
+
+A workbook with a single sheet of any name is also accepted. The first row holds the column names (case-insensitive). One row per household, all for the **same two-month period**. Numbers only: no units, commas or negative values.
+
+| Column | Unit | Required | Calculator field |
+|---|---|---|---|
+| `household_id` | text, unique | **yes** | none (identifies the row; use a house number, not a name) |
+| `locality` | text | no | none (used for the comparison) |
+| `electricity_kwh` | kWh | no | `kwh` |
+| `lpg_cylinders` | cylinders | no | `lpgCylinders` |
+| `png_scm` | SCM | no | `png` |
+| `firewood_kg` | kg | no | `wood` |
+| `petrol_litres`, `petrol_spend_inr`, `petrol_price_inr_per_litre` | litres, ₹, ₹ per litre | no | `petrol`, `petrolSpend`, `petrolPrice` |
+| `diesel_litres`, `diesel_spend_inr`, `diesel_price_inr_per_litre` | litres, ₹, ₹ per litre | no | `diesel`, `dieselSpend`, `dieselPrice` |
+| `cng_kg`, `cng_spend_inr`, `cng_price_inr_per_kg` | kg, ₹, ₹ per kg | no | `cng`, `cngSpend`, `cngPrice` |
+| `solar_panels` | whole number | no | `panels` |
+| `panel_wp` | Wp | no | `wp` (blank = 350) |
+| `trees` | whole number | no | `trees` |
+
+Units are part of each column name and are listed on the Instructions sheet, so they are checked by name; a value cannot carry a unit.
+
+**Row checks** (`lib/server/workbook.js`, `checkTable`). A row with any problem is left out whole, never assessed in part, and is listed:
+
+| Code | Rule |
+|---|---|
+| `missing_value` | No `household_id` |
+| `invalid_value` | Not a number or whole number as the column requires; above 1,000,000,000; `household_id` over 40 or `locality` over 80 characters; an Excel date, boolean or formula error |
+| `negative_value` | Contains a minus sign |
+| `duplicate_household` | Same `household_id` (ignoring case and spaces) as an earlier row. The first is kept; `firstLine` gives its line |
+| `no_data` | A household id and nothing else |
+| `no_consumption` | Only solar or trees entered, so there is nothing to assess |
+| `incomplete_estimate` | Money spent or a price given for a fuel without both, and no quantity |
+
+**Blank and zero.** A blank cell means "not reported". It is counted as 0 in the calculation, as in the calculator, and is **counted and reported** (`incomplete`). A typed `0` is an entered value, is not counted as blank, and a household with only zeros is assessed as "zero reported". A fuel estimated from spend and price counts as entered.
+
+**Terms.** "Households assessed" are the valid rows. "Excluded" are rows with problems. "Partially assessed" means a valid household with at least one source left blank; the report gives how many, and how many blank entries were counted as 0.
+
+### 19.9 Privacy
+
+- The workbook is read from memory (`request.formData()`, `Buffer`) and discarded with the request. No file is written, so there is no temporary file to delete. A test checks that the community code imports no file-system or database write calls, and that the temp folder gains no upload.
+- No route lists, returns or stores an earlier upload. There is no public folder for uploads. `GET /api/community` is 405, and the replies are `no-store`.
+- Nothing about the households is logged (the only logging is the existing factor-loading error).
+- Household ids appear only on the uploader's own screen. The printed report has totals, localities and validation counts only, with no ids, names, phone numbers or addresses.
+- The server reads emission factors from Supabase as before; it sends nothing about households to Supabase.
+- There is no sign-in. Anyone who can reach the server can use the upload; add rate limiting before a public deployment.
+
+### 19.10 Community calculation
+
+Each valid row is calculated on its own with `calculate()`, the engine the household calculator uses (`lib/server/community.js`, `assess`). Only then are results added. With households *i* = 1…n, all in kg CO₂e per two months:
+
+```
+gross_i   = Σ quantity × emission factor              (household engine)
+solar_i   = kWp × 120 × 1.02 × 2                       (kWp = panels × Wp ÷ 1000)
+trees_i   = trees × 5
+reduction_i = solar_i + trees_i
+
+Total gross     = Σ gross_i
+Total solar     = Σ solar_i
+Total trees     = Σ trees_i
+Total net debit = max(Total gross − (Total solar + Total trees), 0)
+Average gross per household    = Total gross ÷ n
+Average net debit per household = Total net debit ÷ n
+```
+
+Surplus in one household offsets debit in another in the community total; a surplus is shown as 0. `n` is the households assessed, not the rows uploaded. Totals are never one household multiplied by a count. The locality table repeats the same sums per locality; the localities add up to the totals. `categories` add up to `gross`. "Households still in debit" counts households whose own balance is a debit.
+
+**Community strategies** use the community's net debit *D* and the household formulas with the default 350 Wp panel (`strategies()`):
+
+```
+Trees Only      trees = ceil(D ÷ 5)
+Solar Only      kWp = D ÷ (120 × 1.02 × 2);  panels = ceil(kWp × 1000 ÷ 350)
+Both Combined   each method covers D ÷ 2, rounded up on its own
+```
+
+Species selection is not offered for communities.
+
+### 19.11 Mobile reuse
+
+`POST /api/community` and `GET /api/community/template` are plain HTTP and can be reused by a mobile app: pick a file, send the multipart form, draw `totals`, `averages`, `localities` and `strategies` from the reply, and build the report natively from the same response. Do not add figures up in the app. The household flow is unchanged: `POST /api/calculate` with only typed values. The name, the LPG dropdown and the fuel price lookup are client behaviour: a mobile app should call `GET /api/fuel-prices`, show the LPG weight as count × configured cylinder weight, and send the price only once an amount spent is entered. For electricity it sends `tariff` with `values.kwhSpend` ([19.14](#1914-electricity-estimate-from-money-spent)).
+
+### 19.12 Organisations
+
+**Page.** `/plantation`, "Find Plantation Organisations & Nurseries Near You". It shows the assessment city and district (asking for them if missing), a small map (not full screen) and compact cards. A "Back to Results" button returns to the finished result without calculating again: when a result is produced, `Calculator.js` keeps the typed values and the server's result in `sessionStorage` (`carbon-chain-results`), and `/calculator?results=1` restores them. Results from the village or city flow are not kept, so that page opens the plantation page in a new tab instead. Starting a new calculation clears the kept result.
+
+**Map.** Leaflet with OpenStreetMap tiles, loaded only in the browser. Pins are plain coloured circles. Clicking a pin highlights its card and scrolls to it; clicking a card highlights its pin and moves the map to it. The map is centred on the city and shows a pin only for a place the provider returned.
+
+**Data (`lib/server/places.js`, `GET /api/places?city=&district=`).** The city is located with OpenStreetMap's Nominatim and must be found in Gujarat. Then, within 25 km:
+
+| Provider | When | What is searched |
+|---|---|---|
+| Google Places API (New), Text Search | `GOOGLE_PLACES_API_KEY` is set on the server | plant nursery, tree nursery, plantation NGO tree planting, social forestry office |
+| OpenStreetMap (Overpass) | no key, or the Google request failed | `shop=garden_centre`, `landuse=plant_nursery`, `office=forestry`, and `office=ngo` whose name mentions trees, plants, forests or the environment |
+
+Only provider results are shown, with only the fields the provider returned: name, category, address, phone, website, distance (computed from the coordinates), and for Google rating and its maps link. Nothing is filled in. Results are sorted by distance, de-duplicated and cached in memory for six hours. "Get Directions" opens a Google Maps directions link built from the coordinates (no key). The three organisations in `data/plantation-organisations.json` (checked on their own websites on 15 December 2026) appear separately as "National organisations" and are labelled as not a verified local presence; they have no pins because no coordinates were supplied.
+
+**Configuration.** `GOOGLE_PLACES_API_KEY` is read only on the server; it has no `NEXT_PUBLIC_` prefix and never reaches the browser (a test checks the page does not contain it). Enable "Places API (New)" and restrict the key to the server's IP addresses. No browser Maps key is used, because the map is Leaflet and OpenStreetMap. Nominatim and the public Overpass servers are shared services with usage limits; for a busy deployment use a Google key or run your own Overpass server.
+
+**Not verified.** The public Overpass servers were not responding when this was built, so the live OpenStreetMap results and the Google path have not been seen; both are covered by tests with a stubbed provider. If the provider is down the page says the map service is not responding, and the national organisations are still shown. No ranking by "evidence of Gujarat activity" is done beyond the 25 km search around a Gujarat city.
+
+### 19.13 Limitations
+
+- The community report is produced by the browser's print window (Save as PDF), not as a file the server generates.
+- Community results are not saved. Reopening the page starts again.
+- Workbook checks have been tried only on made-up workbooks, not on real village data.
+- Cells with Excel formulas are read as their last saved values.
+- Plausibility is not checked beyond the 1,000,000,000 limit; an implausibly large but valid value is accepted.
+- Fuel prices are a dated reference for five cities from an aggregator website, and the electricity tariff has not been checked against the GERC order ([19.14](#1914-electricity-estimate-from-money-spent)).
+- Gujarati and Hindi texts have not been reviewed by a native speaker.
+
+### 19.14 Electricity estimate from money spent
+
+The step is titled **Electricity Bill** (it was "Grid Electricity"; stored field names such as `kwh` are unchanged). It shows the kWh box and the button "Estimate using money spent". Pressing it reveals one box, the amount spent (₹), and an estimated kWh figure, labelled "Estimated consumption" with a note that it is an approximate estimate, not a meter reading. No price, slab, tariff table or source is shown. Units typed by the user, or filled from a bill, always win over the estimate ("Your units are used, not the estimate of N kWh."), and the estimate is never added to them.
+
+**Method (`lib/tariff.js`).** The assessment is two months and the slabs apply per month. The amount is split evenly over the two months (the usual meter reading for each month is not known), the monthly units whose slab bill equals that amount are found by bisection, and the result is doubled. The charge for one month's units is built slab by slab, not by one flat rate:
+
+| Category | First 50 | Next 50 | Next 150 | Above 250 (₹ per unit, per month) |
+|---|---|---|---|---|
+| RGP (urban residential) | 3.05 | 3.50 | 4.15 | 5.20 |
+| RGP Rural (Gram Panchayat) | 2.65 | 3.10 | 3.75 | 4.90 |
+
+Example: ₹1,900 for two months is ₹950 a month, which is exactly 250 units a month on the urban slabs, so 500 kWh.
+
+**Which tariff (`lib/location.js`).** The district gives the DISCOM (UGVCL north, MGVCL central, DGVCL south, PGVCL west, following GUVNL's regional description) and the "Your home is in" choice gives the category: a Gram Panchayat village is RGP Rural, otherwise RGP. A city served by Torrent Power (Ahmedabad, Gandhinagar, Surat in the file) is **refused** for the city choice, because no Torrent Power tariff is held; the user is told automatic estimation is not available and enters the units. An unknown district or a missing choice is refused too. The DISCOM is never assumed.
+
+**What is not included.** `data/gujarat-electricity-tariff.json` holds `null` for the fixed charge, electricity duty and fuel adjustment, because no values were available. They are not guessed. They are named in `notAccounted` in the estimate, and the estimate is flagged `approximate`. A bill that includes them means the true units are lower than estimated.
+
+**Not verified.** The slab rates are those supplied in the project brief for FY 2026-27. https://gercin.org/tariff_schedule could not be opened from the build machine (a certificate error) and the DISCOM sites were mostly unreachable, so the rates, any newer order superseding them, the district lists per DISCOM (`supplyAreas`, marked `unverified`) and the Torrent Power areas were **not confirmed**. Check them against the current GERC order before relying on the estimate, and edit the JSON file only.
+
+**API.** `POST /api/calculate` accepts an optional `tariff` (`rgp-urban` or `rgp-rural`; anything else is a 400). With `values.kwhSpend` and no `kwh`, the electricity row is estimated (`sources[].estimated: true`, `estimate.approximate: true`). Without `tariff`, nothing is estimated: the row is 0 and electricity is listed in `incompleteEstimates`. Tests: `tests/tariff-fuel-places.test.mjs` and the API tests.
+

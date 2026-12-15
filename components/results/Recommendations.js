@@ -1,3 +1,8 @@
+"use client";
+
+import { useT } from "@/components/i18n/LanguageProvider";
+import Link from "next/link";
+import { useState } from "react";
 import GroveScene from "@/components/art/GroveScene";
 import SolarScene from "@/components/art/SolarScene";
 import SpeciesPicker from "./SpeciesPicker";
@@ -37,14 +42,15 @@ function Option({ Scene, tag, title, note, footer, children }) {
 }
 
 function SolarStats({ solar }) {
+  const t = useT();
   const known = solar.panels !== null;
   return (
     <>
-      <Stat value={kwpUp(solar.requiredKwp)} label="required additional capacity, kWp" />
-      <Stat value={known ? num(solar.panels) : "—"} label={solar.panels === 1 ? "solar panel required" : "solar panels required"} />
-      <Stat value={known ? `${num(solar.panelWp)} Wp` : "—"} label="wattage per panel" />
-      <Stat value={known ? num(solar.actualKwp) : "—"} label="installed capacity, kWp" />
-      <Stat wide value={kg(solar.offset)} label={`estimated solar offset, ${PER}`} />
+      <Stat value={kwpUp(solar.requiredKwp)} label={t("required additional capacity, kWp")} />
+      <Stat value={known ? num(solar.panels) : "—"} label={t(solar.panels === 1 ? "solar panel required" : "solar panels required")} />
+      <Stat value={known ? `${num(solar.panelWp)} Wp` : "—"} label={t("wattage per panel")} />
+      <Stat value={known ? num(solar.actualKwp) : "—"} label={t("installed capacity, kWp")} />
+      <Stat wide value={kg(solar.offset)} label={`${t("estimated solar offset")}, ${t(PER)}`} />
     </>
   );
 }
@@ -65,62 +71,97 @@ function Half({ Scene, title, note, footer, children }) {
   );
 }
 
-function CombinedCard({ combined, debit }) {
+function CombinedCard({ combined, debit, onPlan, remaining }) {
+  const t = useT();
   const { share, solar, trees, offset, surplus } = combined;
   return (
     <article className={`${CARD} flex flex-col gap-4 p-5 sm:p-6`}>
       <div>
-        <Tag>Strategy 3 · half and half</Tag>
-        <h3 className="font-heading text-xl font-bold text-forest">Solar + Trees (50:50)</h3>
-        <p className="text-[13px] text-muted">Each covers {kg(share)} {PER}. Do both parts together.</p>
+        <Tag>{t("Half and half")}</Tag>
+        <h3 className="font-heading text-xl font-bold text-forest">{t("Both Combined (Solar + Trees)")}</h3>
+        <p className="text-[13px] text-muted">{t("Each covers {value}. Do both parts together.", { value: `${kg(share)} ${t(PER)}` })}</p>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
-        <Half Scene={SolarScene} title="50% through solar" note={solarNote(solar)}>
+        <Half Scene={SolarScene} title={t("50% through solar")} note={t(solarNote(solar))}>
           <SolarStats solar={solar} />
         </Half>
-        <Half Scene={GroveScene} title="50% through trees" footer={<SpeciesPicker strategy="solar-trees" debit={debit} />}>
-          <Stat value={num(trees.count)} label="trees required" />
-          <Stat value={kg(trees.sequestration)} label={`estimated sequestration, ${PER}`} />
+        <Half Scene={GroveScene} title={t("50% through trees")} footer={<SpeciesPicker strategy="solar-trees" debit={debit} onPlan={onPlan} />}>
+          <Stat value={num(trees.count)} label={t("trees required")} />
+          <Stat value={kg(trees.sequestration)} label={`${t("estimated sequestration")}, ${t(PER)}`} />
         </Half>
       </div>
       <p className="flex flex-wrap justify-between gap-2 rounded-2xl bg-[#EAF3E3] px-4 py-3 text-sm text-forest tabular-nums">
-        <span>Combined offset: <strong>{kg(offset)} {PER}</strong></span>
-        <span>Surplus beyond the debit: <strong>{kg(surplus)} kg CO₂e</strong></span>
+        <span>{t("Combined offset")}: <strong>{kg(offset)} {t(PER)}</strong></span>
+        <span>{t("Surplus beyond the debit")}: <strong>{kg(surplus)} {t("kg CO₂e")}</strong></span>
+        <span>{t("Remaining debit after this strategy")}: <strong>{remaining}</strong></span>
       </p>
     </article>
   );
 }
 
-export default function Recommendations({ result }) {
+const TABS = [
+  ["treesOnly", "Trees Only"],
+  ["solarOnly", "Solar Only"],
+  ["combined", "Both Combined (Solar + Trees)"],
+];
+
+// Three choices; only the chosen strategy's card is shown. All three stay mounted so each keeps its species selection.
+export default function Recommendations({ result, onPlan }) {
+  const t = useT();
   const rec = result.recommendations;
+  const [choice, setChoice] = useState(null);
+  const remaining = (offset) => `${kg(Math.max(result.net - offset, 0))} ${t(PER)}`;
+  const Remaining = ({ offset }) => <p className="text-[13px] text-muted">{t("Remaining debit after this strategy")}: <strong className="text-forest">{remaining(offset)}</strong></p>;
+
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="font-heading text-2xl font-extrabold text-forest">Your path to Net Zero</h2>
-        {rec && <span className="rounded-full border border-[#E8CF7A] bg-[#FFF6DB] px-3 py-1 text-xs font-semibold text-[#5C4A0E]">{rec.status}</span>}
+        <h2 className="font-heading text-2xl font-extrabold text-forest">{t("Your path to Net Zero")}</h2>
+        {rec && <span className="rounded-full border border-[#E8CF7A] bg-[#FFF6DB] px-3 py-1 text-xs font-semibold text-[#5C4A0E]">{t(rec.status)}</span>}
       </div>
       {!rec ? (
         <p className={`${CARD} p-6 text-forest`}>
-          There is no remaining debit on these entries, so no extra solar or trees are suggested.
+          {t("There is no remaining debit on these entries, so no further action is suggested.")}
         </p>
       ) : (
         <>
           <p className="text-sm text-muted">
-            Choose <strong>one</strong> of three strategies. Each covers the remaining debit of{" "}
-            <strong className="text-forest">{kg(result.net)} {PER}</strong>.
+            {t("Choose a strategy to cover the remaining debit of {value}.", { value: <strong key="v" className="text-forest">{kg(result.net)} {t(PER)}</strong> })}
           </p>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
-            <Option Scene={SolarScene} tag="Strategy 1 · 100% solar" title="Solar Only" note={solarNote(rec.solarOnly)}>
-              <SolarStats solar={rec.solarOnly} />
-            </Option>
-            <Option Scene={GroveScene} tag="Strategy 2 · 100% trees" title="Trees Only" footer={<SpeciesPicker strategy="trees-only" debit={result.net} />}>
-              <Stat value={num(rec.treesOnly.count)} label="trees required in total" />
-              <Stat value={kg(rec.treesOnly.sequestration)} label={`estimated sequestration, ${PER}`} />
-              <Stat value={kg(rec.treesOnly.debitCovered)} label="carbon debit covered, kg CO₂e" />
-              <Stat value={kg(rec.treesOnly.surplus)} label="surplus beyond the debit, kg CO₂e" />
+          <div role="tablist" aria-label={t("Reduction strategy")} className="grid gap-3 sm:grid-cols-3">
+            {TABS.map(([key, label]) => (
+              <button key={key} type="button" role="tab" id={`tab-${key}`} aria-selected={choice === key} aria-controls={`panel-${key}`} data-strategy={key}
+                onClick={() => setChoice(key)}
+                className={`min-h-16 cursor-pointer rounded-2xl border-2 px-4 py-3 text-left font-heading text-base font-bold transition ${choice === key ? "border-primary bg-[#EAF3E3] text-forest shadow-soft" : "border-[#D5E2D8] bg-surface text-forest hover:border-primary"}`}>
+                {t(label)}
+              </button>
+            ))}
+          </div>
+
+          <div role="tabpanel" id="panel-treesOnly" aria-labelledby="tab-treesOnly" hidden={choice !== "treesOnly"}>
+            <Option Scene={GroveScene} tag={t("100% trees")} title={t("Trees Only")}
+              footer={<><SpeciesPicker strategy="trees-only" debit={result.net} onPlan={onPlan} /><Remaining offset={rec.treesOnly.sequestration} /></>}>
+              <Stat value={num(rec.treesOnly.count)} label={t("trees required in total")} />
+              <Stat value={kg(rec.treesOnly.sequestration)} label={`${t("estimated sequestration")}, ${t(PER)}`} />
+              <Stat value={kg(rec.treesOnly.debitCovered)} label={t("carbon debit covered, kg CO₂e")} />
+              <Stat value={kg(rec.treesOnly.surplus)} label={t("surplus beyond the debit, kg CO₂e")} />
             </Option>
           </div>
-          <CombinedCard combined={rec.combined} debit={result.net} />
+          <div role="tabpanel" id="panel-solarOnly" aria-labelledby="tab-solarOnly" hidden={choice !== "solarOnly"}>
+            <Option Scene={SolarScene} tag={t("100% solar")} title={t("Solar Only")} note={t(solarNote(rec.solarOnly))} footer={<Remaining offset={rec.solarOnly.offset} />}>
+              <SolarStats solar={rec.solarOnly} />
+              <Stat value={kg(rec.solarOnly.surplus)} label={t("surplus beyond the debit, kg CO₂e")} />
+            </Option>
+          </div>
+          <div role="tabpanel" id="panel-combined" aria-labelledby="tab-combined" hidden={choice !== "combined"}>
+            <CombinedCard combined={rec.combined} debit={result.net} onPlan={onPlan} remaining={remaining(rec.combined.offset)} />
+          </div>
+
+          <Link href="/plantation" data-plantation
+            className="group flex items-center justify-between gap-4 rounded-3xl bg-forest px-6 py-5 text-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
+            <span className="font-heading text-lg font-bold sm:text-xl">{t("Connect with Plantation Organisations & Nurseries")}</span>
+            <span aria-hidden="true" className="flex size-11 flex-none items-center justify-center rounded-full bg-leaf text-2xl text-[#10291F] transition group-hover:translate-x-1">→</span>
+          </Link>
         </>
       )}
     </section>

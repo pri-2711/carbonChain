@@ -1,0 +1,2266 @@
+{
+  "A Carbon Footprint Transparency Platform": {
+    "gu": "કાર્બન ફૂટપ્રિન્ટ પારદર્શિતા મંચ",
+    "hi": "कार्बन फुटप्रिंट पारदर्शिता मंच"
+  },
+  "Enter": {
+    "gu": "પ્રવેશ કરો",
+    "hi": "प्रवेश करें"
+  },
+  "Calculate Carbon Footprints": {
+    "gu": "કાર્બન ફૂટપ્રિન્ટ ગણો",
+    "hi": "कार्बन फुटप्रिंट की गणना करें"
+  },
+  "Every Footprint Matters.": {
+    "gu": "દરેક ફૂટપ્રિન્ટ મહત્વની છે.",
+    "hi": "हर फुटप्रिंट मायने रखता है।"
+  },
+  "Every Action Counts.": {
+    "gu": "દરેક પ્રયાસ ગણાય છે.",
+    "hi": "हर कदम अहम है।"
+  },
+  "Discover your carbon footprint, understand your environmental impact and explore practical ways to achieve Net Zero.": {
+    "gu": "તમારી કાર્બન ફૂટપ્રિન્ટ જાણો, પર્યાવરણ પર તમારી અસર સમજો અને નેટ ઝીરો સુધી પહોંચવાના વ્યવહારુ રસ્તા શોધો.",
+    "hi": "अपना कार्बन फुटप्रिंट जानें, पर्यावरण पर अपना असर समझें और नेट ज़ीरो तक पहुँचने के व्यावहारिक तरीके खोजें।"
+  },
+  "How it works": {
+    "gu": "તે કેવી રીતે કામ કરે છે",
+    "hi": "यह कैसे काम करता है"
+  },
+  "Enter your household consumption": {
+    "gu": "તમારા ઘરનો વપરાશ નોંધો",
+    "hi": "अपने घर की खपत दर्ज करें"
+  },
+  "Calculate your carbon footprint": {
+    "gu": "તમારી કાર્બન ફૂટપ્રિન્ટ ગણો",
+    "hi": "अपने कार्बन फुटप्रिंट की गणना करें"
+  },
+  "Explore your Net Zero solutions": {
+    "gu": "નેટ ઝીરો માટેના ઉપાયો જુઓ",
+    "hi": "नेट ज़ीरो के उपाय देखें"
+  },
+  "Why Carbon Chain?": {
+    "gu": "Carbon Chain શા માટે?",
+    "hi": "Carbon Chain क्यों?"
+  },
+  "Transparent carbon accounting": {
+    "gu": "પારદર્શક કાર્બન હિસાબ",
+    "hi": "पारदर्शी कार्बन लेखा-जोखा"
+  },
+  "See what was counted, what was offset and what is left.": {
+    "gu": "શું ગણાયું, કેટલું સરભર થયું અને કેટલું બાકી છે તે જુઓ.",
+    "hi": "देखें कि क्या गिना गया, कितनी भरपाई हुई और कितना बाकी है।"
+  },
+  "Household-level analysis": {
+    "gu": "ઘર-સ્તરનું વિશ્લેષણ",
+    "hi": "घर के स्तर पर विश्लेषण"
+  },
+  "Electricity, cooking fuel, vehicles and trees in one place.": {
+    "gu": "વીજળી, રસોઈનું બળતણ, વાહનો અને વૃક્ષો એક જ જગ્યાએ.",
+    "hi": "बिजली, रसोई ईंधन, वाहन और पेड़ एक ही जगह।"
+  },
+  "Practical recommendations": {
+    "gu": "વ્યવહારુ સૂચનો",
+    "hi": "व्यावहारिक सुझाव"
+  },
+  "Solar and tree options you can act on at home.": {
+    "gu": "સૌર ઊર્જા અને વૃક્ષોના વિકલ્પો, જે તમે ઘરે અમલમાં મૂકી શકો.",
+    "hi": "सौर ऊर्जा और पेड़ों के विकल्प, जिन्हें आप घर पर अपना सकते हैं।"
+  },
+  "Our Net Zero approach": {
+    "gu": "નેટ ઝીરો માટેનો અમારો અભિગમ",
+    "hi": "नेट ज़ीरो के लिए हमारा तरीका"
+  },
+  "Two ways to close the gap between what you emit and what you offset.": {
+    "gu": "ઉત્સર્જન અને તેની ભરપાઈ વચ્ચેનો તફાવત પૂરવાના બે રસ્તા.",
+    "hi": "उत्सर्जन और उसकी भरपाई के बीच का अंतर मिटाने के दो तरीके।"
+  },
+  "Solar energy": {
+    "gu": "સૌર ઊર્જા",
+    "hi": "सौर ऊर्जा"
+  },
+  "Generate clean power and avoid grid emissions.": {
+    "gu": "સ્વચ્છ વીજળી બનાવો અને ગ્રીડનું ઉત્સર્જન ટાળો.",
+    "hi": "स्वच्छ बिजली बनाएँ और ग्रिड के उत्सर्जन से बचें।"
+  },
+  "Tree plantation": {
+    "gu": "વૃક્ષારોપણ",
+    "hi": "वृक्षारोपण"
+  },
+  "Grow tree cover that stores carbon over time.": {
+    "gu": "સમય જતાં કાર્બન સંગ્રહ કરે તેવું વૃક્ષ આવરણ ઉછેરો.",
+    "hi": "ऐसा वृक्ष आवरण बढ़ाएँ जो समय के साथ कार्बन संचित करे।"
+  },
+  "Ready to Understand Your Carbon Footprint?": {
+    "gu": "તમારી કાર્બન ફૂટપ્રિન્ટ સમજવા તૈયાર છો?",
+    "hi": "अपना कार्बन फुटप्रिंट समझने के लिए तैयार हैं?"
+  },
+  "Illustration of the Earth rising behind green hills with forests, wind turbines, solar panels and a home": {
+    "gu": "લીલી ટેકરીઓ પાછળ ઊગતી પૃથ્વીનું ચિત્ર, જેમાં જંગલ, પવનચક્કી, સોલર પેનલ અને એક ઘર છે",
+    "hi": "हरी पहाड़ियों के पीछे उगती पृथ्वी का चित्र, जिसमें जंगल, पवन चक्कियाँ, सोलर पैनल और एक घर है"
+  },
+  "A grove of planted trees": {
+    "gu": "વાવેલાં વૃક્ષોનો ઝૂંડ",
+    "hi": "लगाए गए पेड़ों का झुरमुट"
+  },
+  "Solar panels beside a home": {
+    "gu": "ઘરની બાજુમાં સોલર પેનલ",
+    "hi": "घर के पास सोलर पैनल"
+  },
+  "Carbon Chain home": {
+    "gu": "Carbon Chain મુખ્ય પૃષ્ઠ",
+    "hi": "Carbon Chain मुख्य पृष्ठ"
+  },
+  "All fields are optional · Usage for two months": {
+    "gu": "બધાં ખાનાં વૈકલ્પિક છે · બે મહિનાનો વપરાશ",
+    "hi": "सभी खाने वैकल्पिक हैं · दो महीने की खपत"
+  },
+  "Calculator progress": {
+    "gu": "ગણતરીની પ્રગતિ",
+    "hi": "गणना की प्रगति"
+  },
+  "Step {n} of 5": {
+    "gu": "5 માંથી પગલું {n}",
+    "hi": "5 में से चरण {n}"
+  },
+  "completed": {
+    "gu": "પૂર્ણ",
+    "hi": "पूरा"
+  },
+  "All 5 steps complete": {
+    "gu": "બધાં 5 પગલાં પૂર્ણ",
+    "hi": "सभी 5 चरण पूरे"
+  },
+  "{n} of 5 steps complete": {
+    "gu": "5 માંથી {n} પગલાં પૂર્ણ",
+    "hi": "5 में से {n} चरण पूरे"
+  },
+  "Back to home": {
+    "gu": "મુખ્ય પૃષ્ઠ પર પાછા",
+    "hi": "मुख्य पृष्ठ पर लौटें"
+  },
+  "Back": {
+    "gu": "પાછળ",
+    "hi": "पीछे"
+  },
+  "Skip step": {
+    "gu": "પગલું છોડો",
+    "hi": "चरण छोड़ें"
+  },
+  "Next": {
+    "gu": "આગળ",
+    "hi": "आगे"
+  },
+  "Review": {
+    "gu": "સમીક્ષા",
+    "hi": "समीक्षा"
+  },
+  "Calculate My Carbon Footprint": {
+    "gu": "મારી કાર્બન ફૂટપ્રિન્ટ ગણો",
+    "hi": "मेरे कार्बन फुटप्रिंट की गणना करें"
+  },
+  "The server could not be reached, so nothing was calculated. Check your connection and try again.": {
+    "gu": "સર્વર સાથે સંપર્ક થઈ શક્યો નહીં, તેથી કોઈ ગણતરી થઈ નથી. તમારું કનેક્શન તપાસીને ફરી પ્રયાસ કરો.",
+    "hi": "सर्वर से संपर्क नहीं हो सका, इसलिए कोई गणना नहीं हुई। अपना कनेक्शन जाँचकर फिर कोशिश करें।"
+  },
+  "The emission factors could not be loaded from Supabase, so nothing was calculated. Please try again later.": {
+    "gu": "ડેટાબેઝમાંથી ઉત્સર્જન ગુણાંક મેળવી શકાયા નહીં, તેથી કોઈ ગણતરી થઈ નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.",
+    "hi": "डेटाबेस से उत्सर्जन गुणांक नहीं मिल सके, इसलिए कोई गणना नहीं हुई। कृपया थोड़ी देर बाद फिर कोशिश करें।"
+  },
+  "An entry is too large to calculate.": {
+    "gu": "કોઈ એક આંકડો ગણતરી માટે ખૂબ મોટો છે.",
+    "hi": "कोई एक संख्या गणना के लिए बहुत बड़ी है।"
+  },
+  "The server could not be reached.": {
+    "gu": "સર્વર સાથે સંપર્ક થઈ શક્યો નહીં.",
+    "hi": "सर्वर से संपर्क नहीं हो सका।"
+  },
+  "Kitchen Usage": {
+    "gu": "રસોડાનો વપરાશ",
+    "hi": "रसोई की खपत"
+  },
+  "Vehicle Usage": {
+    "gu": "વાહનનો વપરાશ",
+    "hi": "वाहन की खपत"
+  },
+  "Solar Energy": {
+    "gu": "સૌર ઊર્જા",
+    "hi": "सौर ऊर्जा"
+  },
+  "Tree Count": {
+    "gu": "વૃક્ષોની સંખ્યા",
+    "hi": "पेड़ों की संख्या"
+  },
+  "How much electricity did your home use in two months?": {
+    "gu": "બે મહિનામાં તમારા ઘરે કેટલી વીજળી વાપરી?",
+    "hi": "दो महीनों में आपके घर ने कितनी बिजली इस्तेमाल की?"
+  },
+  "Cooking fuel used in two months. Fill any combination.": {
+    "gu": "બે મહિનામાં વપરાયેલું રસોઈનું બળતણ. જે લાગુ પડે તે ભરો.",
+    "hi": "दो महीनों में इस्तेमाल हुआ रसोई ईंधन। जो लागू हो, वह भरें।"
+  },
+  "Fuel used by your household vehicles in two months.": {
+    "gu": "બે મહિનામાં તમારા ઘરનાં વાહનોએ વાપરેલું બળતણ.",
+    "hi": "दो महीनों में आपके घर के वाहनों में लगा ईंधन।"
+  },
+  "Tell us about solar you already have. Skip if none.": {
+    "gu": "તમારે ત્યાં લાગેલી સોલર વ્યવસ્થા વિશે જણાવો. ન હોય તો આ પગલું છોડો.",
+    "hi": "अपने यहाँ लगे सोलर के बारे में बताएँ। न हो तो यह चरण छोड़ दें।"
+  },
+  "Trees you already have.": {
+    "gu": "તમારી પાસે હાલમાં રહેલાં વૃક્ષો.",
+    "hi": "आपके पास पहले से मौजूद पेड़।"
+  },
+  "Electricity consumption": {
+    "gu": "વીજળીનો વપરાશ",
+    "hi": "बिजली की खपत"
+  },
+  "Number of solar panels": {
+    "gu": "સોલર પેનલની સંખ્યા",
+    "hi": "सोलर पैनलों की संख्या"
+  },
+  "Capacity of one panel": {
+    "gu": "એક પેનલની ક્ષમતા",
+    "hi": "एक पैनल की क्षमता"
+  },
+  "LPG cylinders used": {
+    "gu": "વપરાયેલા LPG સિલિન્ડર",
+    "hi": "इस्तेमाल हुए LPG सिलेंडर"
+  },
+  "PNG": {
+    "gu": "પાઇપ ગેસ (PNG)",
+    "hi": "पाइप गैस (PNG)"
+  },
+  "Firewood": {
+    "gu": "લાકડું (બળતણ)",
+    "hi": "जलाऊ लकड़ी"
+  },
+  "Petrol": {
+    "gu": "પેટ્રોલ",
+    "hi": "पेट्रोल"
+  },
+  "Diesel": {
+    "gu": "ડીઝલ",
+    "hi": "डीज़ल"
+  },
+  "CNG": {
+    "gu": "સીએનજી",
+    "hi": "सीएनजी"
+  },
+  "Existing tree count": {
+    "gu": "હાલનાં વૃક્ષોની સંખ્યા",
+    "hi": "मौजूदा पेड़ों की संख्या"
+  },
+  "Consumption": {
+    "gu": "વપરાશ",
+    "hi": "खपत"
+  },
+  "Panels": {
+    "gu": "પેનલ",
+    "hi": "पैनल"
+  },
+  "Per panel": {
+    "gu": "પ્રતિ પેનલ",
+    "hi": "प्रति पैनल"
+  },
+  "LPG": {
+    "gu": "એલપીજી",
+    "hi": "एलपीजी"
+  },
+  "Trees": {
+    "gu": "વૃક્ષો",
+    "hi": "पेड़"
+  },
+  "Electricity": {
+    "gu": "વીજળી",
+    "hi": "बिजली"
+  },
+  "Solar": {
+    "gu": "સૌર",
+    "hi": "सौर"
+  },
+  "Watt-peak rating of a single panel, usually printed on the label behind it.": {
+    "gu": "એક પેનલની વોટ-પીક (Wp) ક્ષમતા, જે સામાન્ય રીતે પેનલની પાછળના લેબલ પર છપાયેલી હોય છે.",
+    "hi": "एक पैनल की वॉट-पीक (Wp) क्षमता, जो आम तौर पर पैनल के पीछे लगे लेबल पर छपी होती है।"
+  },
+  "panels": {
+    "gu": "પેનલ",
+    "hi": "पैनल"
+  },
+  "cylinders": {
+    "gu": "સિલિન્ડર",
+    "hi": "सिलेंडर"
+  },
+  "litres": {
+    "gu": "લિટર",
+    "hi": "लीटर"
+  },
+  "trees": {
+    "gu": "વૃક્ષો",
+    "hi": "पेड़"
+  },
+  "kg": {
+    "gu": "કિગ્રા",
+    "hi": "किग्रा"
+  },
+  "Negative values are not allowed.": {
+    "gu": "ઋણ (માઇનસ) કિંમત માન્ય નથી.",
+    "hi": "ऋणात्मक (माइनस) मान मान्य नहीं हैं।"
+  },
+  "Enter a whole number.": {
+    "gu": "પૂર્ણાંક સંખ્યા લખો.",
+    "hi": "पूर्णांक संख्या लिखें।"
+  },
+  "Use digits only, with a dot for decimals.": {
+    "gu": "ફક્ત અંક લખો; દશાંશ માટે ટપકું વાપરો.",
+    "hi": "केवल अंक लिखें; दशमलव के लिए बिंदु लगाएँ।"
+  },
+  "This value will not be counted.": {
+    "gu": "આ કિંમત ગણતરીમાં લેવાશે નહીં.",
+    "hi": "यह मान गणना में शामिल नहीं होगा।"
+  },
+  "Optional": {
+    "gu": "વૈકલ્પિક",
+    "hi": "वैकल्पिक"
+  },
+  "About {label}": {
+    "gu": "{label} વિશે માહિતી",
+    "hi": "{label} के बारे में जानकारी"
+  },
+  "Total solar capacity (calculated)": {
+    "gu": "કુલ સોલર ક્ષમતા (ગણતરી કરેલી)",
+    "hi": "कुल सोलर क्षमता (गणना की गई)"
+  },
+  "Total solar capacity": {
+    "gu": "કુલ સોલર ક્ષમતા",
+    "hi": "कुल सोलर क्षमता"
+  },
+  "Total capacity": {
+    "gu": "કુલ ક્ષમતા",
+    "hi": "कुल क्षमता"
+  },
+  "Enter the number of panels and the capacity of one panel.": {
+    "gu": "પેનલની સંખ્યા અને એક પેનલની ક્ષમતા લખો.",
+    "hi": "पैनलों की संख्या और एक पैनल की क्षमता लिखें।"
+  },
+  "{n} panels × {wp} Wp": {
+    "gu": "{n} પેનલ × {wp} Wp",
+    "hi": "{n} पैनल × {wp} Wp"
+  },
+  "= {total} kg of LPG ({each} kg per cylinder)": {
+    "gu": "= {total} કિગ્રા એલપીજી (દરેક સિલિન્ડરમાં {each} કિગ્રા)",
+    "hi": "= {total} किग्रा एलपीजी (हर सिलेंडर में {each} किग्रा)"
+  },
+  "Electricity bill with the units consumed line highlighted": {
+    "gu": "વીજ બિલ, જેમાં વપરાયેલા યુનિટની લીટી દર્શાવેલી છે",
+    "hi": "बिजली का बिल, जिसमें खर्च हुई यूनिट वाली पंक्ति उभारी गई है"
+  },
+  "Units (kWh)": {
+    "gu": "યુનિટ (kWh)",
+    "hi": "यूनिट (kWh)"
+  },
+  "Units Consumed": {
+    "gu": "વપરાયેલા યુનિટ",
+    "hi": "खर्च हुई यूनिट"
+  },
+  "On your electricity bill, look for {term}. One unit equals 1 kWh. Enter the total for two months: if you are billed monthly, add your last two bills.": {
+    "gu": "તમારા વીજ બિલમાં {term} જુઓ. એક યુનિટ એટલે 1 kWh. બે મહિનાનો કુલ વપરાશ લખો: બિલ દર મહિને આવતું હોય તો છેલ્લાં બે બિલનો સરવાળો કરો.",
+    "hi": "अपने बिजली बिल में {term} देखें। एक यूनिट यानी 1 kWh। दो महीनों का कुल लिखें: अगर बिल हर महीने आता है तो पिछले दो बिल जोड़ें।"
+  },
+  "Rooftop solar panels in the sun": {
+    "gu": "છત પર તડકામાં સોલર પેનલ",
+    "hi": "धूप में छत पर लगे सोलर पैनल"
+  },
+  "Review your entries": {
+    "gu": "તમારી વિગતો તપાસો",
+    "hi": "अपनी प्रविष्टियाँ जाँचें"
+  },
+  "All usage is for two months. Fields you left blank are counted as 0.": {
+    "gu": "બધો વપરાશ બે મહિનાનો છે. તમે ખાલી રાખેલાં ખાનાં 0 ગણાય છે.",
+    "hi": "सारी खपत दो महीनों की है। खाली छोड़े गए खाने 0 माने जाते हैं।"
+  },
+  "Incomplete assessment.": {
+    "gu": "અધૂરું મૂલ્યાંકન.",
+    "hi": "अधूरा आकलन।"
+  },
+  "Check these entries: {list}. Values that are not valid are not counted.": {
+    "gu": "આ વિગતો તપાસો: {list}. અમાન્ય કિંમતો ગણાતી નથી.",
+    "hi": "इन प्रविष्टियों को जाँचें: {list}। अमान्य मान गिने नहीं जाते।"
+  },
+  "{label}: “{value}” is not valid, so it is not counted": {
+    "gu": "{label}: “{value}” માન્ય નથી, તેથી ગણાશે નહીં",
+    "hi": "{label}: “{value}” मान्य नहीं है, इसलिए गिना नहीं जाएगा"
+  },
+  "Edit": {
+    "gu": "સુધારો",
+    "hi": "बदलें"
+  },
+  "Preparing your carbon balance": {
+    "gu": "તમારું કાર્બન સરવૈયું તૈયાર થઈ રહ્યું છે",
+    "hi": "आपका कार्बन लेखा तैयार हो रहा है"
+  },
+  "Adding up emissions and sequestration": {
+    "gu": "ઉત્સર્જન અને કાર્બન શોષણનો સરવાળો થઈ રહ્યો છે",
+    "hi": "उत्सर्जन और कार्बन अवशोषण जोड़े जा रहे हैं"
+  },
+  "Nothing was calculated": {
+    "gu": "કોઈ ગણતરી થઈ નથી",
+    "hi": "कोई गणना नहीं हुई"
+  },
+  "Back to review": {
+    "gu": "સમીક્ષા પર પાછા",
+    "hi": "समीक्षा पर लौटें"
+  },
+  "Try again": {
+    "gu": "ફરી પ્રયાસ કરો",
+    "hi": "फिर कोशिश करें"
+  },
+  "These entries are not valid and were left out: {list}.": {
+    "gu": "આ વિગતો માન્ય ન હોવાથી ગણતરીમાં લેવાઈ નથી: {list}.",
+    "hi": "ये प्रविष्टियाँ मान्य नहीं थीं, इसलिए छोड़ दी गईं: {list}।"
+  },
+  "No usage entered": {
+    "gu": "કોઈ વપરાશ નોંધાયો નથી",
+    "hi": "कोई खपत दर्ज नहीं हुई"
+  },
+  "There is nothing to assess yet. Add your electricity or fuel use to see a carbon balance.": {
+    "gu": "હજી મૂલ્યાંકન કરવા જેવું કંઈ નથી. કાર્બન સરવૈયું જોવા માટે વીજળી કે બળતણનો વપરાશ ઉમેરો.",
+    "hi": "अभी आकलन के लिए कुछ नहीं है। कार्बन लेखा देखने के लिए बिजली या ईंधन की खपत जोड़ें।"
+  },
+  "No consumption entered": {
+    "gu": "કોઈ વપરાશ દાખલ કર્યો નથી",
+    "hi": "खपत दर्ज नहीं की गई"
+  },
+  "Your offsets are shown below. Add your electricity or fuel use to get a net carbon balance.": {
+    "gu": "તમારી કાર્બન ભરપાઈ નીચે દર્શાવી છે. ચોખ્ખું કાર્બન સરવૈયું મેળવવા વીજળી કે બળતણનો વપરાશ ઉમેરો.",
+    "hi": "आपकी कार्बन भरपाई नीचे दिखाई गई है। शुद्ध कार्बन लेखा पाने के लिए बिजली या ईंधन की खपत जोड़ें।"
+  },
+  "Blank fields counted as 0: {n}": {
+    "gu": "0 ગણાયેલાં ખાલી ખાનાં: {n}",
+    "hi": "0 माने गए खाली खाने: {n}"
+  },
+  "Save as PDF opens your print window. Choose “Save as PDF” as the printer.": {
+    "gu": "“PDF તરીકે સાચવો” દબાવવાથી પ્રિન્ટ વિન્ડો ખૂલશે. તેમાં પ્રિન્ટર તરીકે “Save as PDF” પસંદ કરો.",
+    "hi": "“PDF के रूप में सहेजें” दबाने पर प्रिंट विंडो खुलेगी। उसमें प्रिंटर के रूप में “Save as PDF” चुनें।"
+  },
+  "Edit my entries": {
+    "gu": "મારી વિગતો સુધારો",
+    "hi": "मेरी प्रविष्टियाँ बदलें"
+  },
+  "Save as PDF": {
+    "gu": "PDF તરીકે સાચવો",
+    "hi": "PDF के रूप में सहेजें"
+  },
+  "Start a new calculation": {
+    "gu": "નવી ગણતરી શરૂ કરો",
+    "hi": "नई गणना शुरू करें"
+  },
+  "Net Carbon Debit": {
+    "gu": "ચોખ્ખું કાર્બન દેવું",
+    "hi": "शुद्ध कार्बन ऋण"
+  },
+  "Net Carbon Balance": {
+    "gu": "ચોખ્ખું કાર્બન સરવૈયું",
+    "hi": "शुद्ध कार्बन संतुलन"
+  },
+  "Carbon debit remaining": {
+    "gu": "કાર્બન દેવું બાકી છે",
+    "hi": "कार्बन ऋण बाकी है"
+  },
+  "Net Zero balance": {
+    "gu": "નેટ ઝીરો સંતુલન",
+    "hi": "नेट ज़ीरो संतुलन"
+  },
+  "Net Zero reached: offsets exceed emissions": {
+    "gu": "નેટ ઝીરો પ્રાપ્ત: ભરપાઈ ઉત્સર્જનથી વધુ છે",
+    "hi": "नेट ज़ीरो हासिल: भरपाई उत्सर्जन से अधिक है"
+  },
+  "Zero emissions reported": {
+    "gu": "શૂન્ય ઉત્સર્જન નોંધાયું છે",
+    "hi": "शून्य उत्सर्जन दर्ज हुआ"
+  },
+  "Net Zero progress: {n}% of gross emissions offset": {
+    "gu": "નેટ ઝીરો પ્રગતિ: કુલ ઉત્સર્જનના {n}% ની ભરપાઈ",
+    "hi": "नेट ज़ीरो प्रगति: कुल उत्सर्जन के {n}% की भरपाई"
+  },
+  "toward Net Zero": {
+    "gu": "નેટ ઝીરો તરફ",
+    "hi": "नेट ज़ीरो की ओर"
+  },
+  "kg CO₂e / 2 months": {
+    "gu": "કિગ્રા CO₂e / 2 મહિના",
+    "hi": "किग्रा CO₂e / 2 महीने"
+  },
+  "kg CO₂e": {
+    "gu": "કિગ્રા CO₂e",
+    "hi": "किग्रा CO₂e"
+  },
+  "Gross emissions": {
+    "gu": "કુલ ઉત્સર્જન",
+    "hi": "कुल उत्सर्जन"
+  },
+  "Solar offset": {
+    "gu": "સૌર ભરપાઈ",
+    "hi": "सौर भरपाई"
+  },
+  "Tree sequestration": {
+    "gu": "વૃક્ષો દ્વારા કાર્બન શોષણ",
+    "hi": "पेड़ों द्वारा कार्बन अवशोषण"
+  },
+  "Total sequestration": {
+    "gu": "કુલ કાર્બન ભરપાઈ",
+    "hi": "कुल कार्बन भरपाई"
+  },
+  "Avoided by {n} kWp": {
+    "gu": "{n} kWp દ્વારા ટાળેલું ઉત્સર્જન",
+    "hi": "{n} kWp से टाला गया उत्सर्जन"
+  },
+  "Existing trees": {
+    "gu": "હાલનાં વૃક્ષો",
+    "hi": "मौजूदा पेड़"
+  },
+  "S_Total = solar + trees": {
+    "gu": "S_Total = સૌર + વૃક્ષો",
+    "hi": "S_Total = सौर + पेड़"
+  },
+  "Where your emissions come from": {
+    "gu": "તમારું ઉત્સર્જન ક્યાંથી આવે છે",
+    "hi": "आपका उत्सर्जन कहाँ से आता है"
+  },
+  "Not counted: invalid": {
+    "gu": "ગણ્યું નથી: અમાન્ય",
+    "hi": "नहीं गिना गया: अमान्य"
+  },
+  "{n} cylinder": {
+    "gu": "{n} સિલિન્ડર",
+    "hi": "{n} सिलेंडर"
+  },
+  "{n} cylinders": {
+    "gu": "{n} સિલિન્ડર",
+    "hi": "{n} सिलेंडर"
+  },
+  "Method and limitations": {
+    "gu": "પદ્ધતિ અને મર્યાદાઓ",
+    "hi": "तरीका और सीमाएँ"
+  },
+  "Sum of quantity × emission factor for the seven sources": {
+    "gu": "સાતેય સ્ત્રોત માટે જથ્થો × ઉત્સર્જન ગુણાંકનો સરવાળો",
+    "hi": "सातों स्रोतों के लिए मात्रा × उत्सर्जन गुणांक का जोड़"
+  },
+  "Solar capacity": {
+    "gu": "સોલર ક્ષમતા",
+    "hi": "सोलर क्षमता"
+  },
+  "Number of panels × capacity of one panel (Wp) ÷ 1000 = kWp": {
+    "gu": "પેનલની સંખ્યા × એક પેનલની ક્ષમતા (Wp) ÷ 1000 = kWp",
+    "hi": "पैनलों की संख्या × एक पैनल की क्षमता (Wp) ÷ 1000 = kWp"
+  },
+  "Cylinders × {kg} kg": {
+    "gu": "સિલિન્ડર × {kg} કિગ્રા",
+    "hi": "सिलेंडर × {kg} किग्रा"
+  },
+  "kWp × {yield} kWh per month × {grid} × {months} months = kWp × {total}": {
+    "gu": "kWp × દર મહિને {yield} kWh × {grid} × {months} મહિના = kWp × {total}",
+    "hi": "kWp × हर महीने {yield} kWh × {grid} × {months} महीने = kWp × {total}"
+  },
+  "Tree count × {factor} kg CO₂e per 2 months, for every species and size": {
+    "gu": "વૃક્ષોની સંખ્યા × દર 2 મહિને {factor} કિગ્રા CO₂e, દરેક પ્રજાતિ અને કદ માટે",
+    "hi": "पेड़ों की संख्या × हर 2 महीने में {factor} किग्रा CO₂e, हर प्रजाति और आकार के लिए"
+  },
+  "Net balance": {
+    "gu": "ચોખ્ખું સરવૈયું",
+    "hi": "शुद्ध संतुलन"
+  },
+  "Units": {
+    "gu": "એકમ",
+    "hi": "इकाई"
+  },
+  "kg CO₂e over a two-month period": {
+    "gu": "બે મહિનાના ગાળા માટે કિગ્રા CO₂e",
+    "hi": "दो महीने की अवधि के लिए किग्रा CO₂e"
+  },
+  "Material usage is not included, because no material quantities or emission factors were supplied.": {
+    "gu": "સામગ્રીનો વપરાશ સામેલ નથી, કારણ કે તેના જથ્થા કે ઉત્સર્જન ગુણાંક આપવામાં આવ્યા નથી.",
+    "hi": "सामग्री की खपत शामिल नहीं है, क्योंकि उसकी मात्रा या उत्सर्जन गुणांक उपलब्ध नहीं कराए गए।"
+  },
+  "Fields left blank are counted as 0.": {
+    "gu": "ખાલી રાખેલાં ખાનાં 0 ગણાય છે.",
+    "hi": "खाली छोड़े गए खाने 0 माने जाते हैं।"
+  },
+  "Based only on your own entries. This is not a verified or certified carbon footprint.": {
+    "gu": "ફક્ત તમે આપેલી વિગતો પર આધારિત. આ ચકાસાયેલી કે પ્રમાણિત કાર્બન ફૂટપ્રિન્ટ નથી.",
+    "hi": "केवल आपकी दी गई जानकारी पर आधारित। यह सत्यापित या प्रमाणित कार्बन फुटप्रिंट नहीं है।"
+  },
+  "Your path to Net Zero": {
+    "gu": "નેટ ઝીરો તરફનો તમારો માર્ગ",
+    "hi": "नेट ज़ीरो की ओर आपका रास्ता"
+  },
+  "Estimate pending methodology approval": {
+    "gu": "અંદાજ: પદ્ધતિની મંજૂરી બાકી છે",
+    "hi": "अनुमान: पद्धति की मंज़ूरी बाकी है"
+  },
+  "There is no remaining debit on these entries, so no further action is suggested.": {
+    "gu": "આ વિગતો મુજબ કોઈ કાર્બન દેવું બાકી નથી, તેથી વધારાનું કોઈ પગલું સૂચવાયું નથી.",
+    "hi": "इन प्रविष्टियों के अनुसार कोई कार्बन ऋण बाकी नहीं है, इसलिए कोई अतिरिक्त कदम नहीं सुझाया गया।"
+  },
+  "Choose a strategy to cover the remaining debit of {value}.": {
+    "gu": "બાકી રહેલી ખાધ {value} પૂરી કરવા માટે એક વ્યૂહરચના પસંદ કરો.",
+    "hi": "शेष घाटे {value} को पूरा करने के लिए एक रणनीति चुनें।"
+  },
+  "Solar Only": {
+    "gu": "ફક્ત સૌર",
+    "hi": "केवल सौर"
+  },
+  "Trees Only": {
+    "gu": "ફક્ત વૃક્ષો",
+    "hi": "केवल पेड़"
+  },
+  "Solar + Trees (50:50)": {
+    "gu": "સૌર + વૃક્ષો (50:50)",
+    "hi": "सौर + पेड़ (50:50)"
+  },
+  "100% solar": {
+    "gu": "100% સૌર",
+    "hi": "100% सौर"
+  },
+  "100% trees": {
+    "gu": "100% વૃક્ષો",
+    "hi": "100% पेड़"
+  },
+  "Half and half": {
+    "gu": "અડધું-અડધું",
+    "hi": "आधा-आधा"
+  },
+  "Each covers {value}. Do both parts together.": {
+    "gu": "દરેક ભાગ {value} ની ભરપાઈ કરે છે. બંને ભાગ સાથે અમલમાં મૂકો.",
+    "hi": "हर हिस्सा {value} की भरपाई करता है। दोनों हिस्से साथ अपनाएँ।"
+  },
+  "50% through solar": {
+    "gu": "50% સૌર દ્વારા",
+    "hi": "50% सौर से"
+  },
+  "50% through trees": {
+    "gu": "50% વૃક્ષો દ્વારા",
+    "hi": "50% पेड़ों से"
+  },
+  "required additional capacity, kWp": {
+    "gu": "જરૂરી વધારાની ક્ષમતા, kWp",
+    "hi": "ज़रूरी अतिरिक्त क्षमता, kWp"
+  },
+  "solar panel required": {
+    "gu": "સોલર પેનલ જરૂરી",
+    "hi": "सोलर पैनल चाहिए"
+  },
+  "solar panels required": {
+    "gu": "સોલર પેનલ જરૂરી",
+    "hi": "सोलर पैनल चाहिए"
+  },
+  "wattage per panel": {
+    "gu": "દરેક પેનલનું વોટેજ",
+    "hi": "प्रति पैनल वॉटेज"
+  },
+  "installed capacity, kWp": {
+    "gu": "સ્થાપિત થનારી ક્ષમતા, kWp",
+    "hi": "लगने वाली क्षमता, kWp"
+  },
+  "estimated solar offset": {
+    "gu": "અંદાજિત સૌર ભરપાઈ",
+    "hi": "अनुमानित सौर भरपाई"
+  },
+  "Offset is for the whole panels installed. Check roof space and shading with an installer.": {
+    "gu": "ભરપાઈ પૂરી પેનલ લગાવવાના આધારે છે. છત પરની જગ્યા અને છાંયડો ઇન્સ્ટોલર પાસે તપાસાવો.",
+    "hi": "भरपाई पूरे पैनल लगाने पर आधारित है। छत की जगह और छाया की जाँच इंस्टॉलर से कराएँ।"
+  },
+  "Panel count cannot be estimated because no panel wattage was entered. Add the capacity of one panel in step 2. The offset shown is for the required kWp.": {
+    "gu": "પેનલનું વોટેજ લખ્યું ન હોવાથી પેનલની સંખ્યાનો અંદાજ કાઢી શકાતો નથી. સૌર ઊર્જાના પગલામાં એક પેનલની ક્ષમતા ઉમેરો. દર્શાવેલી ભરપાઈ જરૂરી kWp માટે છે.",
+    "hi": "पैनल का वॉटेज दर्ज न होने से पैनलों की संख्या का अनुमान नहीं लग सकता। सौर ऊर्जा वाले चरण में एक पैनल की क्षमता जोड़ें। दिखाई गई भरपाई ज़रूरी kWp के लिए है।"
+  },
+  "trees required": {
+    "gu": "જરૂરી વૃક્ષો",
+    "hi": "ज़रूरी पेड़"
+  },
+  "trees required in total": {
+    "gu": "કુલ જરૂરી વૃક્ષો",
+    "hi": "कुल ज़रूरी पेड़"
+  },
+  "estimated sequestration": {
+    "gu": "અંદાજિત કાર્બન શોષણ",
+    "hi": "अनुमानित कार्बन अवशोषण"
+  },
+  "carbon debit covered, kg CO₂e": {
+    "gu": "ભરપાઈ થયેલું કાર્બન દેવું, કિગ્રા CO₂e",
+    "hi": "पूरा हुआ कार्बन ऋण, किग्रा CO₂e"
+  },
+  "surplus beyond the debit, kg CO₂e": {
+    "gu": "દેવા કરતાં વધારાની ભરપાઈ, કિગ્રા CO₂e",
+    "hi": "ऋण से अधिक भरपाई, किग्रा CO₂e"
+  },
+  "Combined offset": {
+    "gu": "સંયુક્ત ભરપાઈ",
+    "hi": "संयुक्त भरपाई"
+  },
+  "Surplus beyond the debit": {
+    "gu": "દેવા કરતાં વધારાની ભરપાઈ",
+    "hi": "ऋण से अधिक भरपाई"
+  },
+  "Choose Tree Species": {
+    "gu": "વૃક્ષની પ્રજાતિ પસંદ કરો",
+    "hi": "पेड़ की प्रजाति चुनें"
+  },
+  "Select one or more. The target is shared equally between the species you choose.": {
+    "gu": "એક કે વધુ પસંદ કરો. લક્ષ્ય પસંદ કરેલી પ્રજાતિઓ વચ્ચે સરખા ભાગે વહેંચાય છે.",
+    "hi": "एक या अधिक चुनें। लक्ष्य चुनी गई प्रजातियों में बराबर बाँटा जाता है।"
+  },
+  "kg CO₂e / tree / 2 months": {
+    "gu": "કિગ્રા CO₂e / વૃક્ષ / 2 મહિના",
+    "hi": "किग्रा CO₂e / पेड़ / 2 महीने"
+  },
+  "The plantation plan could not be calculated.": {
+    "gu": "વાવેતર યોજનાની ગણતરી થઈ શકી નહીં.",
+    "hi": "रोपण योजना की गणना नहीं हो सकी।"
+  },
+  "Plantation plan": {
+    "gu": "વાવેતર યોજના",
+    "hi": "रोपण योजना"
+  },
+  "Target: 100% of the remaining debit": {
+    "gu": "લક્ષ્ય: બાકી દેવાના 100%",
+    "hi": "लक्ष्य: बचे हुए ऋण का 100%"
+  },
+  "Tree portion target: 50% of the remaining debit": {
+    "gu": "વૃક્ષ ભાગનું લક્ષ્ય: બાકી દેવાના 50%",
+    "hi": "पेड़ वाले हिस्से का लक्ष्य: बचे हुए ऋण का 50%"
+  },
+  "{value} per species": {
+    "gu": "પ્રતિ પ્રજાતિ {value}",
+    "hi": "प्रति प्रजाति {value}"
+  },
+  "plant": {
+    "gu": "રોપો",
+    "hi": "पौधा"
+  },
+  "plants": {
+    "gu": "રોપા",
+    "hi": "पौधे"
+  },
+  "Total plants": {
+    "gu": "કુલ રોપા",
+    "hi": "कुल पौधे"
+  },
+  "Combined sequestration": {
+    "gu": "સંયુક્ત કાર્બન શોષણ",
+    "hi": "संयुक्त कार्बन अवशोषण"
+  },
+  "Surplus beyond the target": {
+    "gu": "લક્ષ્ય કરતાં વધારાનું",
+    "hi": "लक्ष्य से अधिक"
+  },
+  "Covers the target?": {
+    "gu": "લક્ષ્ય પૂરું થાય છે?",
+    "hi": "क्या लक्ष्य पूरा होता है?"
+  },
+  "Yes, estimated": {
+    "gu": "હા, અંદાજ મુજબ",
+    "hi": "हाँ, अनुमान के अनुसार"
+  },
+  "No": {
+    "gu": "ના",
+    "hi": "नहीं"
+  },
+  "Indian Almond (Badam)": {
+    "gu": "દેશી બદામ",
+    "hi": "देसी बादाम"
+  },
+  "Banyan (Vad)": {
+    "gu": "વડ",
+    "hi": "बरगद (वड़)"
+  },
+  "Ashopalav (False Ashoka)": {
+    "gu": "આસોપાલવ",
+    "hi": "अशोक (आसोपालव)"
+  },
+  "Date Palm": {
+    "gu": "ખજૂરી",
+    "hi": "खजूर"
+  },
+  "Mango": {
+    "gu": "આંબો",
+    "hi": "आम"
+  },
+  "Neem": {
+    "gu": "લીમડો",
+    "hi": "नीम"
+  },
+  "Household carbon footprint report": {
+    "gu": "ઘરનો કાર્બન ફૂટપ્રિન્ટ અહેવાલ",
+    "hi": "घर की कार्बन फुटप्रिंट रिपोर्ट"
+  },
+  "Date": {
+    "gu": "તારીખ",
+    "hi": "दिनांक"
+  },
+  "Reporting period: two months": {
+    "gu": "અહેવાલનો ગાળો: બે મહિના",
+    "hi": "रिपोर्ट की अवधि: दो महीने"
+  },
+  "Result": {
+    "gu": "પરિણામ",
+    "hi": "परिणाम"
+  },
+  "Your entries": {
+    "gu": "તમે આપેલી વિગતો",
+    "hi": "आपकी दी गई जानकारी"
+  },
+  "Item": {
+    "gu": "વિગત",
+    "hi": "विवरण"
+  },
+  "Entered value": {
+    "gu": "દાખલ કરેલી કિંમત",
+    "hi": "दर्ज मान"
+  },
+  "Not entered (counted as 0)": {
+    "gu": "દાખલ કર્યું નથી (0 ગણાયું)",
+    "hi": "दर्ज नहीं (0 माना गया)"
+  },
+  "“{value}” is not valid, not counted": {
+    "gu": "“{value}” માન્ય નથી, ગણ્યું નથી",
+    "hi": "“{value}” मान्य नहीं, गिना नहीं गया"
+  },
+  "Emissions by category": {
+    "gu": "વર્ગ મુજબ ઉત્સર્જન",
+    "hi": "श्रेणी के अनुसार उत्सर्जन"
+  },
+  "Source": {
+    "gu": "સ્ત્રોત",
+    "hi": "स्रोत"
+  },
+  "Quantity × factor": {
+    "gu": "જથ્થો × ગુણાંક",
+    "hi": "मात्रा × गुणांक"
+  },
+  "Carbon reduction through existing strategies": {
+    "gu": "હાલના ઉપાયોથી કાર્બન ઘટાડો",
+    "hi": "मौजूदा उपायों से कार्बन में कमी"
+  },
+  "These are alternatives. Each one on its own covers the remaining debit.": {
+    "gu": "આ વૈકલ્પિક ઉપાયો છે. દરેક ઉપાય એકલો જ બાકી દેવું પૂરું કરે છે.",
+    "hi": "ये अलग-अलग विकल्प हैं। हर विकल्प अकेले ही बचे हुए ऋण की भरपाई करता है।"
+  },
+  "Selected tree species": {
+    "gu": "પસંદ કરેલી વૃક્ષ પ્રજાતિઓ",
+    "hi": "चुनी गई पेड़ प्रजातियाँ"
+  },
+  "Species": {
+    "gu": "પ્રજાતિ",
+    "hi": "प्रजाति"
+  },
+  "Plants": {
+    "gu": "રોપા",
+    "hi": "पौधे"
+  },
+  "Sequestration (kg CO₂e)": {
+    "gu": "કાર્બન શોષણ (કિગ્રા CO₂e)",
+    "hi": "कार्बन अवशोषण (किग्रा CO₂e)"
+  },
+  "Total": {
+    "gu": "કુલ",
+    "hi": "कुल"
+  },
+  "Species figures assume established trees. Actual results depend on age, growth, survival, health and climate, and new seedlings do not reach these rates immediately.": {
+    "gu": "પ્રજાતિના આંકડા પુખ્ત વૃક્ષો માટે છે. વાસ્તવિક પરિણામ ઉંમર, વૃદ્ધિ, ટકાવ, આરોગ્ય અને આબોહવા પર આધારિત છે; નવા રોપા તરત આ દરે પહોંચતા નથી.",
+    "hi": "प्रजातियों के आँकड़े बड़े हो चुके पेड़ों के लिए हैं। वास्तविक परिणाम आयु, बढ़त, जीवित रहने, सेहत और जलवायु पर निर्भर करते हैं; नए पौधे तुरंत इस दर तक नहीं पहुँचते।"
+  },
+  "Count domestic cylinders. Part of a cylinder can be entered, for example 0.5.": {
+    "gu": "ઘરેલુ સિલિન્ડર ગણો. સિલિન્ડરનો ભાગ પણ લખી શકાય, જેમ કે 0.5.",
+    "hi": "घरेलू सिलेंडर गिनें। सिलेंडर का हिस्सा भी लिख सकते हैं, जैसे 0.5।"
+  },
+  "Carbon Chain: calculate your carbon footprint": {
+    "gu": "Carbon Chain: તમારી કાર્બન ફૂટપ્રિન્ટ ગણો",
+    "hi": "Carbon Chain: अपने कार्बन फुटप्रिंट की गणना करें"
+  },
+  "Carbon footprint calculator": {
+    "gu": "કાર્બન ફૂટપ્રિન્ટ ગણતરી",
+    "hi": "कार्बन फुटप्रिंट कैलकुलेटर"
+  },
+  "Money spent on petrol": {
+    "gu": "પેટ્રોલ પાછળ ખર્ચેલી રકમ",
+    "hi": "पेट्रोल पर खर्च की गई राशि"
+  },
+  "Current price of petrol per litre": {
+    "gu": "પેટ્રોલનો હાલનો ભાવ, પ્રતિ લિટર",
+    "hi": "पेट्रोल का मौजूदा भाव, प्रति लीटर"
+  },
+  "Petrol spend": {
+    "gu": "પેટ્રોલ ખર્ચ",
+    "hi": "पेट्रोल खर्च"
+  },
+  "Petrol price": {
+    "gu": "પેટ્રોલનો ભાવ",
+    "hi": "पेट्रोल का भाव"
+  },
+  "Money spent on diesel": {
+    "gu": "ડીઝલ પાછળ ખર્ચેલી રકમ",
+    "hi": "डीज़ल पर खर्च की गई राशि"
+  },
+  "Current price of diesel per litre": {
+    "gu": "ડીઝલનો હાલનો ભાવ, પ્રતિ લિટર",
+    "hi": "डीज़ल का मौजूदा भाव, प्रति लीटर"
+  },
+  "Diesel spend": {
+    "gu": "ડીઝલ ખર્ચ",
+    "hi": "डीज़ल खर्च"
+  },
+  "Diesel price": {
+    "gu": "ડીઝલનો ભાવ",
+    "hi": "डीज़ल का भाव"
+  },
+  "Money spent on CNG": {
+    "gu": "સીએનજી પાછળ ખર્ચેલી રકમ",
+    "hi": "सीएनजी पर खर्च की गई राशि"
+  },
+  "Current price of CNG per kg": {
+    "gu": "સીએનજીનો હાલનો ભાવ, પ્રતિ કિગ્રા",
+    "hi": "सीएनजी का मौजूदा भाव, प्रति किग्रा"
+  },
+  "CNG spend": {
+    "gu": "સીએનજી ખર્ચ",
+    "hi": "सीएनजी खर्च"
+  },
+  "CNG price": {
+    "gu": "સીએનજીનો ભાવ",
+    "hi": "सीएनजी का भाव"
+  },
+  "₹ per litre": {
+    "gu": "રૂપિયા (₹) પ્રતિ લિટર",
+    "hi": "रुपये (₹) प्रति लीटर"
+  },
+  "₹ per kg": {
+    "gu": "રૂપિયા (₹) પ્રતિ કિગ્રા",
+    "hi": "रुपये (₹) प्रति किग्रा"
+  },
+  "Amount": {
+    "gu": "રકમ",
+    "hi": "राशि"
+  },
+  "Don’t know the quantity? Estimate from money spent": {
+    "gu": "જથ્થો ખબર નથી? ખર્ચેલી રકમ પરથી અંદાજ કાઢો",
+    "hi": "मात्रा पता नहीं? खर्च की गई राशि से अनुमान लगाएँ"
+  },
+  "Your actual quantity is used, not the estimate of {n} {unit}.": {
+    "gu": "તમે લખેલો વાસ્તવિક જથ્થો લેવાશે, {n} {unit} નો અંદાજ નહીં.",
+    "hi": "आपकी लिखी वास्तविक मात्रा ली जाएगी, {n} {unit} का अनुमान नहीं।"
+  },
+  "Estimated: {n} {unit} (₹{spend} ÷ ₹{price})": {
+    "gu": "અંદાજ: {n} {unit} (₹{spend} ÷ ₹{price})",
+    "hi": "अनुमान: {n} {unit} (₹{spend} ÷ ₹{price})"
+  },
+  "entered by you, so the estimate is not used": {
+    "gu": "તમે દાખલ કરેલ છે, તેથી અંદાજ લેવાતો નથી",
+    "hi": "आपने दर्ज किया है, इसलिए अनुमान नहीं लिया जाता"
+  },
+  "entered by you": {
+    "gu": "તમે દાખલ કરેલ",
+    "hi": "आपके द्वारा दर्ज"
+  },
+  "A blank panel capacity is taken as {wp} Wp.": {
+    "gu": "પેનલની ક્ષમતા ખાલી રાખો તો {wp} Wp ગણાય છે.",
+    "hi": "पैनल की क्षमता खाली छोड़ने पर {wp} Wp मानी जाती है।"
+  },
+  "Panel capacity": {
+    "gu": "પેનલ ક્ષમતા",
+    "hi": "पैनल क्षमता"
+  },
+  "Vehicle fuel": {
+    "gu": "વાહનનું બળતણ",
+    "hi": "वाहन ईंधन"
+  },
+  "The actual quantity is used when entered. Otherwise: money spent ÷ price per litre or kg.": {
+    "gu": "વાસ્તવિક જથ્થો લખ્યો હોય તો તે જ લેવાય છે. નહીં તો: ખર્ચેલી રકમ ÷ પ્રતિ લિટર કે કિગ્રાનો ભાવ.",
+    "hi": "वास्तविक मात्रा लिखी हो तो वही ली जाती है। नहीं तो: खर्च की गई राशि ÷ प्रति लीटर या किग्रा का भाव।"
+  },
+  "Not entered; estimated as {n} {unit}": {
+    "gu": "દાખલ કર્યું નથી; અંદાજ {n} {unit}",
+    "hi": "दर्ज नहीं; अनुमान {n} {unit}"
+  },
+  "{value} {unit} (default)": {
+    "gu": "{value} {unit} (ડિફૉલ્ટ)",
+    "hi": "{value} {unit} (डिफ़ॉल्ट)"
+  },
+  "Upload electricity bill": {
+    "gu": "વીજ બિલ અપલોડ કરો",
+    "hi": "बिजली का बिल अपलोड करें"
+  },
+  "Photo or PDF, up to 5 MB. It is read once and not saved.": {
+    "gu": "ફોટો અથવા PDF, 5 એમબી સુધી. તે એક વાર વંચાય છે અને સાચવવામાં આવતું નથી.",
+    "hi": "फ़ोटो या PDF, 5 एमबी तक। इसे एक बार पढ़ा जाता है, सहेजा नहीं जाता।"
+  },
+  "Reading the bill…": {
+    "gu": "બિલ વંચાઈ રહ્યું છે…",
+    "hi": "बिल पढ़ा जा रहा है…"
+  },
+  "Choose file": {
+    "gu": "ફાઇલ પસંદ કરો",
+    "hi": "फ़ाइल चुनें"
+  },
+  "Added to electricity consumption: {n} kWh": {
+    "gu": "વીજળી વપરાશમાં ઉમેર્યું: {n} kWh",
+    "hi": "बिजली खपत में जोड़ा गया: {n} kWh"
+  },
+  "Check these values before using them.": {
+    "gu": "વાપરતા પહેલાં આ કિંમતો તપાસો.",
+    "hi": "इस्तेमाल करने से पहले इन मानों को जाँचें।"
+  },
+  "Read from": {
+    "gu": "અહીંથી વંચાયું",
+    "hi": "यहाँ से पढ़ा"
+  },
+  "Not found on the bill": {
+    "gu": "બિલમાં મળ્યું નથી",
+    "hi": "बिल में नहीं मिला"
+  },
+  "Units consumed (kWh)": {
+    "gu": "વપરાયેલા યુનિટ (kWh)",
+    "hi": "खर्च हुई यूनिट (kWh)"
+  },
+  "Billing period from": {
+    "gu": "બિલનો ગાળો: ક્યારથી",
+    "hi": "बिल अवधि: कब से"
+  },
+  "Billing period to": {
+    "gu": "બિલનો ગાળો: ક્યાં સુધી",
+    "hi": "बिल अवधि: कब तक"
+  },
+  "Amount payable (₹)": {
+    "gu": "ભરવાપાત્ર રકમ (₹)",
+    "hi": "देय राशि (₹)"
+  },
+  "Tariff category": {
+    "gu": "ટેરિફ શ્રેણી",
+    "hi": "टैरिफ़ श्रेणी"
+  },
+  "Only the units are used in the calculation. The amount is never converted into units.": {
+    "gu": "ગણતરીમાં ફક્ત યુનિટ લેવાય છે. રકમને ક્યારેય યુનિટમાં ફેરવવામાં આવતી નથી.",
+    "hi": "गणना में केवल यूनिट ली जाती हैं। राशि को कभी यूनिट में नहीं बदला जाता।"
+  },
+  "Use these units": {
+    "gu": "આ યુનિટ વાપરો",
+    "hi": "ये यूनिट इस्तेमाल करें"
+  },
+  "Add to {n} kWh already entered": {
+    "gu": "પહેલેથી લખેલા {n} kWh માં ઉમેરો",
+    "hi": "पहले से लिखी {n} kWh में जोड़ें"
+  },
+  "Discard": {
+    "gu": "રદ કરો",
+    "hi": "हटाएँ"
+  },
+  "The bill could not be read. Check your connection, or type the units yourself.": {
+    "gu": "બિલ વાંચી શકાયું નથી. તમારું કનેક્શન તપાસો, અથવા યુનિટ જાતે લખો.",
+    "hi": "बिल नहीं पढ़ा जा सका। अपना कनेक्शन जाँचें, या यूनिट खुद लिखें।"
+  },
+  "No units (kWh) were found. Type them from your bill.": {
+    "gu": "યુનિટ (kWh) મળ્યા નથી. તમારા બિલમાંથી જોઈને લખો.",
+    "hi": "यूनिट (kWh) नहीं मिलीं। अपने बिल से देखकर लिखें।"
+  },
+  "More than one units figure was found. Check the bill and type the right one.": {
+    "gu": "યુનિટના એકથી વધુ આંકડા મળ્યા. બિલ તપાસીને સાચો આંકડો લખો.",
+    "hi": "यूनिट के एक से अधिक आँकड़े मिले। बिल देखकर सही आँकड़ा लिखें।"
+  },
+  "The units figure had no clear label. Please check it against your bill.": {
+    "gu": "યુનિટના આંકડા સાથે સ્પષ્ટ નામ નહોતું. બિલ સાથે સરખાવી લો.",
+    "hi": "यूनिट के आँकड़े पर साफ़ शीर्षक नहीं था। बिल से मिलान करें।"
+  },
+  "The billing period was not found. Make sure you enter two months of units.": {
+    "gu": "બિલનો ગાળો મળ્યો નથી. બે મહિનાના યુનિટ લખ્યા છે તેની ખાતરી કરો.",
+    "hi": "बिल की अवधि नहीं मिली। ध्यान रखें कि दो महीनों की यूनिट लिखें।"
+  },
+  "This bill covers about one month. The app needs two months, so add your other bill too.": {
+    "gu": "આ બિલ આશરે એક મહિનાનું છે. બે મહિના જોઈએ, તેથી બીજું બિલ પણ ઉમેરો.",
+    "hi": "यह बिल लगभग एक महीने का है। दो महीने चाहिए, इसलिए दूसरा बिल भी जोड़ें।"
+  },
+  "This bill covers more than two months. Enter only two months of units.": {
+    "gu": "આ બિલ બે મહિનાથી વધુનું છે. ફક્ત બે મહિનાના યુનિટ લખો.",
+    "hi": "यह बिल दो महीने से अधिक का है। केवल दो महीनों की यूनिट लिखें।"
+  },
+  "The photo was hard to read. Check every value carefully.": {
+    "gu": "ફોટો વાંચવામાં મુશ્કેલી પડી. દરેક કિંમત ધ્યાનથી તપાસો.",
+    "hi": "फ़ोटो पढ़ने में कठिनाई हुई। हर मान ध्यान से जाँचें।"
+  },
+  "The file is larger than 5 MB.": {
+    "gu": "ફાઇલ 5 એમબી કરતાં મોટી છે.",
+    "hi": "फ़ाइल 5 एमबी से बड़ी है।"
+  },
+  "Choose a bill file to upload.": {
+    "gu": "અપલોડ કરવા બિલની ફાઇલ પસંદ કરો.",
+    "hi": "अपलोड करने के लिए बिल की फ़ाइल चुनें।"
+  },
+  "Upload a JPG, PNG, WebP or PDF file.": {
+    "gu": "JPG, PNG, WebP અથવા PDF ફાઇલ અપલોડ કરો.",
+    "hi": "JPG, PNG, WebP या PDF फ़ाइल अपलोड करें।"
+  },
+  "The file could not be read. Upload a clear photo or the original PDF.": {
+    "gu": "ફાઇલ વાંચી શકાઈ નહીં. સ્પષ્ટ ફોટો અથવા મૂળ PDF અપલોડ કરો.",
+    "hi": "फ़ाइल नहीं पढ़ी जा सकी। साफ़ फ़ोटो या मूल PDF अपलोड करें।"
+  },
+  "Upload a bill of at most 3 pages.": {
+    "gu": "વધુમાં વધુ 3 પાનાંનું બિલ અપલોડ કરો.",
+    "hi": "अधिकतम 3 पन्नों का बिल अपलोड करें।"
+  },
+  "This PDF is a scanned picture. Upload a photo or screenshot of the bill instead.": {
+    "gu": "આ PDF સ્કેન કરેલું ચિત્ર છે. તેના બદલે બિલનો ફોટો અથવા સ્ક્રીનશૉટ અપલોડ કરો.",
+    "hi": "यह PDF स्कैन की हुई तस्वीर है। इसकी जगह बिल का फ़ोटो या स्क्रीनशॉट अपलोड करें।"
+  },
+  "Reading the bill took too long. Try a smaller, clearer photo.": {
+    "gu": "બિલ વાંચવામાં ઘણો સમય લાગ્યો. નાનો અને સ્પષ્ટ ફોટો અજમાવો.",
+    "hi": "बिल पढ़ने में बहुत समय लगा। छोटा और साफ़ फ़ोटो आज़माएँ।"
+  },
+  "Calculator": {
+    "gu": "ગણતરી",
+    "hi": "कैलकुलेटर"
+  },
+  "Dashboard": {
+    "gu": "ડૅશબોર્ડ",
+    "hi": "डैशबोर्ड"
+  },
+  "Account": {
+    "gu": "ખાતું",
+    "hi": "खाता"
+  },
+  "Sign in": {
+    "gu": "સાઇન ઇન કરો",
+    "hi": "साइन इन करें"
+  },
+  "Sign out": {
+    "gu": "સાઇન આઉટ કરો",
+    "hi": "साइन आउट करें"
+  },
+  "Create account": {
+    "gu": "ખાતું બનાવો",
+    "hi": "खाता बनाएँ"
+  },
+  "Email": {
+    "gu": "ઈમેલ",
+    "hi": "ईमेल"
+  },
+  "Password": {
+    "gu": "પાસવર્ડ",
+    "hi": "पासवर्ड"
+  },
+  "New here? Create an account": {
+    "gu": "નવા છો? ખાતું બનાવો",
+    "hi": "नए हैं? खाता बनाएँ"
+  },
+  "Already registered? Sign in": {
+    "gu": "પહેલેથી ખાતું છે? સાઇન ઇન કરો",
+    "hi": "पहले से खाता है? साइन इन करें"
+  },
+  "Wrong email or password, or the email is not confirmed yet.": {
+    "gu": "ઈમેલ કે પાસવર્ડ ખોટો છે, અથવા ઈમેલની પુષ્ટિ હજી થઈ નથી.",
+    "hi": "ईमेल या पासवर्ड गलत है, या ईमेल की पुष्टि अभी नहीं हुई।"
+  },
+  "The account could not be created. Check the email and use at least 6 characters.": {
+    "gu": "ખાતું બની શક્યું નહીં. ઈમેલ તપાસો અને ઓછામાં ઓછા 6 અક્ષરનો પાસવર્ડ રાખો.",
+    "hi": "खाता नहीं बन सका। ईमेल जाँचें और कम से कम 6 अक्षरों का पासवर्ड रखें।"
+  },
+  "Check your email to confirm the account, then sign in.": {
+    "gu": "ખાતાની પુષ્ટિ માટે તમારો ઈમેલ જુઓ, પછી સાઇન ઇન કરો.",
+    "hi": "खाते की पुष्टि के लिए अपना ईमेल देखें, फिर साइन इन करें।"
+  },
+  "An account is only needed to save records and see village or city figures. The calculator works without one.": {
+    "gu": "ખાતું ફક્ત વિગતો સાચવવા અને ગામ કે શહેરના આંકડા જોવા જરૂરી છે. ગણતરી ખાતા વગર પણ થાય છે.",
+    "hi": "खाता केवल रिकॉर्ड सहेजने और गाँव या शहर के आँकड़े देखने के लिए चाहिए। कैलकुलेटर बिना खाते के भी चलता है।"
+  },
+  "Signed in as {email}": {
+    "gu": "{email} તરીકે સાઇન ઇન છો",
+    "hi": "{email} के रूप में साइन इन हैं"
+  },
+  "Sarpanch of {name}": {
+    "gu": "{name} ના સરપંચ",
+    "hi": "{name} के सरपंच"
+  },
+  "City administrator of {name}": {
+    "gu": "{name} ના શહેર વહીવટકર્તા",
+    "hi": "{name} के नगर प्रशासक"
+  },
+  "Household {code}": {
+    "gu": "ઘર {code}",
+    "hi": "घर {code}"
+  },
+  "Open dashboard": {
+    "gu": "ડૅશબોર્ડ ખોલો",
+    "hi": "डैशबोर्ड खोलें"
+  },
+  "Link your household": {
+    "gu": "તમારું ઘર જોડો",
+    "hi": "अपना घर जोड़ें"
+  },
+  "Ask your Sarpanch for your household code.": {
+    "gu": "તમારા ઘરનો કોડ સરપંચ પાસેથી મેળવો.",
+    "hi": "अपने घर का कोड सरपंच से लें।"
+  },
+  "Household code": {
+    "gu": "ઘરનો કોડ",
+    "hi": "घर का कोड"
+  },
+  "Link": {
+    "gu": "જોડો",
+    "hi": "जोड़ें"
+  },
+  "Save this record": {
+    "gu": "આ વિગતો સાચવો",
+    "hi": "यह रिकॉर्ड सहेजें"
+  },
+  "It will count toward your village. Your Sarpanch can see it.": {
+    "gu": "તે તમારા ગામના આંકડામાં ગણાશે. તમારા સરપંચ તે જોઈ શકે છે.",
+    "hi": "यह आपके गाँव के आँकड़ों में गिना जाएगा। आपके सरपंच इसे देख सकते हैं।"
+  },
+  "Save record": {
+    "gu": "વિગતો સાચવો",
+    "hi": "रिकॉर्ड सहेजें"
+  },
+  "To save it for your village, sign in and link your household.": {
+    "gu": "તમારા ગામ માટે સાચવવા સાઇન ઇન કરીને તમારું ઘર જોડો.",
+    "hi": "अपने गाँव के लिए सहेजने हेतु साइन इन करें और घर जोड़ें।"
+  },
+  "Open the account page": {
+    "gu": "ખાતાનું પૃષ્ઠ ખોલો",
+    "hi": "खाता पृष्ठ खोलें"
+  },
+  "Saved to your household record.": {
+    "gu": "તમારા ઘરની નોંધમાં સાચવાયું.",
+    "hi": "आपके घर के रिकॉर्ड में सहेजा गया।"
+  },
+  "Two-month period": {
+    "gu": "બે મહિનાનો ગાળો",
+    "hi": "दो महीने की अवधि"
+  },
+  "Sign in to see saved records.": {
+    "gu": "સાચવેલી વિગતો જોવા સાઇન ઇન કરો.",
+    "hi": "सहेजे रिकॉर्ड देखने के लिए साइन इन करें।"
+  },
+  "This account has no household or role yet.": {
+    "gu": "આ ખાતા સાથે હજી કોઈ ઘર કે ભૂમિકા જોડાયેલી નથી.",
+    "hi": "इस खाते से अभी कोई घर या भूमिका नहीं जुड़ी है।"
+  },
+  "Village": {
+    "gu": "ગામ",
+    "hi": "गाँव"
+  },
+  "City": {
+    "gu": "શહેર",
+    "hi": "शहर"
+  },
+  "My household": {
+    "gu": "મારું ઘર",
+    "hi": "मेरा घर"
+  },
+  "Loading…": {
+    "gu": "લોડ થઈ રહ્યું છે…",
+    "hi": "लोड हो रहा है…"
+  },
+  "Nothing to show yet.": {
+    "gu": "હજી બતાવવા જેવું કંઈ નથી.",
+    "hi": "अभी दिखाने को कुछ नहीं है।"
+  },
+  "Status": {
+    "gu": "સ્થિતિ",
+    "hi": "स्थिति"
+  },
+  "View": {
+    "gu": "જુઓ",
+    "hi": "देखें"
+  },
+  "Delete record": {
+    "gu": "વિગત કાઢી નાખો",
+    "hi": "रिकॉर्ड हटाएँ"
+  },
+  "Delete the record for this period?": {
+    "gu": "આ ગાળાની વિગત કાઢી નાખવી છે?",
+    "hi": "इस अवधि का रिकॉर्ड हटाएँ?"
+  },
+  "Total emissions": {
+    "gu": "કુલ ઉત્સર્જન",
+    "hi": "कुल उत्सर्जन"
+  },
+  "Total reduction": {
+    "gu": "કુલ ઘટાડો",
+    "hi": "कुल कमी"
+  },
+  "Remaining emissions": {
+    "gu": "બાકી ઉત્સર્જન",
+    "hi": "बचा हुआ उत्सर्जन"
+  },
+  "No participating households yet": {
+    "gu": "હજી કોઈ ઘર સામેલ થયું નથી",
+    "hi": "अभी कोई घर शामिल नहीं हुआ"
+  },
+  "Net Zero reached for this period": {
+    "gu": "આ ગાળા માટે નેટ ઝીરો પ્રાપ્ત",
+    "hi": "इस अवधि में नेट ज़ीरो हासिल"
+  },
+  "Not yet Net Zero": {
+    "gu": "હજી નેટ ઝીરો નથી",
+    "hi": "अभी नेट ज़ीरो नहीं"
+  },
+  "Registered households": {
+    "gu": "નોંધાયેલાં ઘર",
+    "hi": "पंजीकृत घर"
+  },
+  "Participating households": {
+    "gu": "સામેલ ઘર",
+    "hi": "शामिल घर"
+  },
+  "with consumption entered for this period": {
+    "gu": "આ ગાળામાં વપરાશ નોંધાવેલાં",
+    "hi": "इस अवधि में खपत दर्ज करने वाले"
+  },
+  "Households with solar": {
+    "gu": "સોલરવાળાં ઘર",
+    "hi": "सोलर वाले घर"
+  },
+  "Households with trees": {
+    "gu": "વૃક્ષોવાળાં ઘર",
+    "hi": "पेड़ों वाले घर"
+  },
+  "{n} trees": {
+    "gu": "{n} વૃક્ષો",
+    "hi": "{n} पेड़"
+  },
+  "Suggested actions": {
+    "gu": "સૂચિત પગલાં",
+    "hi": "सुझाए गए कदम"
+  },
+  "Either of these would cover the remaining emissions: {kwp} kWp of additional solar, or {trees} established trees.": {
+    "gu": "બાકી ઉત્સર્જન આ બેમાંથી કોઈ એકથી પૂરું થાય: {kwp} kWp વધારાની સોલર ક્ષમતા, અથવા {trees} પુખ્ત વૃક્ષો.",
+    "hi": "बचा उत्सर्जन इनमें से किसी एक से पूरा हो सकता है: {kwp} kWp अतिरिक्त सोलर, या {trees} बड़े पेड़।"
+  },
+  "Share on WhatsApp": {
+    "gu": "વૉટ્સઍપ પર મોકલો",
+    "hi": "व्हाट्सऐप पर भेजें"
+  },
+  "Share by email": {
+    "gu": "ઈમેલથી મોકલો",
+    "hi": "ईमेल से भेजें"
+  },
+  "Additional solar capacity": {
+    "gu": "વધારાની સોલર ક્ષમતા",
+    "hi": "अतिरिक्त सोलर क्षमता"
+  },
+  "Or established trees": {
+    "gu": "અથવા પુખ્ત વૃક્ષો",
+    "hi": "या बड़े पेड़"
+  },
+  "Based only on records households submitted. Not a verified or certified carbon footprint. Material usage is not included.": {
+    "gu": "ફક્ત ઘરોએ નોંધાવેલી વિગતો પર આધારિત. આ ચકાસાયેલી કે પ્રમાણિત કાર્બન ફૂટપ્રિન્ટ નથી. સામગ્રીનો વપરાશ સામેલ નથી.",
+    "hi": "केवल घरों की दी गई जानकारी पर आधारित। यह सत्यापित या प्रमाणित कार्बन फुटप्रिंट नहीं है। सामग्री की खपत शामिल नहीं है।"
+  },
+  "Show": {
+    "gu": "બતાવો",
+    "hi": "दिखाएँ"
+  },
+  "Entire village": {
+    "gu": "આખું ગામ",
+    "hi": "पूरा गाँव"
+  },
+  "Export CSV": {
+    "gu": "CSV ડાઉનલોડ કરો",
+    "hi": "CSV डाउनलोड करें"
+  },
+  "Locality report": {
+    "gu": "વિસ્તારનો અહેવાલ",
+    "hi": "मोहल्ले की रिपोर्ट"
+  },
+  "Village report": {
+    "gu": "ગામનો અહેવાલ",
+    "hi": "गाँव की रिपोर्ट"
+  },
+  "City report": {
+    "gu": "શહેરનો અહેવાલ",
+    "hi": "शहर की रिपोर्ट"
+  },
+  "Comparison between localities": {
+    "gu": "વિસ્તારો વચ્ચે સરખામણી",
+    "hi": "मोहल्लों की तुलना"
+  },
+  "Households": {
+    "gu": "ઘરો",
+    "hi": "घर"
+  },
+  "Locality": {
+    "gu": "વિસ્તાર",
+    "hi": "मोहल्ला"
+  },
+  "No record": {
+    "gu": "કોઈ નોંધ નથી",
+    "hi": "कोई रिकॉर्ड नहीं"
+  },
+  "Unlink": {
+    "gu": "ખાતું છૂટું કરો",
+    "hi": "खाता अलग करें"
+  },
+  "Unlink this account and create a new code?": {
+    "gu": "આ ખાતું છૂટું કરીને નવો કોડ બનાવવો છે?",
+    "hi": "यह खाता अलग करके नया कोड बनाएँ?"
+  },
+  "Code": {
+    "gu": "કોડ",
+    "hi": "कोड"
+  },
+  "Add a household": {
+    "gu": "ઘર ઉમેરો",
+    "hi": "घर जोड़ें"
+  },
+  "Add": {
+    "gu": "ઉમેરો",
+    "hi": "जोड़ें"
+  },
+  "Household added. Give the family this code to link their account: {code}": {
+    "gu": "ઘર ઉમેરાયું. ખાતું જોડવા પરિવારને આ કોડ આપો: {code}",
+    "hi": "घर जोड़ा गया। खाता जोड़ने के लिए परिवार को यह कोड दें: {code}"
+  },
+  "Import households from CSV": {
+    "gu": "CSV માંથી ઘરોની વિગતો ઉમેરો",
+    "hi": "CSV से घरों का डेटा जोड़ें"
+  },
+  "One row per household. Usage is for the two-month period selected above. Nothing is saved until you press Import.": {
+    "gu": "દરેક ઘર માટે એક લીટી. વપરાશ ઉપર પસંદ કરેલા બે મહિનાનો છે. “આયાત” દબાવો ત્યાં સુધી કંઈ સાચવાતું નથી.",
+    "hi": "हर घर के लिए एक पंक्ति। खपत ऊपर चुनी गई दो महीने की अवधि की है। आयात दबाने तक कुछ नहीं सहेजा जाता।"
+  },
+  "Download template": {
+    "gu": "નમૂનો ડાઉનલોડ કરો",
+    "hi": "नमूना डाउनलोड करें"
+  },
+  "Choose CSV file": {
+    "gu": "CSV ફાઇલ પસંદ કરો",
+    "hi": "CSV फ़ाइल चुनें"
+  },
+  "Replace existing records": {
+    "gu": "હાલની નોંધ બદલો",
+    "hi": "मौजूदा रिकॉर्ड बदलें"
+  },
+  "{ready} of {rows} rows ready · {new} new households · {replaced} replaced": {
+    "gu": "{rows} માંથી {ready} લીટી તૈયાર · {new} નવાં ઘર · {replaced} બદલાશે",
+    "hi": "{rows} में से {ready} पंक्तियाँ तैयार · {new} नए घर · {replaced} बदलेंगे"
+  },
+  "Import {n} households": {
+    "gu": "{n} ઘર આયાત કરો",
+    "hi": "{n} घर आयात करें"
+  },
+  "Imported {n} households.": {
+    "gu": "{n} ઘર આયાત થયાં.",
+    "hi": "{n} घर आयात हुए।"
+  },
+  "Rows not imported": {
+    "gu": "આયાત ન થયેલી લીટીઓ",
+    "hi": "आयात न हुई पंक्तियाँ"
+  },
+  "Line": {
+    "gu": "લીટી",
+    "hi": "पंक्ति"
+  },
+  "Problem": {
+    "gu": "સમસ્યા",
+    "hi": "समस्या"
+  },
+  "Column": {
+    "gu": "કૉલમ",
+    "hi": "कॉलम"
+  },
+  "Value": {
+    "gu": "કિંમત",
+    "hi": "मान"
+  },
+  "The CSV file is too large.": {
+    "gu": "CSV ફાઇલ ઘણી મોટી છે.",
+    "hi": "CSV फ़ाइल बहुत बड़ी है।"
+  },
+  "The CSV file could not be read.": {
+    "gu": "CSV ફાઇલ વાંચી શકાઈ નહીં.",
+    "hi": "CSV फ़ाइल नहीं पढ़ी जा सकी।"
+  },
+  "The file must have the columns locality and household_code.": {
+    "gu": "ફાઇલમાં locality અને household_code કૉલમ હોવી જરૂરી છે.",
+    "hi": "फ़ाइल में locality और household_code कॉलम होना ज़रूरी है।"
+  },
+  "The file has columns that are not recognised: {columns}": {
+    "gu": "ફાઇલમાં ઓળખાય નહીં તેવી કૉલમ છે: {columns}",
+    "hi": "फ़ाइल में अनजान कॉलम हैं: {columns}"
+  },
+  "A column appears more than once.": {
+    "gu": "એક કૉલમ એકથી વધુ વાર છે.",
+    "hi": "एक कॉलम एक से अधिक बार है।"
+  },
+  "Import at most 2000 households at a time.": {
+    "gu": "એક વખતે વધુમાં વધુ 2000 ઘર આયાત કરો.",
+    "hi": "एक बार में अधिकतम 2000 घर आयात करें।"
+  },
+  "A required value is missing": {
+    "gu": "જરૂરી કિંમત ખૂટે છે",
+    "hi": "ज़रूरी मान नहीं है"
+  },
+  "The value is not valid": {
+    "gu": "કિંમત માન્ય નથી",
+    "hi": "मान सही नहीं है"
+  },
+  "This household code appears twice in the file": {
+    "gu": "આ ઘરનો કોડ ફાઇલમાં બે વાર છે",
+    "hi": "यह घर का कोड फ़ाइल में दो बार है"
+  },
+  "No usage values in this row": {
+    "gu": "આ લીટીમાં વપરાશની કોઈ કિંમત નથી",
+    "hi": "इस पंक्ति में खपत का कोई मान नहीं है"
+  },
+  "This household is registered in another locality": {
+    "gu": "આ ઘર બીજા વિસ્તારમાં નોંધાયેલું છે",
+    "hi": "यह घर दूसरे मोहल्ले में पंजीकृत है"
+  },
+  "A record already exists for this period": {
+    "gu": "આ ગાળાની નોંધ પહેલેથી છે",
+    "hi": "इस अवधि का रिकॉर्ड पहले से है"
+  },
+  "Plantation drives": {
+    "gu": "વૃક્ષારોપણ અભિયાન",
+    "hi": "वृक्षारोपण अभियान"
+  },
+  "A record for your village. It does not send anything to the organisation.": {
+    "gu": "આ તમારા ગામની નોંધ છે. સંસ્થાને કંઈ મોકલવામાં આવતું નથી.",
+    "hi": "यह आपके गाँव का रिकॉर्ड है। संस्था को कुछ नहीं भेजा जाता।"
+  },
+  "Find contact details": {
+    "gu": "સંપર્ક વિગતો જુઓ",
+    "hi": "संपर्क विवरण देखें"
+  },
+  "Trees planned": {
+    "gu": "આયોજિત વૃક્ષો",
+    "hi": "नियोजित पेड़"
+  },
+  "Trees planted": {
+    "gu": "વાવેલાં વૃક્ષો",
+    "hi": "लगाए गए पेड़"
+  },
+  "Organisation": {
+    "gu": "સંસ્થા",
+    "hi": "संस्था"
+  },
+  "None": {
+    "gu": "કોઈ નહીં",
+    "hi": "कोई नहीं"
+  },
+  "Villages": {
+    "gu": "ગામો",
+    "hi": "गाँव"
+  },
+  "Localities": {
+    "gu": "વિસ્તારો",
+    "hi": "मोहल्ले"
+  },
+  "Works in Gujarat": {
+    "gu": "ગુજરાતમાં કાર્યરત",
+    "hi": "गुजरात में कार्यरत"
+  },
+  "Gujarat coverage not stated on its website": {
+    "gu": "વેબસાઇટ પર ગુજરાતમાં કામનો ઉલ્લેખ નથી",
+    "hi": "वेबसाइट पर गुजरात में काम का उल्लेख नहीं"
+  },
+  "Location": {
+    "gu": "સ્થળ",
+    "hi": "स्थान"
+  },
+  "Phone": {
+    "gu": "ફોન",
+    "hi": "फ़ोन"
+  },
+  "Use the contact form on its website": {
+    "gu": "તેમની વેબસાઇટ પરનું સંપર્ક ફોર્મ વાપરો",
+    "hi": "उनकी वेबसाइट का संपर्क फ़ॉर्म इस्तेमाल करें"
+  },
+  "Plantation activities": {
+    "gu": "વૃક્ષારોપણ પ્રવૃત્તિઓ",
+    "hi": "वृक्षारोपण गतिविधियाँ"
+  },
+  "Programmes": {
+    "gu": "કાર્યક્રમો",
+    "hi": "कार्यक्रम"
+  },
+  "Visit website": {
+    "gu": "વેબસાઇટ જુઓ",
+    "hi": "वेबसाइट देखें"
+  },
+  "Sign in to continue.": {
+    "gu": "આગળ વધવા સાઇન ઇન કરો.",
+    "hi": "आगे बढ़ने के लिए साइन इन करें।"
+  },
+  "You do not have access to this information.": {
+    "gu": "તમને આ માહિતી જોવાની પરવાનગી નથી.",
+    "hi": "आपको यह जानकारी देखने की अनुमति नहीं है।"
+  },
+  "Village and household records are not set up on the server yet.": {
+    "gu": "ગામ અને ઘરની નોંધની સુવિધા સર્વર પર હજી ગોઠવાઈ નથી.",
+    "hi": "गाँव और घर के रिकॉर्ड की सुविधा सर्वर पर अभी चालू नहीं है।"
+  },
+  "That record already exists.": {
+    "gu": "આ નોંધ પહેલેથી છે.",
+    "hi": "यह रिकॉर्ड पहले से मौजूद है।"
+  },
+  "That household code is not valid or is already in use.": {
+    "gu": "આ ઘરનો કોડ માન્ય નથી અથવા વપરાઈ ગયો છે.",
+    "hi": "यह घर का कोड सही नहीं है या पहले से इस्तेमाल में है।"
+  },
+  "This account is already linked to a household.": {
+    "gu": "આ ખાતું પહેલેથી એક ઘર સાથે જોડાયેલું છે.",
+    "hi": "यह खाता पहले से एक घर से जुड़ा है।"
+  },
+  "This account is not linked to a household yet.": {
+    "gu": "આ ખાતું હજી કોઈ ઘર સાથે જોડાયેલું નથી.",
+    "hi": "यह खाता अभी किसी घर से नहीं जुड़ा है।"
+  },
+  "The database could not complete the request. Please try again later.": {
+    "gu": "ડેટાબેઝ વિનંતી પૂરી કરી શક્યો નહીં. પછી ફરી પ્રયાસ કરો.",
+    "hi": "डेटाबेस अनुरोध पूरा नहीं कर सका। बाद में फिर कोशिश करें।"
+  },
+  "Something went wrong. Please try again.": {
+    "gu": "કંઈક ખોટું થયું. ફરી પ્રયાસ કરો.",
+    "hi": "कुछ गड़बड़ हुई। फिर कोशिश करें।"
+  },
+  "Enter at least one value before saving.": {
+    "gu": "સાચવતા પહેલાં ઓછામાં ઓછી એક કિંમત લખો.",
+    "hi": "सहेजने से पहले कम से कम एक मान लिखें।"
+  },
+  "Enter a locality name.": {
+    "gu": "વિસ્તારનું નામ લખો.",
+    "hi": "मोहल्ले का नाम लिखें।"
+  },
+  "Enter a household code using letters, numbers, spaces, - _ . or /.": {
+    "gu": "ઘરના કોડમાં અંગ્રેજી અક્ષર, અંક, ખાલી જગ્યા, - _ . અથવા / વાપરો.",
+    "hi": "घर के कोड में अंग्रेज़ी अक्षर, अंक, खाली जगह, - _ . या / लिखें।"
+  },
+  "Choose a CSV file.": {
+    "gu": "CSV ફાઇલ પસંદ કરો.",
+    "hi": "CSV फ़ाइल चुनें।"
+  },
+  "Enter the number of trees planted.": {
+    "gu": "વાવેલાં વૃક્ષોની સંખ્યા લખો.",
+    "hi": "लगाए गए पेड़ों की संख्या लिखें।"
+  },
+  "Enter the date of the drive.": {
+    "gu": "અભિયાનની તારીખ લખો.",
+    "hi": "अभियान की तारीख लिखें।"
+  },
+  "Enter the number of trees planned.": {
+    "gu": "આયોજિત વૃક્ષોની સંખ્યા લખો.",
+    "hi": "नियोजित पेड़ों की संख्या लिखें।"
+  },
+  "The note is too long.": {
+    "gu": "નોંધ ઘણી લાંબી છે.",
+    "hi": "टिप्पणी बहुत लंबी है।"
+  },
+  "That plantation drive was not found.": {
+    "gu": "તે વૃક્ષારોપણ અભિયાન મળ્યું નથી.",
+    "hi": "वह वृक्षारोपण अभियान नहीं मिला।"
+  },
+  "The request is too large.": {
+    "gu": "વિનંતી ઘણી મોટી છે.",
+    "hi": "अनुरोध बहुत बड़ा है।"
+  },
+  "Calculate Your Carbon Footprint": {
+    "gu": "તમારી કાર્બન ફૂટપ્રિન્ટ ગણો",
+    "hi": "अपना कार्बन फुटप्रिंट गिनें"
+  },
+  "Choose your assessment": {
+    "gu": "તમારું મૂલ્યાંકન પસંદ કરો",
+    "hi": "अपना आकलन चुनें"
+  },
+  "Pick the option that fits. No account is needed for either one.": {
+    "gu": "જે વિકલ્પ બંધબેસે તે પસંદ કરો. બંનેમાંથી એકેમાં ખાતાની જરૂર નથી.",
+    "hi": "जो विकल्प ठीक बैठे उसे चुनें। दोनों में से किसी के लिए खाते की ज़रूरत नहीं।"
+  },
+  "Individual / Household Assessment": {
+    "gu": "વ્યક્તિગત / ઘરનું મૂલ્યાંકન",
+    "hi": "व्यक्तिगत / घर का आकलन"
+  },
+  "For one person or one household. Answer five short steps about electricity, cooking fuel, vehicles, solar and trees.": {
+    "gu": "એક વ્યક્તિ અથવા એક ઘર માટે. વીજળી, રસોઈનું બળતણ, વાહનો, સોલર અને વૃક્ષો વિશે પાંચ ટૂંકા પગલાં પૂરાં કરો.",
+    "hi": "एक व्यक्ति या एक घर के लिए। बिजली, खाना पकाने का ईंधन, वाहन, सोलर और पेड़ों के बारे में पाँच छोटे चरण पूरे करें।"
+  },
+  "Your name (optional)": {
+    "gu": "તમારું નામ (વૈકલ્પિક)",
+    "hi": "आपका नाम (वैकल्पिक)"
+  },
+  "Start household assessment": {
+    "gu": "ઘરનું મૂલ્યાંકન શરૂ કરો",
+    "hi": "घर का आकलन शुरू करें"
+  },
+  "Village / City Assessment": {
+    "gu": "ગામ / શહેરનું મૂલ્યાંકન",
+    "hi": "गाँव / शहर का आकलन"
+  },
+  "For a Sarpanch, village or city representative, or anyone assessing a community. Upload an Excel workbook of household data and get totals for the whole village or city.": {
+    "gu": "સરપંચ, ગામ કે શહેરના પ્રતિનિધિ અથવા સમુદાયનું મૂલ્યાંકન કરનાર કોઈપણ માટે. ઘરોની માહિતીની એક્સેલ ફાઇલ અપલોડ કરો અને આખા ગામ કે શહેરના કુલ આંકડા મેળવો.",
+    "hi": "सरपंच, गाँव या शहर के प्रतिनिधि, या समुदाय का आकलन करने वाले किसी भी व्यक्ति के लिए। घरों के डेटा की एक्सेल फ़ाइल अपलोड करें और पूरे गाँव या शहर के कुल आँकड़े पाएँ।"
+  },
+  "Start village or city assessment": {
+    "gu": "ગામ કે શહેરનું મૂલ્યાંકન શરૂ કરો",
+    "hi": "गाँव या शहर का आकलन शुरू करें"
+  },
+  "Steps": {
+    "gu": "પગલાં",
+    "hi": "चरण"
+  },
+  "Rows left out": {
+    "gu": "બાકાત રાખેલી લીટીઓ",
+    "hi": "छोड़ी गई पंक्तियाँ"
+  },
+  "Remaining debit after this strategy": {
+    "gu": "આ વ્યૂહરચના પછી બાકી ઉત્સર્જન",
+    "hi": "इस रणनीति के बाद बचा उत्सर्जन"
+  },
+  "at {wp} Wp per panel": {
+    "gu": "પ્રતિ પેનલ {wp} Wp પર",
+    "hi": "प्रति पैनल {wp} Wp पर"
+  },
+  "Plant enough established trees to cover the whole remaining debit.": {
+    "gu": "બાકી ઉત્સર્જન પૂરું કરવા પૂરતાં પુખ્ત વૃક્ષો વાવો.",
+    "hi": "बचे उत्सर्जन को पूरा करने के लिए पर्याप्त बड़े पेड़ लगाएँ।"
+  },
+  "Install enough additional solar capacity to cover the whole remaining debit.": {
+    "gu": "બાકી ઉત્સર્જન પૂરું કરવા પૂરતી વધારાની સોલર ક્ષમતા લગાવો.",
+    "hi": "बचे उत्सर्जन को पूरा करने के लिए पर्याप्त अतिरिक्त सोलर क्षमता लगाएँ।"
+  },
+  "Both Combined (Solar + Trees)": {
+    "gu": "બંને સાથે (સોલર + વૃક્ષો)",
+    "hi": "दोनों साथ (सोलर + पेड़)"
+  },
+  "Each covers half of the remaining debit ({value}).": {
+    "gu": "દરેક બાકી ઉત્સર્જનનો અડધો ભાગ ({value}) પૂરો કરે છે.",
+    "hi": "हर एक बचे उत्सर्जन का आधा ({value}) पूरा करता है।"
+  },
+  "{n} panels at {wp} Wp": {
+    "gu": "{wp} Wp ના {n} પેનલ",
+    "hi": "{wp} Wp के {n} पैनल"
+  },
+  "Total net carbon debit": {
+    "gu": "કુલ ચોખ્ખું કાર્બન ઉત્સર્જન",
+    "hi": "कुल शुद्ध कार्बन उत्सर्जन"
+  },
+  "2 months": {
+    "gu": "2 મહિના",
+    "hi": "2 महीने"
+  },
+  "Total households assessed": {
+    "gu": "મૂલ્યાંકન કરેલાં કુલ ઘર",
+    "hi": "आकलन किए गए कुल घर"
+  },
+  "{n} rows left out": {
+    "gu": "{n} લીટી બાકાત",
+    "hi": "{n} पंक्तियाँ छोड़ी गईं"
+  },
+  "Total gross emissions": {
+    "gu": "કુલ કુલ ઉત્સર્જન",
+    "hi": "कुल सकल उत्सर्जन"
+  },
+  "Total solar offset": {
+    "gu": "કુલ સોલર ઘટાડો",
+    "hi": "कुल सोलर कमी"
+  },
+  "households": {
+    "gu": "ઘર",
+    "hi": "घर"
+  },
+  "Total existing-tree sequestration": {
+    "gu": "હાલનાં વૃક્ષોનું કુલ કાર્બન શોષણ",
+    "hi": "मौजूदा पेड़ों का कुल कार्बन अवशोषण"
+  },
+  "Average gross emissions per household": {
+    "gu": "પ્રતિ ઘર સરેરાશ કુલ ઉત્સર્જન",
+    "hi": "प्रति घर औसत सकल उत्सर्जन"
+  },
+  "Average net debit per household": {
+    "gu": "પ્રતિ ઘર સરેરાશ ચોખ્ખું ઉત્સર્જન",
+    "hi": "प्रति घर औसत शुद्ध उत्सर्जन"
+  },
+  "Households still in debit": {
+    "gu": "હજી ઉત્સર્જન બાકી હોય તેવાં ઘર",
+    "hi": "जिन घरों में अब भी उत्सर्जन बचा है"
+  },
+  "Households at Net Zero or better": {
+    "gu": "નેટ ઝીરો કે તેથી સારાં ઘર",
+    "hi": "नेट ज़ीरो या उससे बेहतर घर"
+  },
+  "Incomplete data.": {
+    "gu": "અધૂરી માહિતી.",
+    "hi": "अधूरा डेटा।"
+  },
+  "{a} of {b} households left at least one source blank; {c} blank entries were counted as 0. {d} rows were left out because of errors.": {
+    "gu": "{b} માંથી {a} ઘરોએ ઓછામાં ઓછો એક સ્રોત ખાલી રાખ્યો; {c} ખાલી નોંધ 0 ગણાઈ. ભૂલોને કારણે {d} લીટી બાકાત રખાઈ.",
+    "hi": "{b} में से {a} घरों ने कम से कम एक स्रोत खाली छोड़ा; {c} खाली प्रविष्टियाँ 0 गिनी गईं। गलतियों के कारण {d} पंक्तियाँ छोड़ी गईं।"
+  },
+  "Not specified": {
+    "gu": "જણાવ્યું નથી",
+    "hi": "नहीं बताया"
+  },
+  "Household-wise results": {
+    "gu": "ઘર મુજબ પરિણામો",
+    "hi": "घर के अनुसार परिणाम"
+  },
+  "Shown here only. The printed report contains no household-level rows.": {
+    "gu": "ફક્ત અહીં બતાવ્યું છે. છાપેલા અહેવાલમાં ઘર મુજબની લીટીઓ નથી.",
+    "hi": "केवल यहाँ दिखाया गया है। छपी रिपोर्ट में घर-वार पंक्तियाँ नहीं हैं।"
+  },
+  "Household ID": {
+    "gu": "ઘરનો આઈડી",
+    "hi": "घर की आईडी"
+  },
+  "Rows not assessed": {
+    "gu": "મૂલ્યાંકન ન થયેલી લીટીઓ",
+    "hi": "आकलन न हुई पंक्तियाँ"
+  },
+  "Change details": {
+    "gu": "વિગતો બદલો",
+    "hi": "विवरण बदलें"
+  },
+  "Upload a different file": {
+    "gu": "બીજી ફાઇલ અપલોડ કરો",
+    "hi": "दूसरी फ़ाइल अपलोड करें"
+  },
+  "Back to Home": {
+    "gu": "હોમ પર પાછા જાઓ",
+    "hi": "होम पर वापस जाएँ"
+  },
+  "Upload an Excel workbook with one row per household. Each household is calculated on its own with the same method as the household calculator, then the results are added up.": {
+    "gu": "દરેક ઘર માટે એક લીટી સાથે એક્સેલ વર્કબુક અપલોડ કરો. દરેક ઘરની ગણતરી ઘરના કૅલ્ક્યુલેટરની જ પદ્ધતિથી અલગ અલગ થાય છે, પછી પરિણામો ઉમેરાય છે.",
+    "hi": "हर घर के लिए एक पंक्ति वाली एक्सेल वर्कबुक अपलोड करें। हर घर की गणना घर के कैलकुलेटर की उसी विधि से अलग-अलग होती है, फिर परिणाम जोड़े जाते हैं।"
+  },
+  "Is this assessment for a village or a city?": {
+    "gu": "આ મૂલ્યાંકન ગામ માટે છે કે શહેર માટે?",
+    "hi": "यह आकलन गाँव के लिए है या शहर के लिए?"
+  },
+  "Assessment details": {
+    "gu": "મૂલ્યાંકનની વિગતો",
+    "hi": "आकलन का विवरण"
+  },
+  "District (if applicable)": {
+    "gu": "જિલ્લો (લાગુ પડે તો)",
+    "hi": "ज़िला (यदि लागू हो)"
+  },
+  "State": {
+    "gu": "રાજ્ય",
+    "hi": "राज्य"
+  },
+  "Upload the household workbook": {
+    "gu": "ઘરોની વર્કબુક અપલોડ કરો",
+    "hi": "घरों की वर्कबुक अपलोड करें"
+  },
+  "Download the template. It has instructions, example rows and an empty Households sheet.": {
+    "gu": "નમૂનો ડાઉનલોડ કરો. તેમાં સૂચનાઓ, ઉદાહરણની લીટીઓ અને ખાલી ઘરોની શીટ છે.",
+    "hi": "नमूना डाउनलोड करें। इसमें निर्देश, उदाहरण पंक्तियाँ और खाली घरों की शीट है।"
+  },
+  "Enter one row per household for the two-month period. Leave a cell blank if it was not reported; type 0 if the household used none.": {
+    "gu": "બે મહિનાના ગાળા માટે દરેક ઘરની એક લીટી ભરો. માહિતી ન મળી હોય તો ખાનું ખાલી રાખો; ઘરે કંઈ વાપર્યું ન હોય તો 0 લખો.",
+    "hi": "दो महीने की अवधि के लिए हर घर की एक पंक्ति भरें। जानकारी न मिली हो तो खाना खाली रखें; घर ने कुछ इस्तेमाल न किया हो तो 0 लिखें।"
+  },
+  "Do not enter names, phone numbers or addresses. Use a house number or code.": {
+    "gu": "નામ, ફોન નંબર કે સરનામાં લખશો નહીં. ઘર નંબર કે કોડ વાપરો.",
+    "hi": "नाम, फ़ोन नंबर या पते न लिखें। घर नंबर या कोड इस्तेमाल करें।"
+  },
+  "Upload the file. It is checked before anything is calculated.": {
+    "gu": "ફાઇલ અપલોડ કરો. કંઈપણ ગણાય તે પહેલાં તેની તપાસ થાય છે.",
+    "hi": "फ़ाइल अपलोड करें। कुछ भी गिनने से पहले उसकी जाँच होती है।"
+  },
+  "Download Excel template": {
+    "gu": "એક્સેલ નમૂનો ડાઉનલોડ કરો",
+    "hi": "एक्सेल नमूना डाउनलोड करें"
+  },
+  "Choose Excel file": {
+    "gu": "એક્સેલ ફાઇલ પસંદ કરો",
+    "hi": "एक्सेल फ़ाइल चुनें"
+  },
+  "Checking the workbook…": {
+    "gu": "વર્કબુક તપાસાઈ રહી છે…",
+    "hi": "वर्कबुक की जाँच हो रही है…"
+  },
+  "The workbook is read on the server and discarded. It is not saved, shared or logged.": {
+    "gu": "વર્કબુક સર્વર પર વંચાય છે અને પછી કાઢી નખાય છે. તે સાચવાતી, વહેંચાતી કે નોંધાતી નથી.",
+    "hi": "वर्कबुक सर्वर पर पढ़ी जाती है और फिर हटा दी जाती है। उसे सहेजा, साझा या लॉग नहीं किया जाता।"
+  },
+  "Check and preview": {
+    "gu": "તપાસો અને પૂર્વાવલોકન",
+    "hi": "जाँचें और पूर्वावलोकन"
+  },
+  "{ready} of {rows} rows are ready to assess; {excluded} rows have problems and will be left out.": {
+    "gu": "{rows} માંથી {ready} લીટી મૂલ્યાંકન માટે તૈયાર છે; {excluded} લીટીમાં સમસ્યા છે અને તે બાકાત રખાશે.",
+    "hi": "{rows} में से {ready} पंक्तियाँ आकलन के लिए तैयार हैं; {excluded} पंक्तियों में समस्या है और उन्हें छोड़ा जाएगा।"
+  },
+  "Blank cells are counted as 0 in the calculation, and an entered 0 stays as entered. Both are reported. Rows with problems are never partly assessed.": {
+    "gu": "ગણતરીમાં ખાલી ખાનાં 0 ગણાય છે અને લખેલો 0 જેમ છે તેમ રહે છે. બંનેની નોંધ અહેવાલમાં થાય છે. સમસ્યાવાળી લીટીનું ક્યારેય અડધું મૂલ્યાંકન થતું નથી.",
+    "hi": "गणना में खाली खाने 0 गिने जाते हैं और लिखा हुआ 0 वैसा ही रहता है। दोनों की रिपोर्ट में जानकारी दी जाती है। समस्या वाली पंक्ति का कभी आधा आकलन नहीं होता।"
+  },
+  "Preview of the first rows": {
+    "gu": "પહેલી લીટીઓનું પૂર્વાવલોકન",
+    "hi": "पहली पंक्तियों का पूर्वावलोकन"
+  },
+  "Entered values": {
+    "gu": "લખેલી કિંમતો",
+    "hi": "दर्ज मान"
+  },
+  "Replace the file": {
+    "gu": "ફાઇલ બદલો",
+    "hi": "फ़ाइल बदलें"
+  },
+  "Calculating…": {
+    "gu": "ગણતરી થઈ રહી છે…",
+    "hi": "गणना हो रही है…"
+  },
+  "Confirm and calculate": {
+    "gu": "પુષ્ટિ કરો અને ગણતરી કરો",
+    "hi": "पुष्टि करें और गणना करें"
+  },
+  "District": {
+    "gu": "જિલ્લો",
+    "hi": "ज़िला"
+  },
+  "Assessment period (two months)": {
+    "gu": "મૂલ્યાંકનનો ગાળો (બે મહિના)",
+    "hi": "आकलन की अवधि (दो महीने)"
+  },
+  "Panel counts use the default rating of {wp} Wp.": {
+    "gu": "પેનલની સંખ્યા {wp} Wp ની ડિફૉલ્ટ ક્ષમતા પર આધારિત છે.",
+    "hi": "पैनल की संख्या {wp} Wp की डिफ़ॉल्ट क्षमता पर आधारित है।"
+  },
+  "Validation summary and data limitations": {
+    "gu": "ચકાસણીનો સારાંશ અને માહિતીની મર્યાદાઓ",
+    "hi": "जाँच का सारांश और डेटा की सीमाएँ"
+  },
+  "Every household was calculated on its own, then the results were added up. A surplus in one household offsets debit in another in the community total.": {
+    "gu": "દરેક ઘરની ગણતરી અલગ અલગ થઈ, પછી પરિણામો ઉમેરાયા. સમુદાયના કુલમાં એક ઘરનો વધારાનો ઘટાડો બીજા ઘરના ઉત્સર્જનને સરભર કરે છે.",
+    "hi": "हर घर की गणना अलग-अलग हुई, फिर परिणाम जोड़े गए। समुदाय के कुल में एक घर की अतिरिक्त कमी दूसरे घर के उत्सर्जन को संतुलित करती है।"
+  },
+  "Material usage is not included because no material quantities or emission factors were supplied.": {
+    "gu": "સામગ્રીનો વપરાશ સામેલ નથી કારણ કે સામગ્રીની માત્રા કે ઉત્સર્જન અંકો આપવામાં આવ્યા નથી.",
+    "hi": "सामग्री की खपत शामिल नहीं है क्योंकि सामग्री की मात्रा या उत्सर्जन गुणांक नहीं दिए गए।"
+  },
+  "Based only on the data supplied. Not a verified or certified carbon footprint.": {
+    "gu": "ફક્ત આપેલી માહિતી પર આધારિત. આ ચકાસાયેલી કે પ્રમાણિત કાર્બન ફૂટપ્રિન્ટ નથી.",
+    "hi": "केवल दिए गए डेटा पर आधारित। यह सत्यापित या प्रमाणित कार्बन फुटप्रिंट नहीं है।"
+  },
+  "Method: grid {grid} kg CO₂e/kWh; solar {yield} kWh per kWp per month; trees {tree} kg CO₂e per tree per two months.": {
+    "gu": "પદ્ધતિ: ગ્રિડ {grid} kg CO₂e/kWh; સોલર દર મહિને પ્રતિ kWp {yield} kWh; વૃક્ષ દીઠ બે મહિનામાં {tree} kg CO₂e.",
+    "hi": "विधि: ग्रिड {grid} kg CO₂e/kWh; सोलर प्रति माह प्रति kWp {yield} kWh; प्रति पेड़ दो महीने में {tree} kg CO₂e।"
+  },
+  "Optional: choose cylinders": {
+    "gu": "વૈકલ્પિક: સિલિન્ડર પસંદ કરો",
+    "hi": "वैकल्पिक: सिलेंडर चुनें"
+  },
+  "{n} kg LPG": {
+    "gu": "{n} kg એલપીજી",
+    "hi": "{n} kg एलपीजी"
+  },
+  "Estimate using money spent": {
+    "gu": "ખર્ચેલા પૈસા પરથી અંદાજ કાઢો",
+    "hi": "खर्च किए पैसों से अनुमान लगाएँ"
+  },
+  "{name}’s Carbon Footprint Report": {
+    "gu": "{name}નો કાર્બન ફૂટપ્રિન્ટ અહેવાલ",
+    "hi": "{name} की कार्बन फुटप्रिंट रिपोर्ट"
+  },
+  "Household Carbon Footprint Report": {
+    "gu": "ઘરનો કાર્બન ફૂટપ્રિન્ટ અહેવાલ",
+    "hi": "घर की कार्बन फुटप्रिंट रिपोर्ट"
+  },
+  "Three ways to cover the remaining debit of {value}. Each one works on its own.": {
+    "gu": "બાકી ઉત્સર્જન {value} પૂરું કરવાના ત્રણ રસ્તા. દરેક પોતાની રીતે પૂરતો છે.",
+    "hi": "बचे उत्सर्जन {value} को पूरा करने के तीन रास्ते। हर एक अपने आप में पर्याप्त है।"
+  },
+  "The file is too large. The limit is 5 MB.": {
+    "gu": "ફાઇલ ઘણી મોટી છે. મર્યાદા 5 એમબી છે.",
+    "hi": "फ़ाइल बहुत बड़ी है। सीमा 5 एमबी है।"
+  },
+  "This is not an Excel (.xlsx) workbook.": {
+    "gu": "આ એક્સેલ (.xlsx) વર્કબુક નથી.",
+    "hi": "यह एक्सेल (.xlsx) वर्कबुक नहीं है।"
+  },
+  "The workbook could not be read.": {
+    "gu": "વર્કબુક વાંચી શકાઈ નહીં.",
+    "hi": "वर्कबुक नहीं पढ़ी जा सकी।"
+  },
+  "The workbook needs a sheet named Households.": {
+    "gu": "વર્કબુકમાં Households નામની શીટ હોવી જરૂરી છે.",
+    "hi": "वर्कबुक में Households नाम की शीट होना ज़रूरी है।"
+  },
+  "The Households sheet must have a household_id column in its first row.": {
+    "gu": "Households શીટની પહેલી લીટીમાં household_id કૉલમ હોવી જરૂરી છે.",
+    "hi": "Households शीट की पहली पंक्ति में household_id कॉलम होना ज़रूरी है।"
+  },
+  "The Households sheet has columns that are not recognised: {columns}": {
+    "gu": "Households શીટમાં ઓળખાય નહીં તેવી કૉલમ છે: {columns}",
+    "hi": "Households शीट में अनजान कॉलम हैं: {columns}"
+  },
+  "Upload at most 5000 households at a time.": {
+    "gu": "એક વખતે વધુમાં વધુ 5000 ઘર અપલોડ કરો.",
+    "hi": "एक बार में अधिकतम 5000 घर अपलोड करें।"
+  },
+  "The Households sheet has no rows below the column names.": {
+    "gu": "Households શીટમાં કૉલમના નામ નીચે કોઈ લીટી નથી.",
+    "hi": "Households शीट में कॉलम नामों के नीचे कोई पंक्ति नहीं है।"
+  },
+  "The value is not valid (use a number without units or commas)": {
+    "gu": "કિંમત માન્ય નથી (એકમ કે અલ્પવિરામ વગરની સંખ્યા વાપરો)",
+    "hi": "मान सही नहीं है (इकाई या अल्पविराम के बिना संख्या लिखें)"
+  },
+  "This household_id was already used on line {first}, so this row is left out": {
+    "gu": "આ household_id લીટી {first} પર પહેલેથી વપરાયો છે, તેથી આ લીટી બાકાત છે",
+    "hi": "यह household_id पंक्ति {first} पर पहले आ चुका है, इसलिए यह पंक्ति छोड़ी गई"
+  },
+  "No consumption entered, only solar or trees": {
+    "gu": "વપરાશ લખ્યો નથી, ફક્ત સોલર કે વૃક્ષો",
+    "hi": "खपत नहीं लिखी, केवल सोलर या पेड़"
+  },
+  "City name": {
+    "gu": "શહેરનું નામ",
+    "hi": "शहर का नाम"
+  },
+  "Village name": {
+    "gu": "ગામનું નામ",
+    "hi": "गाँव का नाम"
+  },
+  "City Carbon Footprint Report": {
+    "gu": "શહેરનો કાર્બન ફૂટપ્રિન્ટ અહેવાલ",
+    "hi": "शहर की कार्बन फुटप्रिंट रिपोर्ट"
+  },
+  "Village Carbon Footprint Report": {
+    "gu": "ગામનો કાર્બન ફૂટપ્રિન્ટ અહેવાલ",
+    "hi": "गाँव की कार्बन फुटप्रिंट रिपोर्ट"
+  },
+  "{count} cylinder × {each} kg per cylinder": {
+    "gu": "{count} સિલિન્ડર × પ્રતિ સિલિન્ડર {each} kg",
+    "hi": "{count} सिलेंडर × प्रति सिलेंडर {each} kg"
+  },
+  "{count} cylinders × {each} kg per cylinder": {
+    "gu": "{count} સિલિન્ડર × પ્રતિ સિલિન્ડર {each} kg",
+    "hi": "{count} सिलेंडर × प्रति सिलेंडर {each} kg"
+  },
+  "litre": {
+    "gu": "લિટર",
+    "hi": "लीटर"
+  },
+  "Choose village or city.": {
+    "gu": "ગામ કે શહેર પસંદ કરો.",
+    "hi": "गाँव या शहर चुनें।"
+  },
+  "Enter the village or city name (up to 100 characters).": {
+    "gu": "ગામ કે શહેરનું નામ લખો (વધુમાં વધુ 100 અક્ષર).",
+    "hi": "गाँव या शहर का नाम लिखें (अधिकतम 100 अक्षर)।"
+  },
+  "The district name is too long.": {
+    "gu": "જિલ્લાનું નામ ઘણું લાંબું છે.",
+    "hi": "ज़िले का नाम बहुत लंबा है।"
+  },
+  "Enter the state (up to 100 characters).": {
+    "gu": "રાજ્ય લખો (વધુમાં વધુ 100 અક્ષર).",
+    "hi": "राज्य लिखें (अधिकतम 100 अक्षर)।"
+  },
+  "Choose a two-month assessment period.": {
+    "gu": "બે મહિનાનો મૂલ્યાંકન ગાળો પસંદ કરો.",
+    "hi": "दो महीने की आकलन अवधि चुनें।"
+  },
+  "Choose an Excel (.xlsx) file.": {
+    "gu": "એક્સેલ (.xlsx) ફાઇલ પસંદ કરો.",
+    "hi": "एक्सेल (.xlsx) फ़ाइल चुनें।"
+  },
+  "No valid household rows were found, so nothing was calculated.": {
+    "gu": "કોઈ માન્ય ઘરની લીટી મળી નહીં, તેથી કંઈ ગણાયું નથી.",
+    "hi": "कोई मान्य घर की पंक्ति नहीं मिली, इसलिए कुछ नहीं गिना गया।"
+  },
+  "Village or city": {
+    "gu": "ગામ કે શહેર",
+    "hi": "गाँव या शहर"
+  },
+  "Details": {
+    "gu": "વિગતો",
+    "hi": "विवरण"
+  },
+  "Upload": {
+    "gu": "અપલોડ",
+    "hi": "अपलोड"
+  },
+  "Results": {
+    "gu": "પરિણામો",
+    "hi": "परिणाम"
+  },
+  "Electricity Bill": {
+    "gu": "વીજળી બિલ",
+    "hi": "बिजली बिल"
+  },
+  "City, town or village": {
+    "gu": "શહેર, નગર અથવા ગામ",
+    "hi": "शहर, कस्बा या गाँव"
+  },
+  "Choose district": {
+    "gu": "જિલ્લો પસંદ કરો",
+    "hi": "जिला चुनें"
+  },
+  "Your home is in": {
+    "gu": "તમારું ઘર ક્યાં છે",
+    "hi": "आपका घर कहाँ है"
+  },
+  "A city or town": {
+    "gu": "શહેર કે નગર",
+    "hi": "शहर या कस्बा"
+  },
+  "A village (Gram Panchayat)": {
+    "gu": "ગામ (ગ્રામ પંચાયત)",
+    "hi": "गाँव (ग्राम पंचायत)"
+  },
+  "Money spent on electricity": {
+    "gu": "વીજળી પાછળ ખર્ચેલી રકમ",
+    "hi": "बिजली पर खर्च की गई राशि"
+  },
+  "Estimated": {
+    "gu": "અંદાજિત",
+    "hi": "अनुमानित"
+  },
+  "Automatic estimation is not available for your area. Please enter the units from your bill.": {
+    "gu": "તમારા વિસ્તાર માટે આપોઆપ અંદાજ ઉપલબ્ધ નથી. કૃપા કરીને બિલમાંથી યુનિટ લખો.",
+    "hi": "आपके क्षेत्र के लिए स्वतः अनुमान उपलब्ध नहीं है। कृपया बिल से यूनिट दर्ज करें।"
+  },
+  "Your units are used, not the estimate of {n} kWh.": {
+    "gu": "તમારા યુનિટ વપરાય છે, {n} kWh નો અંદાજ નહીં.",
+    "hi": "आपके यूनिट उपयोग किए गए हैं, {n} kWh का अनुमान नहीं।"
+  },
+  "Estimated consumption": {
+    "gu": "અંદાજિત વપરાશ",
+    "hi": "अनुमानित खपत"
+  },
+  "{n} kWh": {
+    "gu": "{n} યુનિટ (kWh)",
+    "hi": "{n} यूनिट (kWh)"
+  },
+  "This is an approximate estimate, not a meter reading. Enter the units from your bill for an exact figure.": {
+    "gu": "આ અંદાજિત આંકડો છે, મીટરનું રીડિંગ નથી. ચોક્કસ આંકડા માટે બિલમાંથી યુનિટ લખો.",
+    "hi": "यह अनुमानित आँकड़ा है, मीटर की रीडिंग नहीं। सटीक आँकड़े के लिए बिल से यूनिट दर्ज करें।"
+  },
+  "Enter an amount above 0 that covers both months.": {
+    "gu": "બંને મહિનાની 0 થી વધુ રકમ લખો.",
+    "hi": "दोनों महीनों की 0 से अधिक राशि दर्ज करें।"
+  },
+  "Automatic estimation is temporarily unavailable. Please enter the quantity.": {
+    "gu": "આપોઆપ અંદાજ હાલ ઉપલબ્ધ નથી. કૃપા કરીને જથ્થો લખો.",
+    "hi": "स्वतः अनुमान अभी उपलब्ध नहीं है। कृपया मात्रा दर्ज करें।"
+  },
+  "Your actual quantity is used, not the estimate.": {
+    "gu": "તમે લખેલો વાસ્તવિક જથ્થો વપરાય છે, અંદાજ નહીં.",
+    "hi": "आपकी दर्ज की गई वास्तविक मात्रा उपयोग की गई है, अनुमान नहीं।"
+  },
+  "Estimated: {n} kWh": {
+    "gu": "અંદાજિત: {n} kWh",
+    "hi": "अनुमानित: {n} kWh"
+  },
+  "estimated from ₹{spend} spent (approximate)": {
+    "gu": "₹{spend} ના ખર્ચ પરથી અંદાજિત (આશરે)",
+    "hi": "₹{spend} के खर्च से अनुमानित (लगभग)"
+  },
+  "Units from your bill, or typed by you, are used. Otherwise they are estimated from the money spent.": {
+    "gu": "બિલમાંથી અથવા તમે લખેલા યુનિટ વપરાય છે. નહીંતર ખર્ચેલી રકમ પરથી અંદાજ કાઢવામાં આવે છે.",
+    "hi": "बिल से या आपके द्वारा दर्ज किए गए यूनिट उपयोग किए जाते हैं। अन्यथा खर्च की गई राशि से अनुमान लगाया जाता है।"
+  },
+  "The actual quantity is used when entered. Otherwise it is estimated from the money spent.": {
+    "gu": "વાસ્તવિક જથ્થો લખ્યો હોય તો તે વપરાય છે. નહીંતર ખર્ચેલી રકમ પરથી અંદાજ કાઢવામાં આવે છે.",
+    "hi": "वास्तविक मात्रा दर्ज होने पर वही उपयोग की जाती है। अन्यथा खर्च की गई राशि से अनुमान लगाया जाता है।"
+  },
+  "No quantity could be estimated for: {list}. Enter the quantity instead.": {
+    "gu": "આ માટે જથ્થાનો અંદાજ કાઢી શકાયો નથી: {list}. તેના બદલે જથ્થો લખો.",
+    "hi": "इनके लिए मात्रा का अनुमान नहीं लगाया जा सका: {list}। इसके बजाय मात्रा दर्ज करें।"
+  },
+  "Enter the quantity, because it could not be estimated from the money spent": {
+    "gu": "જથ્થો લખો, કારણ કે ખર્ચેલી રકમ પરથી અંદાજ કાઢી શકાયો નથી",
+    "hi": "मात्रा दर्ज करें, क्योंकि खर्च की गई राशि से अनुमान नहीं लगाया जा सका"
+  },
+  "Reduction strategy": {
+    "gu": "ઘટાડાની વ્યૂહરચના",
+    "hi": "कमी की रणनीति"
+  },
+  "Connect with Plantation Organisations & Nurseries": {
+    "gu": "વૃક્ષારોપણ સંસ્થાઓ અને નર્સરીઓ સાથે જોડાઓ",
+    "hi": "वृक्षारोपण संस्थाओं और नर्सरियों से जुड़ें"
+  },
+  "Find Plantation Organisations & Nurseries Near You": {
+    "gu": "તમારી નજીકની વૃક્ષારોપણ સંસ્થાઓ અને નર્સરીઓ શોધો",
+    "hi": "अपने पास की वृक्षारोपण संस्थाएँ और नर्सरियाँ खोजें"
+  },
+  "Back to Results": {
+    "gu": "પરિણામ પર પાછા જાઓ",
+    "hi": "परिणाम पर वापस जाएँ"
+  },
+  "View Details": {
+    "gu": "વિગતો જુઓ",
+    "hi": "विवरण देखें"
+  },
+  "Get Directions": {
+    "gu": "દિશાઓ મેળવો",
+    "hi": "दिशा-निर्देश पाएँ"
+  },
+  "Enter your city and district to find places near you.": {
+    "gu": "તમારી નજીકની જગ્યાઓ શોધવા માટે શહેર અને જિલ્લો લખો.",
+    "hi": "अपने पास की जगहें खोजने के लिए शहर और जिला दर्ज करें।"
+  },
+  "Search": {
+    "gu": "શોધો",
+    "hi": "खोजें"
+  },
+  "Searching near you…": {
+    "gu": "તમારી નજીક શોધી રહ્યા છીએ…",
+    "hi": "आपके पास खोज रहे हैं…"
+  },
+  "We could not find that place in Gujarat. Check the city name and district.": {
+    "gu": "ગુજરાતમાં તે જગ્યા મળી નથી. શહેરનું નામ અને જિલ્લો તપાસો.",
+    "hi": "गुजरात में वह जगह नहीं मिली। शहर का नाम और जिला जाँचें।"
+  },
+  "The map service is not responding. Please try again in a few minutes.": {
+    "gu": "નકશા સેવા જવાબ આપી રહી નથી. થોડી મિનિટ પછી ફરી પ્રયત્ન કરો.",
+    "hi": "मानचित्र सेवा उत्तर नहीं दे रही है। कुछ मिनट बाद फिर कोशिश करें।"
+  },
+  "Map of places near you": {
+    "gu": "તમારી નજીકની જગ્યાઓનો નકશો",
+    "hi": "आपके पास की जगहों का मानचित्र"
+  },
+  "No nurseries or plantation organisations were found within {km} km on the map data. The national organisations below may still help.": {
+    "gu": "નકશાના ડેટામાં {km} કિમીની અંદર કોઈ નર્સરી કે વૃક્ષારોપણ સંસ્થા મળી નથી. નીચેની રાષ્ટ્રીય સંસ્થાઓ કદાચ મદદ કરી શકે.",
+    "hi": "मानचित्र के डेटा में {km} किमी के भीतर कोई नर्सरी या वृक्षारोपण संस्था नहीं मिली। नीचे दी गई राष्ट्रीय संस्थाएँ फिर भी मदद कर सकती हैं।"
+  },
+  "Places from Google Maps. Confirm details before you visit.": {
+    "gu": "સ્થળો Google Maps પરથી છે. જતાં પહેલાં વિગતો ચકાસો.",
+    "hi": "स्थान Google Maps से हैं। जाने से पहले विवरण जाँच लें।"
+  },
+  "Places from OpenStreetMap contributors. Details may be incomplete. Confirm before you visit.": {
+    "gu": "સ્થળો OpenStreetMap ના યોગદાનકર્તાઓ પાસેથી છે. વિગતો અધૂરી હોઈ શકે. જતાં પહેલાં ચકાસો.",
+    "hi": "स्थान OpenStreetMap के योगदानकर्ताओं से हैं। विवरण अधूरा हो सकता है। जाने से पहले जाँच लें।"
+  },
+  "National organisations": {
+    "gu": "રાષ્ટ્રીય સંસ્થાઓ",
+    "hi": "राष्ट्रीय संस्थाएँ"
+  },
+  "These organisations plant across India. They are not a verified local presence near you.": {
+    "gu": "આ સંસ્થાઓ આખા ભારતમાં વૃક્ષારોપણ કરે છે. તમારી નજીક તેમની સ્થાનિક હાજરી ચકાસાયેલી નથી.",
+    "hi": "ये संस्थाएँ पूरे भारत में वृक्षारोपण करती हैं। आपके पास इनकी स्थानीय उपस्थिति सत्यापित नहीं है।"
+  },
+  "Choose a district in Gujarat.": {
+    "gu": "ગુજરાતનો એક જિલ્લો પસંદ કરો.",
+    "hi": "गुजरात का एक जिला चुनें।"
+  },
+  "Unknown tariff category.": {
+    "gu": "ટેરિફ શ્રેણી અજાણ છે.",
+    "hi": "टैरिफ श्रेणी अज्ञात है।"
+  },
+  "Electricity spend": {
+    "gu": "વીજળીનો ખર્ચ",
+    "hi": "बिजली का खर्च"
+  },
+  "estimated from ₹{spend} spent": {
+    "gu": "₹{spend} ના ખર્ચ પરથી અંદાજિત",
+    "hi": "₹{spend} के खर्च से अनुमानित"
+  },
+  "An electricity figure estimated from money spent is approximate, not a meter reading.": {
+    "gu": "ખર્ચેલી રકમ પરથી કાઢેલો વીજળીનો આંકડો અંદાજિત છે, મીટરનું રીડિંગ નથી.",
+    "hi": "खर्च की गई राशि से निकाला गया बिजली का आँकड़ा अनुमानित है, मीटर की रीडिंग नहीं।"
+  }
+}

@@ -14,8 +14,8 @@ test("seed.sql holds the ten approved factors", () => {
 });
 
 test("all seven sources count, each with its own factor", () => {
-  const r = calc({ kwh: 1, png: 1, lpg: 1, wood: 1, petrol: 1, diesel: 1, cng: 1 });
-  assert.equal(f(r.gross), "15.33");
+  const r = calc({ kwh: 1, png: 1, lpgCylinders: 1, wood: 1, petrol: 1, diesel: 1, cng: 1 });
+  assert.equal(f(r.gross), "54.67");
 });
 
 test("House 1 and House 2 net balances", () => {
@@ -25,29 +25,52 @@ test("House 1 and House 2 net balances", () => {
 });
 
 test("result states depend on what was typed", () => {
-  const cases = [[{}, "none"], [{ height: "3" }, "none"], [{ kwp: "5" }, "no-consumption"], [{ trees: "5" }, "no-consumption"],
-    [{ kwp: "5", lpg: "-3" }, "no-consumption"], [{ kwh: "0" }, "zero-reported"], [{ kwh: "240", kwp: "1" }, "net-zero"],
-    [{ kwh: "0", kwp: "5" }, "net-negative"], [{ kwh: "100" }, "debit"]];
+  const cases = [[{}, "none"], [{ panels: "4" }, "no-consumption"], [{ trees: "5" }, "no-consumption"],
+    [{ trees: "5", lpgCylinders: "-3" }, "no-consumption"], [{ kwh: "0" }, "zero-reported"], [{ kwh: "240", panels: "1", wp: "1000" }, "net-zero"],
+    [{ kwh: "0", panels: "5", wp: "1000" }, "net-negative"], [{ lpgCylinders: "1" }, "debit"]];
   for (const [input, status] of cases) assert.equal(calc(input).status, status, JSON.stringify(input));
-  const offsetsOnly = calc({ kwp: "5", trees: "5" });
+  const offsetsOnly = calc({ panels: "5", wp: "1000", trees: "5" });
   assert.deepEqual([offsetsOnly.net, offsetsOnly.progress, offsetsOnly.recommendations], [null, null, null]);
 });
 
+test("a surplus is reported as 0, never negative", () => {
+  const r = calc({ kwh: "10", panels: "20", wp: "250" });
+  assert.deepEqual([r.net, r.status, r.recommendations], [0, "net-negative", null]);
+});
+
+test("LPG is entered as cylinders of 14.2 kg", () => {
+  const lpg = calc({ lpgCylinders: "2.5" }).sources.find((x) => x.key === "lpg");
+  assert.deepEqual([lpg.cylinders, lpg.quantity, lpg.unit, f(lpg.emissions)], [2.5, 35.5, "kg", "105.79"]);
+});
+
 test("invalid entries are excluded and named", () => {
-  const r = calc({ kwh: "100", lpg: "-3", petrol: "1,5", panels: "1.5", diesel: "9".repeat(400), cng: { toString: 1 }, png: true });
+  const r = calc({ kwh: "100", lpgCylinders: "-3", petrol: "1,5", panels: "1.5", diesel: "9".repeat(400), cng: { toString: 1 }, png: true });
   assert.equal(r.gross, 102);
-  assert.deepEqual(r.invalidFields.map((x) => x.key).sort(), ["cng", "diesel", "lpg", "panels", "petrol", "png"]);
+  assert.deepEqual(r.invalidFields.map((x) => x.key).sort(), ["cng", "diesel", "lpgCylinders", "panels", "petrol", "png"]);
 });
 
 test("entry helpers", () => {
   assert.equal(rejectReason("kwh", "-1"), "Negative values are not allowed.");
-  assert.equal(fillBlanks({ kwh: "5" }).lpg, "0");
+  assert.equal(fillBlanks({ kwh: "5" }).lpgCylinders, "0");
   assert.equal(missingItems(fillBlanks({})).length, 0);
+  assert.deepEqual(Object.keys(fillBlanks({})), ["kwh", "kwhSpend", "panels", "wp", "lpgCylinders", "png", "wood",
+    "petrol", "petrolSpend", "petrolPrice", "diesel", "dieselSpend", "dieselPrice", "cng", "cngSpend", "cngPrice", "trees"]);
 });
 
-test("solar capacity: entered total above zero wins, otherwise panels x Wp", () => {
-  assert.equal(calc({ panels: "12", wp: "350", kwp: "0" }).solarCapacityKwp, 4.2);
-  assert.equal(calc({ panels: "12", wp: "350", kwp: "5" }).solarCapacityKwp, 5);
+test("solar capacity is panels x capacity of one panel", () => {
+  assert.equal(calc({ panels: "12", wp: "350" }).solarCapacityKwp, 4.2);
+  assert.equal(calc({ panels: "12", wp: "350", kwp: "99" }).solarCapacityKwp, 4.2);
+});
+
+test("all three strategies are offered whenever there is a debit, with or without existing solar", () => {
+  for (const input of [{ kwh: "1000" }, { kwh: "1000", wp: "350" }, { kwh: "1000", panels: "0" }, { kwh: "1000", panels: "4", wp: "0" }, { kwh: "1000", panels: "4", wp: "350" }]) {
+    const rec = calc(input).recommendations;
+    assert.ok(rec.treesOnly.count > 0 && rec.solarOnly.requiredKwp > 0 && rec.combined.solar.requiredKwp > 0 && rec.combined.trees.count > 0, JSON.stringify(input));
+    // A panel count needs a panel rating; a typed 0 is not one.
+    assert.equal(rec.solarOnly.panels === null, input.wp === "0", JSON.stringify(input));
+  }
+  // No debit, no strategies.
+  assert.equal(calc({ kwh: "10", panels: "20" }).recommendations, null);
 });
 
 test("three strategies for House 2", () => {
@@ -57,35 +80,68 @@ test("three strategies for House 2", () => {
   assert.deepEqual([combined.solar.panels, f(combined.solar.offset), combined.trees.count, f(combined.offset), f(combined.surplus)], [4, "342.72", 59, "637.72", "51.58"]);
 });
 
-test("three strategies for House 1, with and without panel wattage", () => {
-  const without = calc(HOUSE_1).recommendations;
-  assert.deepEqual([without.solarOnly.panels, f(without.solarOnly.offset), without.treesOnly.count, f(without.combined.offset)], [null, "1892.30", 379, "1897.38"]);
-  const withWp = calc({ ...HOUSE_1, wp: "350" }).recommendations;
-  assert.deepEqual([withWp.solarOnly.panels, withWp.combined.solar.panels, withWp.combined.trees.count], [23, 12, 190]);
+test("House 1 has no solar: all three strategies use the default 350 Wp panel", () => {
+  const { solarOnly, treesOnly, combined } = calc(HOUSE_1).recommendations;
+  assert.equal(treesOnly.count, 379);
+  assert.deepEqual([solarOnly.panelWp, solarOnly.panels, solarOnly.actualKwp], [350, 23, 8.05]);
+  assert.deepEqual([combined.solar.panels, combined.trees.count], [12, 190]);
 });
 
 test("panel rounding does not add a panel", () => {
-  assert.equal(calc({ kwh: "240", wp: "100" }).recommendations.solarOnly.panels, 10);
-  assert.equal(calc({ kwh: String((1.995 * 244.8) / 1.02), wp: "333" }).recommendations.solarOnly.panels, 6);
+  const solar = (kwh, wp) => calc({ kwh, panels: "1", wp }).recommendations.solarOnly;
+  assert.equal(solar("264", "100").panels, 10); // debit 244.8 after one 100 Wp panel
+  assert.equal(calc({ kwh: String((1.995 * 244.8 + 0.333 * 244.8) / 1.02), panels: "1", wp: "333" }).recommendations.solarOnly.panels, 6);
+});
+
+test("a blank panel capacity is taken as 350 Wp, a typed one wins", () => {
+  const blank = calc({ kwh: "1000", panels: "12" });
+  assert.deepEqual([blank.solarCapacityKwp, f(blank.sequestration.solar), blank.defaultedFields], [4.2, "1028.16", [{ key: "wp", value: "350" }]]);
+  assert.ok(!blank.blankFieldsCountedAsZero.includes("wp"));
+  assert.equal(calc({ panels: "12", wp: "500" }).solarCapacityKwp, 6);
+  assert.equal(calc({ panels: "12", wp: "0" }).solarCapacityKwp, 0);
+  assert.equal(calc({}).status, "none"); // the default alone is not an entry
+});
+
+test("fuel is estimated from money spent only when no quantity is typed", () => {
+  const source = (v, key = "petrol") => calc(v).sources.find((x) => x.key === key);
+  const estimated = source({ petrolSpend: "1000", petrolPrice: "100" });
+  assert.deepEqual([estimated.quantity, estimated.estimated, estimated.estimate, f(estimated.emissions)], [10, true, { spend: 1000, price: 100 }, "23.00"]);
+  const actual = source({ petrol: "4", petrolSpend: "1000", petrolPrice: "100" });
+  assert.deepEqual([actual.quantity, actual.estimated, actual.estimate], [4, false, undefined]);
+  assert.equal(source({ petrol: "0", petrolSpend: "1000", petrolPrice: "100" }).quantity, 0); // a typed 0 is actual
+  assert.equal(source({ petrol: "abc", petrolSpend: "1000", petrolPrice: "100" }).quantity, 10); // an invalid quantity is not
+  assert.equal(source({ cngSpend: "150", cngPrice: "75" }, "cng").quantity, 2);
+  const r = calc({ dieselSpend: "900", dieselPrice: "90" });
+  assert.equal(r.status, "debit");
+  assert.ok(!r.blankFieldsCountedAsZero.includes("diesel"));
+});
+
+test("an unusable estimate is reported, never guessed", () => {
+  for (const v of [{ petrolSpend: "1000" }, { petrolPrice: "100" }, { petrolSpend: "1000", petrolPrice: "0" }, { petrolSpend: "1000", petrolPrice: "-1" }]) {
+    const r = calc(v);
+    assert.deepEqual([r.incompleteEstimates, r.sources.find((x) => x.key === "petrol").quantity], [["petrol"], 0], JSON.stringify(v));
+  }
+  assert.deepEqual(calc({ petrol: "5", petrolSpend: "1000" }).incompleteEstimates, []);
+  assert.deepEqual(calc({}).invalidFields, []);
 });
 
 const D = 586.136; // House 2's remaining debit
 const plan = (strategy, speciesIds, debit = D) => speciesPlan({ strategy, debit, speciesIds });
 const rateOf = (id) => speciesData.species.find((x) => x.id === id).co2PerTreePerTwoMonths;
 
-test("species dataset: seven active species, supplied rates, nothing unconfirmed or rate-less", () => {
+test("species dataset: six active species, supplied rates, nothing unconfirmed or rate-less", () => {
   const rates = Object.fromEntries(speciesData.species.map((x) => [x.scientificName, x.co2PerTreePerTwoMonths]));
   assert.deepEqual(rates, { "Terminalia catappa": 4.75, "Ficus benghalensis": 11.67, "Monoon longifolium": 4.04, "Phoenix dactylifera": 11.19,
-    "Peltophorum pterocarpum": 5.25, "Mangifera indica": 9.51, "Azadirachta indica": 11.49 });
-  assert.equal(new Set(speciesData.species.map((x) => x.id)).size, 7);
+    "Mangifera indica": 9.51, "Azadirachta indica": 11.49 });
+  assert.equal(new Set(speciesData.species.map((x) => x.id)).size, 6);
   for (const x of speciesData.species) {
     for (const field of ["id", "commonName", "scientificName", "reportingPeriod", "source", "methodology", "verification"]) assert.ok(x[field], `${x.id}.${field}`);
     assert.equal(x.reportingPeriod, "2 months");
     assert.ok("publicationYear" in x);
   }
-  assert.deepEqual(speciesData.excluded.map((x) => x.scientificName), ["Prosopis juliflora", "Samanea saman"]);
+  assert.deepEqual(speciesData.excluded.map((x) => x.scientificName), ["Peltophorum pterocarpum", "Prosopis juliflora", "Samanea saman"]);
   assert.ok(speciesData.excluded.every((x) => !("co2PerTreePerTwoMonths" in x)));
-  assert.equal(listSpecies().species.length, 7);
+  assert.equal(listSpecies().species.length, 6);
 });
 
 test("trees only, one species: covers the whole debit", () => {
@@ -131,6 +187,6 @@ test("species plans reject invalid input", () => {
   const bad = [{ ...ok, strategy: "solar-only" }, { ...ok, strategy: undefined }, { ...ok, strategy: "__proto__" }, { ...ok, debit: 0 }, { ...ok, debit: -5 },
     { ...ok, debit: "100" }, { ...ok, debit: NaN }, { ...ok, debit: Infinity }, { ...ok, debit: 1e13 }, { ...ok, speciesIds: [] }, { ...ok, speciesIds: "neem" },
     { ...ok, speciesIds: undefined }, { ...ok, speciesIds: ["neem", "neem"] }, { ...ok, speciesIds: ["oak"] }, { ...ok, speciesIds: [5] }, { ...ok, speciesIds: ["__proto__"] },
-    { ...ok, speciesIds: ["vilayati-babul"] }, { ...ok, speciesIds: ["rain-tree"] }, { ...ok, speciesIds: ["unconfirmed"] }];
+    { ...ok, speciesIds: ["vilayati-babul"] }, { ...ok, speciesIds: ["rain-tree"] }, { ...ok, speciesIds: ["copperpod"] }, { ...ok, speciesIds: ["unconfirmed"] }];
   for (const input of bad) assert.throws(() => speciesPlan(input), SpeciesInputError, JSON.stringify(input));
 });

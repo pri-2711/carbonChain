@@ -1,9 +1,13 @@
+"use client";
+
+import { useT } from "@/components/i18n/LanguageProvider";
 import { Tree } from "./shapes";
 
 export default function GroveScene({ className = "h-60" }) {
+  const t = useT();
   return (
     <svg viewBox="0 0 520 240" width="100%" preserveAspectRatio="xMidYMax slice" role="img"
-      aria-label="A grove of planted trees" className={`block ${className}`}>
+      aria-label={t("A grove of planted trees")} className={`block ${className}`}>
       <rect width="520" height="240" fill="#EAF3E3" />
       <path d="M0 165C140 125 330 185 520 135V240H0Z" fill="#B7D79C" />
       <Tree x={90} y={180} scale={1.6} />

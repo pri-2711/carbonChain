@@ -6,5 +6,5 @@ export const FACTORS = Object.fromEntries(
   [...sql.matchAll(/\('(\w+)',\s*'[^']*',\s*'[^']*',\s*([\d.]+),/g)].map((m) => [m[1], Number(m[2])]),
 );
 
-export const HOUSE_1 = { kwh: "1680", lpg: "28.4", wood: "40", petrol: "10" };
-export const HOUSE_2 = { kwh: "1424", lpg: "14.2", wood: "30", petrol: "40", panels: "12", wp: "350", trees: "5" };
+export const HOUSE_1 = { kwh: "1680", lpgCylinders: "2", wood: "40", petrol: "10" };
+export const HOUSE_2 = { kwh: "1424", lpgCylinders: "1", wood: "30", petrol: "40", panels: "12", wp: "350", trees: "5" };
