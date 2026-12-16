@@ -12,11 +12,11 @@ const LABELS = {
 };
 
 // Expandable species chooser. Every figure comes from POST /api/species. Each instance keeps its own selection.
-export default function SpeciesPicker({ strategy, debit, onPlan }) {
+export default function SpeciesPicker({ strategy, debit, onPlan, initialChosen = [], onChosen }) {
   const t = useT();
   const panelId = useId();
-  const [open, setOpen] = useState(false);
-  const [chosen, setChosen] = useState([]);
+  const [open, setOpen] = useState(initialChosen.length > 0);
+  const [chosen, setChosen] = useState(initialChosen);
   const [state, setState] = useState({ key: null });
   const [attempt, setAttempt] = useState(0);
   const key = chosen.length ? `${strategy}|${debit}|${chosen.join(",")}|${attempt}` : null;
@@ -45,6 +45,8 @@ export default function SpeciesPicker({ strategy, debit, onPlan }) {
   const current = key && state.key === key ? state : {};
   const plan = current.plan ?? (key ? state.plan : null);
   const loading = key && !current.plan && !current.error;
+
+  useEffect(() => onChosen?.(strategy, chosen), [onChosen, strategy, chosen]);
 
   // Hand the plan on screen to the report.
   const onScreen = chosen.length && !current.error ? (plan ?? null) : null;

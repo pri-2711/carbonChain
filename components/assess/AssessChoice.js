@@ -5,21 +5,30 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useT } from "@/components/i18n/LanguageProvider";
 import Icon from "@/components/Icon";
-import { DISTRICTS } from "@/lib/location";
+import { canonicalDistrict, isLocation, ruleSettlement } from "@/lib/geography";
 import { saveProfile } from "@/lib/profile";
+import LocationFields from "./LocationFields";
 import { CARD, INPUT, PageShell, SOLID } from "./ui";
 
 export default function AssessChoice() {
   const t = useT();
   const router = useRouter();
-  const [form, setForm] = useState({ name: "", city: "", district: "", area: "urban" });
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
-  const ready = form.city.trim() && form.district;
+  const [form, setForm] = useState({ name: "", state: "", district: "", city: "" });
+  const [busy, setBusy] = useState(false);
+  const ready = isLocation(form) && form.city.trim() && !busy;
 
-  function startHousehold(event) {
+  // The place is classified (city or village) on the server; if that is slow or fails, the offline rule is used.
+  async function startHousehold(event) {
     event.preventDefault();
     if (!ready) return;
-    saveProfile(form);
+    setBusy(true);
+    let settlement = ruleSettlement(form);
+    try {
+      const response = await fetch(`/api/location?${new URLSearchParams({ state: form.state, district: form.district, city: form.city })}`, { signal: AbortSignal.timeout(10_000) });
+      if (response.ok) settlement = await response.json();
+    } catch { /* keep the offline rule */ }
+    // A place that is the district's own name is saved under the official spelling ("baroda " becomes "Vadodara").
+    saveProfile({ ...form, city: settlement.basis === "district" ? canonicalDistrict(form.state, form.district) : form.city, settlement });
     router.push("/calculator");
   }
 
@@ -35,28 +44,9 @@ export default function AssessChoice() {
           <form onSubmit={startHousehold} className="mt-auto flex flex-col gap-4">
             <label className="flex flex-col gap-1.5">
               <span className="text-sm font-semibold">{t("Your name (optional)")}</span>
-              <input value={form.name} onChange={set("name")} maxLength={60} autoComplete="off" className={INPUT} />
+              <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} maxLength={60} autoComplete="off" className={INPUT} />
             </label>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-semibold">{t("City, town or village")}</span>
-                <input value={form.city} onChange={set("city")} maxLength={60} required autoComplete="off" className={INPUT} data-city />
-              </label>
-              <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-semibold">{t("District")}</span>
-                <select value={form.district} onChange={set("district")} required className={INPUT} data-district>
-                  <option value="">{t("Choose district")}</option>
-                  {DISTRICTS.map((d) => <option key={d} value={d} lang="en">{d}</option>)}
-                </select>
-              </label>
-            </div>
-            <label className="flex flex-col gap-1.5">
-              <span className="text-sm font-semibold">{t("Your home is in")}</span>
-              <select value={form.area} onChange={set("area")} className={INPUT} data-area>
-                <option value="urban">{t("A city or town")}</option>
-                <option value="rural">{t("A village (Gram Panchayat)")}</option>
-              </select>
-            </label>
+            <LocationFields value={form} onChange={(next) => setForm({ ...form, ...next })} />
             <button type="submit" disabled={!ready} className={SOLID}>{t("Start household assessment")} <span aria-hidden="true">→</span></button>
           </form>
         </section>

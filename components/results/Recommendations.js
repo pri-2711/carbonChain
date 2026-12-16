@@ -2,9 +2,9 @@
 
 import { useT } from "@/components/i18n/LanguageProvider";
 import Link from "next/link";
-import { useState } from "react";
 import GroveScene from "@/components/art/GroveScene";
 import SolarScene from "@/components/art/SolarScene";
+import StrategyTabs from "./StrategyTabs";
 import SpeciesPicker from "./SpeciesPicker";
 import { kg, kwpUp, num } from "./format";
 
@@ -71,7 +71,13 @@ function Half({ Scene, title, note, footer, children }) {
   );
 }
 
-function CombinedCard({ combined, debit, onPlan, remaining }) {
+// Opens the plant-with-an-organisation page with the established-tree requirement already worked out by the strategy.
+function PlantWith({ count, strategy }) {
+  const t = useT();
+  return <Link href={`/plant-trees?trees=${count}&strategy=${strategy}`} data-plant-with className="inline-flex min-h-11 items-center justify-center self-start rounded-full border-[1.5px] border-primary bg-surface px-5 text-sm font-semibold text-primary">{t("Plant with an organisation")}</Link>;
+}
+
+function CombinedCard({ combined, debit, onPlan, remaining, picker }) {
   const t = useT();
   const { share, solar, trees, offset, surplus } = combined;
   return (
@@ -85,7 +91,7 @@ function CombinedCard({ combined, debit, onPlan, remaining }) {
         <Half Scene={SolarScene} title={t("50% through solar")} note={t(solarNote(solar))}>
           <SolarStats solar={solar} />
         </Half>
-        <Half Scene={GroveScene} title={t("50% through trees")} footer={<SpeciesPicker strategy="solar-trees" debit={debit} onPlan={onPlan} />}>
+        <Half Scene={GroveScene} title={t("50% through trees")} footer={<><SpeciesPicker strategy="solar-trees" debit={debit} onPlan={onPlan} {...picker("solar-trees")} /><PlantWith count={trees.count} strategy="combined" /></>}>
           <Stat value={num(trees.count)} label={t("trees required")} />
           <Stat value={kg(trees.sequestration)} label={`${t("estimated sequestration")}, ${t(PER)}`} />
         </Half>
@@ -99,26 +105,19 @@ function CombinedCard({ combined, debit, onPlan, remaining }) {
   );
 }
 
-const TABS = [
-  ["treesOnly", "Trees Only"],
-  ["solarOnly", "Solar Only"],
-  ["combined", "Both Combined (Solar + Trees)"],
-];
 
 // Three choices; only the chosen strategy's card is shown. All three stay mounted so each keeps its species selection.
-export default function Recommendations({ result, onPlan }) {
+// choice / onChoice and chosen / onChosen are held by the results page, so they survive a visit to the report preview.
+export default function Recommendations({ result, onPlan, choice = null, onChoice = () => {}, chosen = {}, onChosen }) {
   const t = useT();
   const rec = result.recommendations;
-  const [choice, setChoice] = useState(null);
+  const picker = (strategy) => ({ initialChosen: chosen[strategy], onChosen });
   const remaining = (offset) => `${kg(Math.max(result.net - offset, 0))} ${t(PER)}`;
   const Remaining = ({ offset }) => <p className="text-[13px] text-muted">{t("Remaining debit after this strategy")}: <strong className="text-forest">{remaining(offset)}</strong></p>;
 
   return (
     <section className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="font-heading text-2xl font-extrabold text-forest">{t("Your path to Net Zero")}</h2>
-        {rec && <span className="rounded-full border border-[#E8CF7A] bg-[#FFF6DB] px-3 py-1 text-xs font-semibold text-[#5C4A0E]">{t(rec.status)}</span>}
-      </div>
+      <h2 className="font-heading text-2xl font-extrabold text-forest">{t("Your path to Net Zero")}</h2>
       {!rec ? (
         <p className={`${CARD} p-6 text-forest`}>
           {t("There is no remaining debit on these entries, so no further action is suggested.")}
@@ -128,19 +127,11 @@ export default function Recommendations({ result, onPlan }) {
           <p className="text-sm text-muted">
             {t("Choose a strategy to cover the remaining debit of {value}.", { value: <strong key="v" className="text-forest">{kg(result.net)} {t(PER)}</strong> })}
           </p>
-          <div role="tablist" aria-label={t("Reduction strategy")} className="grid gap-3 sm:grid-cols-3">
-            {TABS.map(([key, label]) => (
-              <button key={key} type="button" role="tab" id={`tab-${key}`} aria-selected={choice === key} aria-controls={`panel-${key}`} data-strategy={key}
-                onClick={() => setChoice(key)}
-                className={`min-h-16 cursor-pointer rounded-2xl border-2 px-4 py-3 text-left font-heading text-base font-bold transition ${choice === key ? "border-primary bg-[#EAF3E3] text-forest shadow-soft" : "border-[#D5E2D8] bg-surface text-forest hover:border-primary"}`}>
-                {t(label)}
-              </button>
-            ))}
-          </div>
+          <StrategyTabs choice={choice} onChoose={onChoice} ids />
 
           <div role="tabpanel" id="panel-treesOnly" aria-labelledby="tab-treesOnly" hidden={choice !== "treesOnly"}>
             <Option Scene={GroveScene} tag={t("100% trees")} title={t("Trees Only")}
-              footer={<><SpeciesPicker strategy="trees-only" debit={result.net} onPlan={onPlan} /><Remaining offset={rec.treesOnly.sequestration} /></>}>
+              footer={<><SpeciesPicker strategy="trees-only" debit={result.net} onPlan={onPlan} {...picker("trees-only")} /><PlantWith count={rec.treesOnly.count} strategy="treesOnly" /><Remaining offset={rec.treesOnly.sequestration} /></>}>
               <Stat value={num(rec.treesOnly.count)} label={t("trees required in total")} />
               <Stat value={kg(rec.treesOnly.sequestration)} label={`${t("estimated sequestration")}, ${t(PER)}`} />
               <Stat value={kg(rec.treesOnly.debitCovered)} label={t("carbon debit covered, kg CO₂e")} />
@@ -154,7 +145,7 @@ export default function Recommendations({ result, onPlan }) {
             </Option>
           </div>
           <div role="tabpanel" id="panel-combined" aria-labelledby="tab-combined" hidden={choice !== "combined"}>
-            <CombinedCard combined={rec.combined} debit={result.net} onPlan={onPlan} remaining={remaining(rec.combined.offset)} />
+            <CombinedCard combined={rec.combined} debit={result.net} onPlan={onPlan} picker={picker} remaining={remaining(rec.combined.offset)} />
           </div>
 
           <Link href="/plantation" data-plantation

@@ -4,9 +4,10 @@ import { readFileSync } from "node:fs";
 import { calculate } from "../lib/server/calculate.js";
 import { estimatedQuantity } from "../lib/entries.js";
 import { fuelPricesFor } from "../lib/fuel-prices.js";
-import { DISTRICTS, tariffFor } from "../lib/location.js";
+import { DISCOM_DISTRICTS, tariffFor } from "../lib/location.js";
+import { canonicalDistrict, canonicalState, districtsOf, fold, hasDistricts, isLocation, ruleSettlement, STATES } from "../lib/geography.js";
+import { resolveSettlement, suggestPlaces } from "../lib/server/settlement.js";
 import { estimateKwh, monthlyEnergyCharge } from "../lib/tariff.js";
-import { distanceKm, findPlaces } from "../lib/server/places.js";
 import { FACTORS } from "./factors.mjs";
 
 const near = (a, b, tol = 0.5) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
@@ -36,13 +37,70 @@ test("an unusable amount or category is not estimated", () => {
   assert.equal(estimateKwh(1000, "unknown"), null);
 });
 
-test("tariff category follows district, area and Torrent Power cities; unknown places are refused", () => {
-  assert.deepEqual(tariffFor({ district: "Vadodara", city: "Karjan", area: "urban" }), { supported: true, discom: "MGVCL", tariff: "rgp-urban" });
-  assert.deepEqual(tariffFor({ district: "surat", city: "Kamrej", area: "rural" }), { supported: true, discom: "DGVCL", tariff: "rgp-rural" });
-  assert.equal(tariffFor({ district: "Surat", city: "Surat", area: "urban" }).reason, "torrent");
-  assert.equal(tariffFor({ district: "Atlantis", city: "x", area: "urban" }).reason, "unknown_district");
-  assert.equal(tariffFor({ district: "Rajkot", city: "x" }).reason, "no_area");
-  assert.equal(new Set(DISTRICTS).size, DISTRICTS.length, "no district is listed under two DISCOMs");
+const G = "Gujarat";
+const urban = { type: "urban", basis: "district" }, rural = { type: "rural", basis: "geocoder" };
+
+test("tariff category follows the resolved settlement, the district's DISCOM and Torrent Power cities; unknown places are refused", () => {
+  assert.deepEqual(tariffFor({ state: G, district: "Vadodara", city: "Karjan", settlement: urban }), { supported: true, discom: "MGVCL", tariff: "rgp-urban" });
+  assert.deepEqual(tariffFor({ state: "gujarat", district: "surat", city: "Kamrej", settlement: rural }), { supported: true, discom: "DGVCL", tariff: "rgp-rural" });
+  assert.equal(tariffFor({ state: G, district: "Surat", city: " SURAT ", settlement: urban }).reason, "torrent");
+  assert.equal(tariffFor({ state: G, district: "Atlantis", city: "x", settlement: urban }).reason, "unknown_district");
+  assert.equal(tariffFor({ state: G, district: "Rajkot", city: "x" }).reason, "no_area", "no settlement, no tariff");
+  assert.equal(tariffFor({ state: "Kerala", district: "Idukki", city: "x", settlement: urban }).reason, "unsupported_state");
+  assert.equal(tariffFor({ state: "Haryana", district: "Gurugram", city: "Gurugram", settlement: urban }).reason, "unsupported_state", "location support is not tariff support");
+});
+
+test("one geography: Gujarat's districts are the DISCOM districts; other states have districts but no tariff", () => {
+  assert.equal(STATES.length, 36);
+  assert.deepEqual([...districtsOf(G)].sort(), [...DISCOM_DISTRICTS].sort(), "every district has exactly one DISCOM");
+  assert.equal(new Set(DISCOM_DISTRICTS).size, DISCOM_DISTRICTS.length);
+  assert.equal(hasDistricts("Kerala"), true);
+});
+
+test("district choices follow the state, and a district of another state is refused", () => {
+  assert.equal(canonicalState(" gujarat "), G);
+  assert.equal(canonicalDistrict(G, "Vadodara"), "Vadodara");
+  assert.equal(canonicalDistrict("Kerala", "Vadodara"), null);
+  assert.equal(canonicalDistrict("Haryana", "Vadodara"), null);
+  assert.equal(isLocation({ state: G, district: "Anand" }), true);
+  assert.equal(isLocation({ state: "", district: "Anand" }), false);
+  assert.equal(isLocation({ state: G, district: "" }), false);
+});
+
+test("names are matched without case, spaces, hyphens or doubled vowels, and by known alternate spellings", () => {
+  assert.equal(canonicalDistrict(G, " BARODA "), "Vadodara");
+  assert.equal(canonicalDistrict(G, "gir-somnath"), "Gir Somnath");
+  assert.equal(canonicalDistrict(G, "Ahmadabad"), "Ahmedabad");
+  assert.equal(canonicalDistrict(G, "Kachchh"), "Kutch");
+  assert.equal(fold("  Chhota  Udepur "), fold("chhota-udepur"));
+});
+
+test("settlement rule: the district's own name is a city, anything else a village", () => {
+  assert.deepEqual(ruleSettlement({ state: G, district: "Vadodara", city: "  vadodara " }), { type: "urban", basis: "district" });
+  assert.deepEqual(ruleSettlement({ state: G, district: "Vadodara", city: "Baroda" }), { type: "urban", basis: "district" });
+  assert.deepEqual(ruleSettlement({ state: G, district: "Vadodara", city: "Karjan" }), { type: "rural", basis: "assumed" });
+});
+
+test("settlement resolver: district name needs no lookup; the geocoder decides otherwise, only inside the chosen district; failure falls back to the rule", async () => {
+  const answer = (rows) => async () => ({ ok: true, json: async () => rows });
+  const row = (addresstype, district, name) => ({ addresstype, name, address: { state_district: district } });
+  const calls = [];
+  const never = async (...a) => { calls.push(a); throw new Error("must not be called"); };
+  assert.deepEqual(await resolveSettlement({ state: G, district: "Vadodara", city: "Vadodara" }, never), urban);
+  assert.equal(calls.length, 0);
+  assert.deepEqual(await resolveSettlement({ state: G, district: "Vadodara", city: "Karjan" }, answer([row("village", "Surat", "Karjan"), row("town", "Vadodara", "Karjan")])), { type: "urban", basis: "geocoder" });
+  assert.deepEqual(await resolveSettlement({ state: G, district: "Surat", city: "Kamrej" }, answer([row("village", "Surat", "Kamrej")])), { type: "rural", basis: "geocoder" });
+  // the only match is in a different district: not used
+  assert.deepEqual(await resolveSettlement({ state: G, district: "Anand", city: "Rampura" }, answer([row("village", "Patan", "Rampura")])), { type: "rural", basis: "assumed" });
+  // the service is down: the first rule, marked as assumed, and not remembered
+  assert.deepEqual(await resolveSettlement({ state: G, district: "Kheda", city: "Nadiad" }, never), { type: "rural", basis: "assumed" });
+});
+
+test("place suggestions are limited to the chosen state and need three letters", async () => {
+  const feature = (name, state) => ({ properties: { name, state } });
+  const fake = async () => ({ ok: true, json: async () => ({ features: [feature("Karjan", G), feature("Karjan", G), feature("Karjat", "Maharashtra")] }) });
+  assert.deepEqual(await suggestPlaces(G, "Karj", fake), ["Karjan"]);
+  assert.deepEqual(await suggestPlaces(G, "Ka", fake), []);
 });
 
 test("typed or bill units beat the estimate; the estimate fills in only when none were given", () => {
@@ -79,46 +137,4 @@ test("fuel quantity is money ÷ price, and a typed quantity wins", () => {
   const filled = petrol(calculate({ petrolSpend: "1000", petrolPrice: "100" }, FACTORS));
   assert.equal(filled.quantity, 10);
   assert.equal(filled.estimated, true);
-});
-
-test("places: only provider results become pins, sorted by distance, with nothing invented", async () => {
-  const realFetch = globalThis.fetch;
-  const calls = [];
-  globalThis.fetch = async (url, init) => {
-    calls.push(String(url));
-    const json = (body) => ({ ok: true, text: async () => JSON.stringify(body) });
-    if (String(url).includes("nominatim")) return json([{ lat: "22.30", lon: "73.19", display_name: "Vadodara, Gujarat, India" }]);
-    return json({ elements: [
-      { type: "node", id: 1, lat: 22.35, lon: 73.2, tags: { name: "Far Nursery", shop: "garden_centre", phone: "+91 99999 00000" } },
-      { type: "node", id: 2, lat: 22.31, lon: 73.19, tags: { name: "Near Nursery", landuse: "plant_nursery", website: "https://example.org" } },
-      { type: "node", id: 3, lat: 22.3, lon: 73.19, tags: { shop: "garden_centre" } }, // no name: dropped
-      { type: "node", id: 4, lat: 22.3, lon: 73.19, tags: { name: "A shop", shop: "bakery" } }, // not a plantation category: dropped
-      { type: "node", id: 5, lat: 23.9, lon: 75.0, tags: { name: "Too far", shop: "garden_centre" } },
-    ] });
-  };
-  try {
-    const found = await findPlaces("Teststad", "Vadodara", {});
-    assert.equal(found.provider, "openstreetmap");
-    assert.deepEqual(found.places.map((p) => p.name), ["Near Nursery", "Far Nursery"]);
-    assert.equal(found.places[1].phone, "+91 99999 00000");
-    assert.equal(found.places[0].phone, null, "a missing phone stays missing");
-    assert.equal(found.places[0].rating, undefined, "no rating is made up");
-    assert.match(found.places[0].directions, /destination=22\.31,73\.19/);
-  } finally {
-    globalThis.fetch = realFetch;
-  }
-  near(distanceKm({ lat: 0, lng: 0 }, { lat: 0, lng: 1 }), 111.2, 0.3);
-});
-
-test("places: a place outside Gujarat is not found, and the Google key is used only on the server side", async () => {
-  const realFetch = globalThis.fetch;
-  globalThis.fetch = async () => ({ ok: true, text: async () => JSON.stringify([{ lat: "19", lon: "72", display_name: "Mumbai, Maharashtra, India" }]) });
-  try {
-    await assert.rejects(findPlaces("Mumbai", "Surat", {}), /not_found/);
-  } finally {
-    globalThis.fetch = realFetch;
-  }
-  const source = readFileSync(new URL("../lib/server/places.js", import.meta.url), "utf8");
-  assert.ok(source.includes("GOOGLE_PLACES_API_KEY"));
-  assert.ok(!/NEXT_PUBLIC_[A-Z_]*(GOOGLE|PLACES)/.test(readFileSync(new URL("../.env.example", import.meta.url), "utf8")), "no browser-exposed Google key");
 });

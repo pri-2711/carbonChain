@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 import { useLanguage, useT } from "@/components/i18n/LanguageProvider";
 import { kg, kwpUp, num } from "@/components/results/format";
 import { periodLabel } from "@/lib/period";
@@ -28,13 +26,10 @@ function Block({ title, head, rows, children }) {
 }
 
 // The printable village or city report. It holds totals and counts only: no household IDs, names or per-household rows.
-export default function CommunityReport({ data }) {
+export default function CommunityReport({ data, strategy = null }) {
   const t = useT();
   const { lang } = useLanguage();
   const locale = useLocale();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
 
   const { details, totals, averages, incomplete, strategies, method } = data;
   const unit = t("kg CO₂e");
@@ -44,8 +39,8 @@ export default function CommunityReport({ data }) {
   const problems = Object.entries(data.errors.reduce((acc, e) => ({ ...acc, [e.code]: (acc[e.code] ?? 0) + 1 }), {}));
   const solarRows = (s) => [[t("required additional capacity, kWp"), kwpUp(s.requiredKwp)], [t("solar panels required"), `${num(s.panels)} (${strategies.panelWp} Wp)`], [`${t("estimated solar offset")}, ${PER}`, kg(s.offset)]];
 
-  return createPortal(
-    <div id="print-report" lang={lang} className="bg-white font-body text-[10pt] leading-snug text-text">
+  return (
+    <div id="report-sheet" lang={lang} className="bg-white font-body text-[10pt] leading-snug text-text">
       <header className="flex items-end justify-between gap-4 border-b-4 border-forest pb-2">
         <div>
           <p className="font-heading text-[18pt] font-extrabold text-forest">Carbon Chain</p>
@@ -87,7 +82,8 @@ export default function CommunityReport({ data }) {
       <Block title={t("Your path to Net Zero")}>
         {strategies ? (
           <>
-            <p className="mb-2 text-[9pt] text-muted">{t("These are alternatives. Each one on its own covers the remaining debit.")} ({t(strategies.status)}) {t("Panel counts use the default rating of {wp} Wp.", { wp: strategies.panelWp })}</p>
+            <p className="mb-2 text-[9pt] text-muted">{t("These are alternatives. Each one on its own covers the remaining debit.")} {t("Panel counts use the default rating of {wp} Wp.", { wp: strategies.panelWp })}</p>
+            {strategy && <p className="mb-2 font-bold text-primary">{t("Selected strategy")}: {t({ treesOnly: "Trees Only", solarOnly: "Solar Only", combined: "Both Combined (Solar + Trees)" }[strategy])}</p>}
             <h3 className="mb-1 font-heading text-[11pt] font-bold text-forest">{t("Trees Only")}</h3>
             <table className="w-full border-collapse text-[10pt]"><tbody>
               {[[t("trees required in total"), num(strategies.treesOnly.count)], [`${t("estimated sequestration")}, ${PER}`, kg(strategies.treesOnly.sequestration)], [t("surplus beyond the debit, kg CO₂e"), kg(strategies.treesOnly.surplus)]].map(([a, b]) => (
@@ -118,7 +114,6 @@ export default function CommunityReport({ data }) {
         </ul>
         {method && <p className="mt-2 text-[9pt] text-muted tabular-nums">{t("Method: grid {grid} kg CO₂e/kWh; solar {yield} kWh per kWp per month; trees {tree} kg CO₂e per tree per two months.", { grid: method.gridFactor, yield: method.solarYield, tree: method.treeFactor })}</p>}
       </Block>
-    </div>,
-    document.body,
+    </div>
   );
 }

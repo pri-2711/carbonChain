@@ -46,9 +46,9 @@ const PATHS = {
   home: <path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6" />,
 };
 
-export default function Icon({ name, size = 28 }) {
+export default function Icon({ name, size = 28, color = "#286B4B" }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#286B4B" strokeWidth="1.8"
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8"
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="flex-none">
       {PATHS[name]}
     </svg>

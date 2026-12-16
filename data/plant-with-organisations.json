@@ -1,0 +1,165 @@
+{
+  "note": "Facts were taken from the sources listed on each organisation, on the dates shown. Carbon Chain has no partnership with any of them and does not endorse them. A detail that could not be confirmed from a source is left out and listed under 'unverified'. Phone numbers, email addresses and websites are the organisations' own public ones.",
+  "groups": [
+    { "id": "rajkot", "title": "In and around Rajkot" },
+    { "id": "gujarat", "title": "Across Gujarat" },
+    { "id": "india", "title": "Across India" }
+  ],
+  "tags": {
+    "saplings": "Saplings",
+    "plants-for-you": "Plants for you",
+    "drives": "Plantation drives",
+    "tracking": "Online tracking"
+  },
+  "organisations": [
+    {
+      "id": "sadbhavna",
+      "group": "rajkot",
+      "name": "Sadbhavna Vrudhashram",
+      "type": "NGO (charitable trust)",
+      "area": "Rajkot, with plantation targets across India",
+      "location": "Vinubhai Bachubhai Nagrecha Parisar, Jamnagar–Rajkot Highway, Mota Rampar, Gujarat",
+      "activity": "An old age shelter that also runs a large tree plantation effort.",
+      "tags": ["drives"],
+      "tagBasis": { "drives": "Announced in November 2025 a drive to plant and sustain over 151 crore trees across India (PTI report). Whether the public can join it is not stated, so contact the organisation." },
+      "activities": [
+        "Says it has planted and nurtured about 1.10 crore trees in the last ten years.",
+        "Announced in November 2025 a plan to plant and sustain over 151 crore trees across India, with three crore trees initially in Maharashtra and more than 15 crore trees in Gujarat, including 150 forests across Gujarat.",
+        "Its main work is shelter and care for elderly people."
+      ],
+      "contact": {
+        "phones": [],
+        "email": null,
+        "website": "https://sadbhavnadham.org/",
+        "mapQuery": "Sadbhavna Vrudhashram, Jamnagar–Rajkot Highway, Mota Rampar, Gujarat"
+      },
+      "tracking": null,
+      "unverified": ["A public phone number and email address could not be confirmed from a source we could open, so none is shown.", "How the public can join its plantation drive."],
+      "sources": [
+        { "name": "Tribune India (PTI report, 21 November 2025): 151 crore trees plantation drive", "url": "https://www.tribuneindia.com/news/business/worlds-biggest-sadbhavana-vruddhashram-in-rajkot-to-undertake-a-nation-wide-151-crore-trees-plantation-drive-and-old-age-home-expansion", "checked": "2026-12-16" },
+        { "name": "Give.do organisation profile (address, website, description)", "url": "https://give.do/discover/1CSE/sadbhavna-vrudhashram/", "checked": "2026-12-16" }
+      ]
+    },
+    {
+      "id": "gujarat-social-forestry",
+      "group": "gujarat",
+      "name": "Gujarat Forest Department — Social Forestry",
+      "type": "Government",
+      "area": "Gujarat",
+      "location": "Block B, 2nd Floor, Aranya Bhavan, Sector 10/A, Gandhinagar, Gujarat",
+      "activity": "Tree planting on non-forest land, Van Mahotsav, and school and farmer nurseries.",
+      "tags": ["saplings", "drives"],
+      "tagBasis": {
+        "saplings": "The department's 1926 helpline includes seedling distribution information, and it runs decentralised school and farmer (kisan) nurseries.",
+        "drives": "Runs Van Mahotsav and afforestation activities."
+      },
+      "activities": ["Afforestation activities", "Van Mahotsav", "Decentralised school and kisan nurseries", "The 1926 helpline is the department's 24-hour helpline and includes seedling distribution information."],
+      "contact": {
+        "phones": [
+          { "number": "1926", "label": "Gujarat Forest helpline (24 hours)" },
+          { "number": "079-232-54143", "label": "Social Forestry Wing" },
+          { "number": "079-232-54781", "label": "Social Forestry Wing" }
+        ],
+        "email": "apccf.fst.sf@gmail.com",
+        "website": "https://forests.gujarat.gov.in/social-forestry.htm",
+        "mapQuery": "Aranya Bhavan, Sector 10/A, Gandhinagar, Gujarat"
+      },
+      "tracking": null,
+      "unverified": ["Where and when seedlings are available, and who can receive them."],
+      "sources": [
+        { "name": "Gujarat Forest Department — Social Forestry", "url": "https://forests.gujarat.gov.in/social-forestry.htm", "checked": "2026-12-15" },
+        { "name": "Gujarat Forest Department — helpline number", "url": "https://forests.gujarat.gov.in/gujarat-forest-helpline-number.htm", "checked": "2026-12-15" }
+      ]
+    },
+    {
+      "id": "grow-trees",
+      "group": "india",
+      "name": "Grow-Trees.com",
+      "type": "Social enterprise",
+      "area": "India",
+      "location": "G3, Scheherazade, Justice Vyas Road, Colaba, Mumbai 400005",
+      "activity": "Tree planting projects for individuals and companies.",
+      "tags": ["plants-for-you", "tracking"],
+      "tagBasis": {
+        "plants-for-you": "Offers Plant and greet and Monthly planting for individuals, which plant trees on your behalf.",
+        "tracking": "Its website says you can track the impact through a dashboard and satellite-based monitoring. What an individual sees for their own trees was not confirmed."
+      },
+      "activities": ["Plant and greet", "Monthly planting", "Corporate programmes", "Trees for Rural Communities", "Says each project is audited by a third-party auditor."],
+      "contact": {
+        "phones": [
+          { "number": "+91 22 3544 3374", "label": "Public phone" },
+          { "number": "+91 93245 73755", "label": "Public phone" }
+        ],
+        "email": "info@grow-trees.com",
+        "website": "https://grow-trees.com/",
+        "mapQuery": "Pangea EcoNetAssets, G3 Scheherazade, Justice Vyas Road, Colaba, Mumbai 400005"
+      },
+      "tracking": {
+        "how": "Its website says: “Track the impact through Dashboard and Satellite-Based Monitoring”, and it has a “Locate Tree Project” page. Whether you can follow the trees you paid for individually was not confirmed; ask the organisation.",
+        "url": "https://grow-trees.com/"
+      },
+      "unverified": ["How tracking works for an individual's own trees.", "Whether WhatsApp is offered (none is listed, so no WhatsApp button is shown)."],
+      "sources": [
+        { "name": "Grow-Trees.com home page", "url": "https://grow-trees.com/", "checked": "2026-12-15" }
+      ]
+    },
+    {
+      "id": "sankalptaru",
+      "group": "india",
+      "name": "SankalpTaru Foundation",
+      "type": "Non-governmental organisation",
+      "area": "India",
+      "location": "Plot 4, Bima Vihar, IT Park Road, Dehradun, Uttarakhand 248013",
+      "activity": "Tree planting projects, including planting on land offered by the public.",
+      "tags": ["plants-for-you", "tracking"],
+      "tagBasis": {
+        "plants-for-you": "Plant or gift a tree, and Quick plantation, plant trees on your behalf.",
+        "tracking": "Its FAQ says a tree can be tracked through an e-Forest link, QR code, tree page, geo-coordinates and plantation image."
+      },
+      "activities": ["Plant or gift a tree", "Quick plantation", "Corporate partnerships", "Planting on land offered by the public"],
+      "contact": {
+        "phones": [{ "number": "+91 740 9999 111", "label": "Helpline, 9 am to 6 pm IST, Monday to Saturday" }],
+        "email": null,
+        "website": "https://sankalptaru.org/contact-us/",
+        "mapQuery": "Plot 4, Bima Vihar, IT Park Road, Dehradun, Uttarakhand 248013"
+      },
+      "tracking": {
+        "how": "Each tree gets a unique Tree ID and geo-coordinates. You can follow it through the e-Forest link, QR code, tree page, geo-coordinates and plantation image; the tree page shows the planting date, your tagged wishes and, once planted, a real photograph and its place on a map. The Tree ID and e-Forest link are shared once your plantation details are available. The organisation says it does not share individual tree growth updates, and individual yearly photos are not currently available.",
+        "url": "https://sankalptaru.org/frequently-asked-questions/"
+      },
+      "unverified": ["The organisation's email address could not be read from its page, so none is shown.", "A direct link to the tracking page (the link is sent to you after planting)."],
+      "sources": [
+        { "name": "SankalpTaru — frequently asked questions (tracking)", "url": "https://sankalptaru.org/frequently-asked-questions/", "checked": "2026-12-16" },
+        { "name": "SankalpTaru — contact us", "url": "https://sankalptaru.org/contact-us/", "checked": "2026-12-15" }
+      ]
+    },
+    {
+      "id": "ek-ped-maa-ke-naam",
+      "group": "india",
+      "name": "Ek Ped Maa Ke Naam",
+      "type": "Government of India campaign",
+      "area": "India",
+      "location": null,
+      "activity": "A national campaign that asks people to plant a tree in their mother's name.",
+      "tags": ["drives"],
+      "tagBasis": { "drives": "A national plantation campaign. Its Ek Ped Maa Ke Naam 2.0 phase is aimed at schools." },
+      "activities": [
+        "People are asked to plant a tree in their mother's name.",
+        "Ek Ped Maa Ke Naam 2.0 was launched by the Union Education Minister, with a microsite inside the Eco Clubs for Mission LiFE portal where students can upload a photo of planting a sapling with their mother and receive an e-certificate (reported in a PIB release, June 2025).",
+        "A mobile application for the campaign is mentioned on the Universal Service Obligation Fund website."
+      ],
+      "contact": { "phones": [], "email": null, "website": "https://ecoclubs.education.gov.in/", "mapQuery": null },
+      "tracking": null,
+      "unverified": [
+        "Whether the photo upload is open to everyone or only to students and schools.",
+        "These details come from search-result summaries. The PIB and USOF pages returned an access error (HTTP 403) when we tried to open them, so they were not read in full.",
+        "A public phone number or email address."
+      ],
+      "sources": [
+        { "name": "Eco Clubs for Mission LiFE portal (Ministry of Education)", "url": "https://ecoclubs.education.gov.in/", "checked": "2026-12-16" },
+        { "name": "PIB release on Ek Ped Maa Ke Naam 2.0 (not opened in full)", "url": "https://pib.gov.in/PressReleseDetailm.aspx?PRID=2134147", "checked": "2026-12-16" },
+        { "name": "USOF — Ek Ped Maa Ke Naam (not opened in full)", "url": "https://usof.gov.in/en/ek-ped-maa-ke-naam", "checked": "2026-12-16" }
+      ]
+    }
+  ]
+}

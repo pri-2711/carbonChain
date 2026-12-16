@@ -7,12 +7,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test tests/calculation.test.mjs tests/i18n.test.mjs tests/bill-parser.test.mjs tests/tariff-fuel-places.test.mjs tests/community.test.mjs tests/rls.test.mjs",
+    "test": "node --test tests/calculation.test.mjs tests/i18n.test.mjs tests/bill-parser.test.mjs tests/tariff-fuel-places.test.mjs tests/geography.test.mjs tests/places.test.mjs tests/pdf-report.test.mjs tests/drives.test.mjs tests/community.test.mjs tests/rls.test.mjs",
     "test:api": "node --test tests/api.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "@tesseract.js-data/eng": "^1.0.0",
+    "html2canvas-pro": "2.6.6",
+    "jspdf": "4.2.1",
     "leaflet": "1.9.4",
     "next": "^16.5.1",
     "react": "^19.3.1",

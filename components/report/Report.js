@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 import { useLanguage, useT } from "@/components/i18n/LanguageProvider";
 import { kg, kwpUp, num, UNIT } from "@/components/results/format";
 import { limitations, methodRows } from "@/components/results/Methodology";
@@ -9,6 +7,8 @@ import { STATUS } from "@/components/results/NetHero";
 import { quantityText } from "@/components/results/Totals";
 import { FIELDS, FUELS, STEPS } from "@/lib/entries";
 import { LANGUAGES } from "@/lib/i18n/translate";
+
+const STRATEGY_LABELS = { treesOnly: "Trees Only", solarOnly: "Solar Only", combined: "Both Combined (Solar + Trees)" };
 
 function Section({ title, children }) {
   return (
@@ -59,13 +59,11 @@ function Plan({ plan, title, t }) {
   );
 }
 
-// The printable household report. Attached to <body>; visible only when printing.
-export default function Report({ result, values, autoFilled, plans, name = "" }) {
+// The household report as it appears in the preview and in the downloaded PDF (the PDF is a capture of this element).
+// strategy is the strategy chosen on the results page, if any; location is { city, district, state } when known.
+export default function Report({ result, values, autoFilled, plans = {}, name = "", strategy = null, location = null }) {
   const t = useT();
   const { lang } = useLanguage();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
 
   const { status, net, gross, sequestration, progress, recommendations: rec } = result;
   const hasBalance = net !== null;
@@ -101,8 +99,8 @@ export default function Report({ result, values, autoFilled, plans, name = "" })
     [`${t("estimated sequestration")}, ${t(UNIT)}`, kg(trees.sequestration)],
   ];
 
-  return createPortal(
-    <div id="print-report" lang={lang} className="bg-white font-body text-[10pt] leading-snug text-text">
+  return (
+    <div id="report-sheet" lang={lang} className="bg-white font-body text-[10pt] leading-snug text-text">
       <header className="flex items-end justify-between gap-4 border-b-4 border-forest pb-2">
         <div>
           <p className="font-heading text-[18pt] font-extrabold text-forest">Carbon Chain</p>
@@ -110,6 +108,12 @@ export default function Report({ result, values, autoFilled, plans, name = "" })
         </div>
         <p className="text-right text-[9pt] text-muted">{t("Date")}: {date}<br />{t("Reporting period: two months")}</p>
       </header>
+
+      {location && (
+        <Section title={t("Assessment details")}>
+          <Table text rows={[[t("Location"), [location.city, location.district, location.state].filter(Boolean).join(", ")]]} />
+        </Section>
+      )}
 
       <Section title={t("Result")}>
         {hasBalance ? (
@@ -147,7 +151,8 @@ export default function Report({ result, values, autoFilled, plans, name = "" })
 
       {rec && (
         <Section title={t("Your path to Net Zero")}>
-          <p className="mb-2 text-[9pt] text-muted">{t("These are alternatives. Each one on its own covers the remaining debit.")} ({t(rec.status)})</p>
+          <p className="mb-2 text-[9pt] text-muted">{t("These are alternatives. Each one on its own covers the remaining debit.")}</p>
+          {strategy && <p className="mb-2 font-bold text-primary">{t("Selected strategy")}: {t(STRATEGY_LABELS[strategy])}</p>}
           <h3 className="mb-1 font-heading text-[11pt] font-bold text-forest">{t("Trees Only")}</h3>
           <Table rows={treeRows(rec.treesOnly)} />
           <h3 className="mt-3 mb-1 font-heading text-[11pt] font-bold text-forest">{t("Solar Only")}</h3>
@@ -168,7 +173,6 @@ export default function Report({ result, values, autoFilled, plans, name = "" })
           {limitations(t).map((line) => <li key={line}>{line}</li>)}
         </ul>
       </Section>
-    </div>,
-    document.body,
+    </div>
   );
 }

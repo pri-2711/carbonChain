@@ -1,14 +1,15 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useT } from "@/components/i18n/LanguageProvider";
-import Report from "@/components/report/Report";
 import Icon from "@/components/Icon";
 import Methodology from "./Methodology";
 import NetHero from "./NetHero";
 import Recommendations from "./Recommendations";
 import { Breakdown, Totals } from "./Totals";
 import { FIELDS } from "@/lib/entries";
+import { saveExtras, saveReport } from "@/lib/report-store";
 
 const PANEL = "rounded-3xl bg-surface p-6 shadow-soft sm:p-8";
 const OUTLINE = "min-h-12 cursor-pointer rounded-full border-[1.5px] border-[#C5D6CB] bg-surface px-7 text-[15px] font-semibold text-forest";
@@ -45,10 +46,21 @@ export function ErrorPanel({ message, onRetry, onEdit }) {
   );
 }
 
-export default function Results({ result, values, autoFilled, onEdit, onRestart, name = "" }) {
+export default function Results({ result, values, autoFilled, onEdit, onRestart, name = "", extras = {} }) {
   const t = useT();
   const { status, invalidFields, blankFieldsCountedAsZero: blank } = result;
+  const router = useRouter();
   const [plans, setPlans] = useState({}); // species plans the user built, for the report
+  const [choice, setChoice] = useState(extras.choice ?? null); // the strategy button pressed
+  const [chosen, setChosen] = useState(extras.chosen ?? {}); // tree species ticked, per strategy
+  const keepChosen = useCallback((strategy, ids) => setChosen((old) => (JSON.stringify(old[strategy] ?? []) === JSON.stringify(ids) ? old : { ...old, [strategy]: ids })), []);
+  useEffect(() => saveExtras({ choice, chosen }), [choice, chosen]); // so Back to Results from the preview shows the same choices
+
+  // Save as PDF opens the preview page; nothing is printed or downloaded yet.
+  const preview = () => {
+    saveReport({ kind: "household", result, values, autoFilled: [...autoFilled], plans, strategy: choice, name });
+    router.push("/report");
+  };
   const keepPlan = useCallback((strategy, plan) => setPlans((old) => (old[strategy] === plan ? old : { ...old, [strategy]: plan })), []);
   return (
     <div className="fade flex flex-col gap-5">
@@ -86,20 +98,19 @@ export default function Results({ result, values, autoFilled, onEdit, onRestart,
           {blank.length > 0 && <p className="text-[13px] text-muted">{t("Blank fields counted as 0: {n}", { n: blank.length })}</p>}
           <Totals result={result} />
           <Breakdown sources={result.sources} />
-          {status !== "zero-reported" && <Recommendations result={result} onPlan={keepPlan} />}
+          {status !== "zero-reported" && <Recommendations result={result} onPlan={keepPlan} choice={choice} onChoice={setChoice} chosen={chosen} onChosen={keepChosen} />}
         </>
       )}
 
       <Methodology result={result} />
-      <p className="text-[13px] text-muted">{t("Save as PDF opens your print window. Choose “Save as PDF” as the printer.")}</p>
+      <p className="text-[13px] text-muted">{t("Save as PDF opens a preview where you can name the file before downloading.")}</p>
 
       <div className="flex flex-wrap justify-between gap-3">
         <button type="button" onClick={onEdit} className={OUTLINE}>{t("Edit my entries")}</button>
-        <button type="button" onClick={() => window.print()} className={OUTLINE}>{t("Save as PDF")}</button>
+        <button type="button" data-save-pdf onClick={preview} className={OUTLINE}>{t("Save as PDF")}</button>
         <button type="button" onClick={onRestart} className={SOLID}>{t("Start a new calculation")}</button>
       </div>
 
-      <Report result={result} values={values} autoFilled={autoFilled} plans={plans} name={name} />
     </div>
   );
 }

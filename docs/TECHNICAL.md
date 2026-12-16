@@ -46,7 +46,7 @@ Carbon Chain estimates one household's carbon balance over two months:
 | Feature | Status |
 |---|---|
 | Footprint calculation | Complete |
-| Three recommendation strategies | Complete; labelled "Estimate pending methodology approval" |
+| Three recommendation strategies | Complete; shown as three green buttons. The API still returns a `status` text, which no screen displays |
 | Tree species plantation plans (inside Strategies 2 and 3) | Complete for **6 species**. Rates are the project team's supplied values; see [8.5](#85-species-dataset-and-research) |
 | Prosopis juliflora and Samanea saman | **Excluded**: no rate was supplied and none could be established |
 | Oxygen production | **Not implemented** |
@@ -54,12 +54,12 @@ Carbon Chain estimates one household's carbon balance over two months:
 | Guided journey: Home → choose assessment → calculator or workbook → results → report | Built. See [section 19](#19-guided-journey-and-community-assessment) |
 | Village or city assessment from an uploaded Excel workbook (template, validation, preview, totals, report) | Built; tested with made-up households only |
 | Accounts, sign-in, saved records, Sarpanch and city dashboards, CSV import, WhatsApp and email sharing | **Removed** in the revised workflow. `db/community.sql` is no longer used; see [19.2](#192-what-was-removed) |
-| Plantation discovery | `/plantation`: a small OpenStreetMap map and cards of nearby nurseries, plantation organisations and forest offices. Data from Google Places if `GOOGLE_PLACES_API_KEY` is set, otherwise OpenStreetMap. **Not verified live**: the public OpenStreetMap servers were down when it was built, so it was tested with a stubbed provider. See [19.12](#1912-organisations) |
+| Plantation discovery | `/plantation`: a small OpenStreetMap map and cards of nearby nurseries, garden centres, forest offices and plantation-related organisations. **OpenStreetMap only, no key.** Verified live on 16 December 2026 (Gurugram 28 places, Vadodara 1, Surat 0 mapped). See [19.12](#1912-organisations) and [19.16](#1916-openstreetmap-only-discovery-and-live-test-results) |
 | Fuel prices for the money-spent estimate | Per-city reference prices dated 15 December 2026 (Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar) from an aggregator website, **not a live feed and not an official price page**. See [19.5](#195-fuel-prices-and-the-vehicle-cards) |
 | Electricity from money spent | Slab energy charges for the state DISCOMs as supplied in the brief. **Not checked against the GERC order** (the GERC site could not be opened). Fixed charge, electricity duty and fuel adjustment are not included. See [19.14](#1914-electricity-estimate-from-money-spent) |
 | Deployed server | **None.** The backend currently runs on a developer's machine |
 | English, Gujarati and Hindi interface | Complete; translations need review by a native speaker. See [section 16](#16-localisation) |
-| PDF export of the household report | Complete in the web app, through the browser's print window. See [section 17](#17-pdf-export) |
+| PDF export (household, village, city) | Complete: Save as PDF opens a preview, the user names the file, Download PDF saves it. See [section 17](#17-pdf-export) |
 | Electricity bill upload and OCR | Complete; tested with synthetic bills only, **not yet with real bills**. See [section 18](#18-input-features) |
 | Fuel quantity estimated from money spent | Complete. See [18.3](#183-fuel-estimate-from-money-spent) |
 | Default panel capacity | 350 Wp, configurable. See [18.2](#182-defaults-and-configuration) |
@@ -243,7 +243,7 @@ The species dataset is the file [`data/tree-species.json`](../data/tree-species.
 
 ## 5. Complete API reference
 
-There are eight endpoints and none needs sign-in: `/api/calculate` (optional `tariff`, [19.14](#1914-electricity-estimate-from-money-spent)), `/api/species`, `/api/bill`, `/api/community` (with `/api/community/template`), `/api/fuel-prices` ([19.5](#195-fuel-prices-and-the-vehicle-cards)), `/api/places` ([19.12](#1912-organisations)) and the read-only `/api/organisations`. They send no CORS headers. `/api/bill` takes a file ([18.1](#181-post-apibill)); `/api/community` takes a workbook ([19.7](#197-api-reference)).
+There are ten endpoints and none needs sign-in: `/api/calculate` (optional `tariff`, [19.14](#1914-electricity-estimate-from-money-spent)), `/api/species`, `/api/bill`, `/api/community` (with `/api/community/template`), `/api/fuel-prices` ([19.5](#195-fuel-prices-and-the-vehicle-cards)), `/api/places` ([19.16](#1916-openstreetmap-only-discovery-and-live-test-results)) the read-only `/api/organisations`, and `/api/location` with `/api/location/suggest` ([19.15](#1915-location-state-district-and-settlement)). They send no CORS headers. `/api/bill` takes a file ([18.1](#181-post-apibill)); `/api/community` takes a workbook ([19.7](#197-api-reference)).
 
 | Endpoint | Purpose | Uses Supabase |
 |---|---|---|
@@ -1834,25 +1834,26 @@ A mobile app should likewise keep one saved language setting and apply it to scr
 
 ### 17.1 How it works
 
-**Save as PDF** on the results page calls the browser's print function; the user chooses "Save as PDF" as the printer. No library, no server method and **no API endpoint** is involved.
+**Save as PDF** (household, village and city results) opens a **preview page**, `/report`. Nothing is printed or downloaded at that point. The page shows the actual report, a file-name box and two buttons: **Back to Results** and **Download PDF**. No server and no API endpoint is involved; the PDF is built in the browser.
 
 ```mermaid
 flowchart LR
-  A["Result from POST /api/calculate"] --> R["components/report/Report.js"]
-  V["Typed entries and auto-filled field names"] --> R
-  P["Species plans from POST /api/species"] --> R
-  R --> PR["#print-report, attached to body"]
-  PR -->|window.print| PDF["PDF made by the browser"]
+  A["Results page"] -->|Save as PDF| S["sessionStorage: carbon-chain-report"]
+  S --> P["/report preview<br/>Report.js or CommunityReport.js"]
+  P -->|rename| F["lib/filename.js"]
+  P -->|Download PDF| G["lib/pdf-export.js"]
+  G --> PDF["A4 PDF with the chosen file name"]
+  P -->|Back to Results| B["calculator or community page<br/>restored from sessionStorage, no recalculation"]
 ```
 
-- `Report` is rendered into `<body>` and hidden on screen. Print styles in `app/globals.css` show only the report, on A4 with 14 mm margins.
-- This approach was chosen because the browser shapes Gujarati and Hindi correctly.
+- `Report` (household) and `CommunityReport` (village or city) render the report as an ordinary element, `#report-sheet`, 794 px wide (A4 at 96 dpi). The preview shows that element and the PDF is a capture of that same element (`html2canvas-pro`, then `jsPDF`, split into A4 pages that avoid cutting a table row or paragraph, `lib/pdf-pages.js`). So the preview and the PDF match, and Gujarati and Hindi are drawn by the browser exactly as on screen. The old print styles and `window.print()` were removed.
+- **File name.** The box starts as `Carbon_Chain_<name>_Report.pdf` (`Carbon_Chain_<place>_Village_Report.pdf` or `..._City_Report.pdf`). `cleanFilename` removes characters not allowed in file names (`< > : " / \ | ? *` and control characters), turns spaces into underscores, drops a typed `.pdf` and adds it again, trims dots, avoids names Windows reserves (CON, NUL and similar), limits the length and keeps Gujarati and Hindi letters. An empty result is refused with a message and nothing is downloaded. The file name never changes the report's title.
+- **Keeping the result.** The household result and the choices made on the page (strategy button, ticked species) are kept in `sessionStorage` (`carbon-chain-results`, with `extras`). A village or city result is kept in `carbon-chain-community-results` **without household rows and without values from rejected rows**; the restored page says the household table is not kept. The report payload (`carbon-chain-report`) holds totals only. These stay in the browser tab, are never sent anywhere and vanish when the tab is closed.
+- Libraries: `html2canvas-pro` 2.6.6 and `jspdf` 4.2.1, loaded only when Download PDF is pressed. `npm audit` reports no vulnerabilities.
 
 ### 17.2 Report contents
 
-Date and period; net result and progress; every field with what was entered (or "counted as 0"); emissions by category with quantity and factor; solar capacity and offsets; all strategies available to the household; any species plans the user built; method, factors and limitations. The language is the one selected on screen.
-
-Household reports come from the results page ("[Name]'s Carbon Footprint Report", or "Household Carbon Footprint Report" without a name). The village or city report is printed from the community results page (`components/assess/CommunityReport.js`).
+Carbon Chain heading, the report title (with the person's name when given), date and reporting period (two months; the village or city period is the one chosen), location (household: place, district, state from the assessment profile; village or city: name, district, state), gross emissions, breakdown by category, solar offset, tree sequestration, net debit and progress towards Net Zero, every field with what was entered (household), the strategies available and, when one was chosen on the results page, "Selected strategy: ...", any species plans the user built, and method and limitations. The language is the one selected on screen.
 
 ### 17.3 For the mobile app
 
@@ -1860,8 +1861,10 @@ The web report cannot be called from outside the browser. A mobile app must buil
 
 ### 17.4 Limitations
 
-- The user has to pick "Save as PDF" in the print window; the file name and page headers or footers depend on the browser.
-- No file is produced by the app itself; WhatsApp and email sharing were removed with the account workflow.
+- The PDF is made of page pictures, so its text cannot be selected or searched, and the files are larger (about 0.6 to 0.9 MB for two or three pages).
+- The file is saved by the browser's normal download, in the folder and with whatever "ask where to save" setting the browser has. If creating the file fails the page says "The PDF could not be created".
+- The preview needs the report kept in this tab; opening `/report` directly shows "There is no report to preview".
+- WhatsApp and email sharing were removed with the account workflow.
 
 ---
 
@@ -2058,7 +2061,7 @@ flowchart LR
 
 There is **no navigation bar**. Every page after the home page has a "Back to Home" link (except the bottom of the results and report pages, where it was removed; the page header and the Edit / Save as PDF / Start again buttons remain) that does not depend on the browser's Back button. The language selector is rendered once in `app/layout.js`, `position: fixed`, outside every page, so it stays in the same place while the page scrolls and is hidden when printing. Pages leave 4 rem at the top for it, so it overlaps no heading or field (checked at 375 px wide). The chosen language is kept in `localStorage` and applied on every page, on reload and on browser back and forward.
 
-**Name and location.** Entered on `/assess`, kept in `sessionStorage` for the browser tab only (`lib/profile.js`). The name titles the report and is never sent to the server. The city and district are sent only to `/api/fuel-prices` and `/api/places` to look up prices and nearby places; no street address is asked for. City and district are required before the calculator opens (the district is chosen from a list of Gujarat districts). For a village or city assessment the district is required and validated on the server (`canonicalDistrict`), and the place name is used as the plantation search location. No name gives "Household Carbon Footprint Report". The location is not printed on the household report.
+**Name and location.** Entered on `/assess` and kept in `sessionStorage` for the browser tab only (`lib/profile.js`: name, state, district, place, and the resolved `settlement`). The name titles the report and is never sent to the server. State, district and place are required before the calculator opens; the state and district are dropdowns ([19.15](#1915-location-state-district-and-settlement)). The place is sent only to `/api/location`, `/api/location/suggest`, `/api/fuel-prices` and `/api/places`. No street address is asked for. A village or city assessment asks for the same State, District and place name, validated on the server. The location is not printed on the household report; the village or city report prints it. No name gives "Household Carbon Footprint Report".
 
 ### 19.2 What was removed
 
@@ -2273,26 +2276,15 @@ Species selection is not offered for communities.
 
 ### 19.12 Organisations
 
-**Page.** `/plantation`, "Find Plantation Organisations & Nurseries Near You". It shows the assessment city and district (asking for them if missing), a small map (not full screen) and compact cards. A "Back to Results" button returns to the finished result without calculating again: when a result is produced, `Calculator.js` keeps the typed values and the server's result in `sessionStorage` (`carbon-chain-results`), and `/calculator?results=1` restores them. Results from the village or city flow are not kept, so that page opens the plantation page in a new tab instead. Starting a new calculation clears the kept result.
+**Page.** `/plantation`, "Find Plantation Organisations & Nurseries Near You". It shows the assessment city and district (asking for them if missing), a small map (not full screen) and compact cards. A "Back to Results" button returns to the finished result without calculating again: when a result is produced, `Calculator.js` keeps the typed values and the server's result in `sessionStorage` (`carbon-chain-results`), and `/calculator?results=1` restores them. A village or city result is kept in the tab too, without household rows, for its own Back to Results ([section 17](#17-pdf-export)); that page still opens the plantation page in a new tab. Starting a new calculation clears the kept result.
 
 **Map.** Leaflet with OpenStreetMap tiles, loaded only in the browser. Pins are plain coloured circles. Clicking a pin highlights its card and scrolls to it; clicking a card highlights its pin and moves the map to it. The map is centred on the city and shows a pin only for a place the provider returned.
 
-**Data (`lib/server/places.js`, `GET /api/places?city=&district=`).** The city is located with OpenStreetMap's Nominatim and must be found in Gujarat. Then, within 25 km:
-
-| Provider | When | What is searched |
-|---|---|---|
-| Google Places API (New), Text Search | `GOOGLE_PLACES_API_KEY` is set on the server | plant nursery, tree nursery, plantation NGO tree planting, social forestry office |
-| OpenStreetMap (Overpass) | no key, or the Google request failed | `shop=garden_centre`, `landuse=plant_nursery`, `office=forestry`, and `office=ngo` whose name mentions trees, plants, forests or the environment |
-
-Only provider results are shown, with only the fields the provider returned: name, category, address, phone, website, distance (computed from the coordinates), and for Google rating and its maps link. Nothing is filled in. Results are sorted by distance, de-duplicated and cached in memory for six hours. "Get Directions" opens a Google Maps directions link built from the coordinates (no key). The three organisations in `data/plantation-organisations.json` (checked on their own websites on 15 December 2026) appear separately as "National organisations" and are labelled as not a verified local presence; they have no pins because no coordinates were supplied.
-
-**Configuration.** `GOOGLE_PLACES_API_KEY` is read only on the server; it has no `NEXT_PUBLIC_` prefix and never reaches the browser (a test checks the page does not contain it). Enable "Places API (New)" and restrict the key to the server's IP addresses. No browser Maps key is used, because the map is Leaflet and OpenStreetMap. Nominatim and the public Overpass servers are shared services with usage limits; for a busy deployment use a Google key or run your own Overpass server.
-
-**Not verified.** The public Overpass servers were not responding when this was built, so the live OpenStreetMap results and the Google path have not been seen; both are covered by tests with a stubbed provider. If the provider is down the page says the map service is not responding, and the national organisations are still shown. No ranking by "evidence of Gujarat activity" is done beyond the 25 km search around a Gujarat city.
+**Data.** OpenStreetMap only; see [19.16](#1916-openstreetmap-only-discovery-and-live-test-results) for the architecture, tags, endpoints, fallback, caching and live results. The three organisations in `data/plantation-organisations.json` (checked on their own websites on 15 December 2026) appear separately as "National organisations" and are labelled as not a verified local presence; they have no pins because no coordinates were supplied. Nothing is fabricated: a place appears only if OpenStreetMap returned it with a name and coordinates.
 
 ### 19.13 Limitations
 
-- The community report is produced by the browser's print window (Save as PDF), not as a file the server generates.
+- The community report PDF is generated in the browser from the preview page ([section 17](#17-pdf-export)), not by the server.
 - Community results are not saved. Reopening the page starts again.
 - Workbook checks have been tried only on made-up workbooks, not on real village data.
 - Cells with Excel formulas are read as their last saved values.
@@ -2313,7 +2305,7 @@ The step is titled **Electricity Bill** (it was "Grid Electricity"; stored field
 
 Example: ₹1,900 for two months is ₹950 a month, which is exactly 250 units a month on the urban slabs, so 500 kWh.
 
-**Which tariff (`lib/location.js`).** The district gives the DISCOM (UGVCL north, MGVCL central, DGVCL south, PGVCL west, following GUVNL's regional description) and the "Your home is in" choice gives the category: a Gram Panchayat village is RGP Rural, otherwise RGP. A city served by Torrent Power (Ahmedabad, Gandhinagar, Surat in the file) is **refused** for the city choice, because no Torrent Power tariff is held; the user is told automatic estimation is not available and enters the units. An unknown district or a missing choice is refused too. The DISCOM is never assumed.
+**Which tariff (`lib/location.js`).** The category comes from the resolved settlement ([19.15](#1915-location-state-district-and-settlement)); there is no "Your home is in" question any more. The district gives the DISCOM (UGVCL north, MGVCL central, DGVCL south, PGVCL west, following GUVNL's regional description) and the settlement gives the category: a village is RGP Rural, a city or town RGP. A city served by Torrent Power (Ahmedabad, Gandhinagar, Surat in the file) is **refused** for the city choice, because no Torrent Power tariff is held; the user is told automatic estimation is not available and enters the units. An unknown district or a missing choice is refused too. The DISCOM is never assumed.
 
 **What is not included.** `data/gujarat-electricity-tariff.json` holds `null` for the fixed charge, electricity duty and fuel adjustment, because no values were available. They are not guessed. They are named in `notAccounted` in the estimate, and the estimate is flagged `approximate`. A bill that includes them means the true units are lower than estimated.
 
@@ -2321,3 +2313,74 @@ Example: ₹1,900 for two months is ₹950 a month, which is exactly 250 units a
 
 **API.** `POST /api/calculate` accepts an optional `tariff` (`rgp-urban` or `rgp-rural`; anything else is a 400). With `values.kwhSpend` and no `kwh`, the electricity row is estimated (`sources[].estimated: true`, `estimate.approximate: true`). Without `tariff`, nothing is estimated: the row is 0 and electricity is listed in `incompleteEstimates`. Tests: `tests/tariff-fuel-places.test.mjs` and the API tests.
 
+### 19.15 Location: state, district and settlement
+
+**Data.** `data/india-geography.json` is the only list of states and districts, read through `lib/geography.js`. It holds all 28 states and 8 union territories (36) with **792 districts**, taken on 16 December 2026 from the Government of India's Local Government Directory (LGD) web service (lgdirectory.gov.in, the `stateList` and `districtList` calls) and cross-checked against the Wikipedia lists of districts. Each state has `kind`, `lgdCode`, `districts`, optional `aliases` (alternate spellings per district) and an optional `note`. LGD names were tidied (brackets removed). Counts include Gujarat 34 (kept exactly as before), Haryana 23, Uttar Pradesh 75, Maharashtra 36, Tamil Nadu 38 and Kerala 14. **Haryana** has the 22 districts of the state's district page (haryana.gov.in/districts, last updated 19 May 2020) plus **Hansi**, which LGD lists as a 23rd district; the file's note says so. **Delhi** uses LGD's 13 names (for example Central North and Old Delhi), which differ from the 11 revenue districts older lists give. **Puducherry**: LGD lists Karaikal and Puducherry; Mahé and Yanam (parts of the union territory, from the Census) were added and noted. Nagaland (17 against 16 elsewhere) and West Bengal follow LGD. A state whose list were missing or empty would show "Districts for this state are not available yet." and could not proceed; none is missing now. **Location support is not tariff support:** only Gujarat has an electricity tariff (`tariffFor` refuses every other state), and fuel prices exist for five Gujarat cities. The dropdowns, validation, the village and city form, the plantation search form and the DISCOM mapping all read it; no component has its own list. The DISCOM of each Gujarat district stays in the tariff file, and a test checks that its districts are exactly the geography file's. Each Gujarat name was looked up in OpenStreetMap on 16 December 2026 and found inside Gujarat (some under other spellings, kept as `aliases`, such as Baroda, Kachchh, Dohad, Panch Mahals, The Dangs, Chhota Udaipur and Dwarka). No free district API was used; the list is a checked file, so it does not depend on a service being up.
+
+**Form.** `components/assess/LocationFields.js` is shared by the household form, the village or city form and the plantation page. State is a dropdown; District is disabled until a state is chosen and lists only that state's districts; changing the state clears the district. A state whose district list is missing shows "Districts for this state are not available yet." and cannot proceed. The place is a text box with suggestions after three letters (`GET /api/location/suggest`, Photon from OpenStreetMap, limited to the chosen state, hints only).
+
+**Matching names.** `fold()` compares names without case, spaces, hyphens, accents or doubled vowels (so "Gir-Somnath", " baroda " and "Ahmadabad" match), plus the listed alternate spellings.
+
+**Settlement type (`lib/server/settlement.js`, `GET /api/location`).**
+1. The place has the district's name (or an alternate spelling): **urban**, `basis: "district"`. No lookup.
+2. Otherwise Nominatim (OpenStreetMap) is asked for "place, district, state". Only a result whose district is the chosen one counts (a "Karjan" village in Surat is not the town in Vadodara). City, town and parts of a city are urban; village and hamlet are rural. `basis: "geocoder"`.
+3. If Nominatim does not answer, or finds nothing in that district, the first rule decides: not the district's name means **rural**, `basis: "assumed"`. Assumed answers are not cached, so a retry can improve them. When an assumed result is used for electricity, the estimate box says the place is treated as a village and suggests entering the units instead.
+
+The household form waits for this (10 second limit) and falls back to rule 3 locally if the call fails. Known weak spot: a locality inside a city that is not found (for example a neighbourhood name) is treated as a village.
+
+**Reaching the services.** The saved profile `{ state, district, city, settlement }` is read by the calculator. `tariffFor(profile)` gives the DISCOM and category (`rgp-urban` or `rgp-rural`); Torrent Power cities and states other than Gujarat are refused. The fuel-price lookup uses the place name. The plantation page searches around the place within the chosen state and district. The tariff values and the estimate method are unchanged.
+
+**Checked.** Unit tests (`tests/tariff-fuel-places.test.mjs`) cover state and district rules, name matching, the resolver with a stubbed geocoder, suggestions and tariff mapping; the API tests and browser journey cover the dropdown behaviour and the rural tariff path. The live Nominatim and Photon calls were also tried by hand (Karjan in Vadodara resolved as a town, Kamrej in Surat as a village). The browser journey stubs `/api/location` for the rural cases so it does not depend on those services.
+
+**Limitations.** Districts are as LGD lists them on 16 December 2026; districts are created and renamed from time to time, so the file must be refreshed with the same LGD calls to follow. Only Gujarat has an electricity tariff. Nominatim and Photon are shared public services with usage limits. OpenStreetMap's village or town label may differ from the legal Gram Panchayat or municipality status that decides the tariff.
+
+### 19.16 OpenStreetMap-only discovery and live test results
+
+**Why.** Google Places needs a billing account, so it was removed completely: no Google code, key, setting or instruction remains (a unit test checks the source). Discovery now uses OpenStreetMap services that need no key.
+
+**Flow (`lib/server/places.js`, `GET /api/places?city=&district=&state=`).**
+1. **Geocoding.** Nominatim (`nominatim.openstreetmap.org/search`, `countrycodes=in`) is asked for "place, district, state, India", then "place, state, India". The result must lie in the chosen state, or the API answers 404 `not_found`. If Nominatim fails the answer is 502 `geocoder_unavailable`.
+2. **Overpass.** One query around the coordinates (25 km; if nothing is found, once more at 50 km) for `shop=garden_centre|garden|nursery`, `landuse=plant_nursery|nursery`, `office=forestry`, `government=forestry`, `office=government` whose name contains "forest" or "van vibhag", and `office=ngo|foundation|association|research` kept only when the name is about trees, plants, forests, plantation, nature, environment or ecology. `amenity=nursery` is **not** used: it normally means a children's nursery. `landuse=nursery` is not a documented value but is mapped (Gurugram has examples), so it is included.
+3. **Result cleaning.** Only elements with a name, one of those categories and coordinates are kept; those outside the radius are dropped; the same name at nearly the same place (a node and a building, or a double entry) counts once; sorted by distance, at most 40. Only returned fields are shown (name, category, address from `addr:*` tags, phone, website, distance computed from the coordinates, link to the OpenStreetMap object). No ratings or other details are made up. "View Details" opens the place's website, or its OpenStreetMap page; "Get Directions" opens openstreetmap.org directions.
+
+**Endpoints (configurable).** `OVERPASS_ENDPOINTS` (comma separated, https only) replaces the default list, tried in this order:
+1. `https://overpass-api.de/api/interpreter`, the main public server
+2. `https://overpass.openstreetmap.fr/api/interpreter`, worldwide data, working on 16 December 2026
+3. `https://overpass.kumi.systems/api/interpreter`
+4. `https://overpass.private.coffee/api/interpreter`
+
+Tested and **not** used: `https://api.overpass.ch/api/interpreter` answers 404 (overpass.ch is a commercial service, not a public Overpass endpoint) and `https://overpass.osm.ch/api/interpreter` holds Switzerland only (zero elements for India).
+
+**Fallback, retries, limits.** Servers are asked one at a time, never together. A server that times out (request limit 18 s), answers 429 (its `Retry-After` is honoured, otherwise 60 s), answers any other error status, or answers HTTP 200 with an HTML error page or a truncated reply is set aside for 60 seconds and the next is asked; if all fail, one more round runs after 2 seconds. When all are unavailable the API answers 502 `places_unavailable` with the list of attempts (host, status or error, milliseconds; no secrets exist to leak) and the page shows "The map service is not responding" with a **Retry** button; the national organisations stay visible. Successful searches are cached in memory for six hours, failures are never cached, and identical searches at the same moment share one request. An empty list is not an error: the page explains that OpenStreetMap does not map every nursery and keeps the national organisations. If map tiles fail to load, a note says the places are still listed.
+
+**Cause of the earlier failure (diagnosed 16 December 2026).** Every configured Overpass server was failing at once: `overpass-api.de` answered HTTP 502 "server is currently at capacity", and `overpass.kumi.systems` and `overpass.private.coffee` answered HTTP 200 with an HTML page "runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base" (their database was broken); the old code treated that as a failure and the earlier list had no other server. The geocoder and the map tiles (HTTP 200) were fine. `overpass.openstreetmap.fr` answered correctly and is now the first fallback. During the final test `overpass-api.de` also timed out once (18 s) and answered 502 twice; the fallback worked each time.
+
+**Live results, 16 December 2026** (real services, `lib/server/places.js` called directly, then the same pages in a headless browser against the production build):
+
+| Place | Geocoding (Nominatim, HTTP 200) | Overpass used | Time | Places | Pins in the browser |
+|---|---|---|---|---|---|
+| Surat, Gujarat | 21.2094892, 72.8317058 | `overpass-api.de` timed out after 18 s, then `overpass.openstreetmap.fr` (HTTP 200, 0.6-1.0 s); 25 km and 50 km both empty | about 20 s (about 4 s when the first server answers quickly) | **0** | 0, empty-results message shown |
+| Vadodara, Gujarat | 22.2973142, 73.1942567 | `overpass-api.de` 502, then `overpass.openstreetmap.fr` HTTP 200 (0.9 s); 25 km empty, 50 km one | 4.2 s | **1**: VNC, Vidyanagar Nature Club / Voluntary Nature Conservancy, 22.5473781, 72.9286242 (39 km) | 1 |
+| Gurugram, Haryana | 28.4646148, 77.0299194 | `overpass-api.de` 502, then `overpass.openstreetmap.fr` HTTP 200 (1.4 s) | 4.0 s | **28**, including District Forest Depart, Gurgaon (28.451663, 77.0297723), Pooja Nursery, Sunrise Nursery, Ganga Nursery, Ruby Green Nursery, Bhagwan Das Nursery and World Agroforestry Center | 28 pins, 28 cards |
+
+What this means: the pipeline works end to end and the fallback works, but **OpenStreetMap coverage is uneven**. Surat and Vadodara have almost no nurseries mapped, so the page mostly shows the empty-results explanation there. The Gurugram radius also reaches into Delhi, so some of its places are in Delhi, within 25 km. These counts are a snapshot; public servers change.
+
+**Not claimed.** Not every nursery or NGO is in OpenStreetMap. Public Overpass servers have no uptime guarantee and apply fair-use limits; for a busy deployment, run your own Overpass server and put it first in `OVERPASS_ENDPOINTS`. Tests: `tests/places.test.mjs` (stubbed network: success, timeout, 429, 502/504, HTML error, all down, empty, widening, duplicates, radius filter, caching, sequential calls, endpoint override, no Google), the API tests and the browser journey (map, pins, cards, selection; the browser journey stubs the places response so it does not depend on public servers).
+
+### 19.17 Plant trees with an organisation
+
+**What it is.** An additive feature at `/plant-trees` (organisations and "My Plantation Drives"), `/plant-trees/organisation?id=` (profile) and `/plant-trees/drive?id=` or `?new=1` (plan, view, change). Entry points: a card on the Home page, and a "Plant with an organisation" button under **Trees Only** and under the tree half of **Solar + Trees** on the results page. The buttons pass the strategy's own tree count (`recommendations.treesOnly.count` and `recommendations.combined.trees.count`, as the server returned them) in the URL; the page shows it with a note that new saplings count only after they have grown and are entered in the Tree count step. The existing plantation discovery page (OpenStreetMap map, [19.12](#1912-organisations)) was not changed.
+
+**Organisation data.** `data/plant-with-organisations.json` holds five organisations in three groups. Each tag (Saplings, Plants for you, Plantation drives, Online tracking) has a written basis (`tagBasis`) and the filters use only those tags; a unit test checks every tag has a basis and that no basis exists without a tag. Each profile lists its sources with the date checked, and an "unverified" list that the page shows under "Not confirmed". Gujarat Forest Department, Grow-Trees and SankalpTaru come from the earlier organisation data (checked 15 December 2026). **Sadbhavna Vrudhashram** and **Ek Ped Maa Ke Naam** were not in the project, so they were researched on 16 December 2026: Sadbhavna from a PTI report (Tribune India) and its Give.do profile (website `sadbhavnadham.org`, address at Mota Rampar), with **no public phone or email confirmed, so none is shown**; Ek Ped Maa Ke Naam from search-result summaries and the Eco Clubs portal, because the PIB and USOF pages returned HTTP 403 and could not be read. SankalpTaru's tracking text comes from its FAQ page (16 December 2026). Grow-Trees' website only says "Track the impact through Dashboard and Satellite-Based Monitoring", so its tracking text quotes that and says individual tracking was not confirmed. No WhatsApp number is recorded for any organisation, so no WhatsApp contact button is shown; WhatsApp appears only as a way to share a message (`wa.me/?text=`).
+
+**Hand-off to the user's own apps.** Call: `tel:`. Email: `mailto:` with the organisation's public address (or none, when none is recorded) and the message as the body. Map: `geo:0,0?q=<address>` (opens the phone's maps app) plus an OpenStreetMap search link; no coordinates are invented. Share…: `navigator.share` where the browser has it. Copy and WhatsApp share are also offered. Carbon Chain sends nothing; every message is an editable text box and the user sends it from their own app.
+
+**Drives and local storage.** `lib/drives.js` holds the pure logic (validation, percentages, status, messages) and storage. Drives are an array in `localStorage` under `carbon-chain-plantation-drives`: name, date (YYYY-MM-DD), place, saplings, one of seven species, organisation id or `own`, notes, planted flag, planted count and date, and survival checks (alive, date). Nothing else is stored: no household name, emissions or results. Reading and writing are wrapped so that blocked, full, missing or damaged storage never crashes the page: unreadable items are skipped with a notice, and a failed save says drives will be lost when the page is left. No drive data goes to an API, Supabase or analytics (a unit test scans the feature's files for network calls, and the browser test checks that no POST or `/api` request is made while using it). Marking "Back to planned" keeps the planting record and survival checks; they reappear when the drive is marked planted again. Deleting a drive or a survival check asks for confirmation first.
+
+**Rules.** At least one of name, date, place or number of saplings is required. A planted count above the plan shows a warning first. Alive cannot exceed the number planted, and a check cannot be before the planting date. Percentage alive = alive ÷ planted, shown only when planted is above zero.
+
+**Separation from carbon results.** Drives never feed the calculator, results or reports: the feature does not import any calculation code, and the calculation files do not mention drives. The browser test saves 5,000 planted saplings and checks that gross, net, sequestration and the tree requirement from `/api/calculate` are identical. The reminder "Newly planted saplings are not included in your carbon results..." is shown in the drives area.
+
+**Tests.** `tests/drives.test.mjs` (16 tests) and `tests/browser-plant-trees.mjs` (80 checks, run like the journey against a production server).
+
+**Limitations.** Organisation facts are as found on the dates above and must be confirmed by the user with the organisation. Gujarati and Hindi texts have not been reviewed by a native speaker. The date picker is the browser's own calendar. Drives exist only in one browser on one device.

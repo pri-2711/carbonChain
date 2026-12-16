@@ -1,0 +1,1357 @@
+{
+  "note": "States and union territories of India with their districts. Source: Local Government Directory (LGD, Government of India, lgdirectory.gov.in), retrieved 2026-12-16, cross-checked against the Wikipedia list of districts of India. Names are LGD's, cleaned of brackets, with common alternate spellings in 'aliases'. Gujarat's list is kept as it was (each name was also found in OpenStreetMap). Having districts here only means location selection works: the electricity tariff is held for Gujarat alone.",
+  "source": {
+    "name": "Local Government Directory",
+    "url": "https://lgdirectory.gov.in",
+    "retrieved": "2026-12-16"
+  },
+  "states": [
+    {
+      "name": "Andaman and Nicobar Islands",
+      "kind": "ut",
+      "lgdCode": 35,
+      "districts": [
+        "Nicobars",
+        "North and Middle Andaman",
+        "South Andamans"
+      ],
+      "aliases": {
+        "South Andamans": [
+          "South Andaman"
+        ],
+        "Nicobars": [
+          "Nicobar"
+        ]
+      }
+    },
+    {
+      "name": "Andhra Pradesh",
+      "kind": "state",
+      "lgdCode": 28,
+      "districts": [
+        "Alluri Sitharama Raju",
+        "Anakapalli",
+        "Ananthapuramu",
+        "Annamayya",
+        "Bapatla",
+        "Chittoor",
+        "Dr. B.R. Ambedkar Konaseema",
+        "East Godavari",
+        "Eluru",
+        "Guntur",
+        "Kakinada",
+        "Krishna",
+        "Kurnool",
+        "Markapuram",
+        "Nandyal",
+        "Ntr",
+        "Palnadu",
+        "Parvathipuram Manyam",
+        "Polavaram",
+        "Prakasam",
+        "Sri Potti Sriramulu Nellore",
+        "Sri Sathya Sai",
+        "Srikakulam",
+        "Tirupati",
+        "Visakhapatnam",
+        "Vizianagaram",
+        "West Godavari",
+        "Y.S.R. Kadapa"
+      ]
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "kind": "state",
+      "lgdCode": 12,
+      "districts": [
+        "Anjaw",
+        "Bichom",
+        "Changlang",
+        "Dibang Valley",
+        "East Kameng",
+        "East Siang",
+        "Kamle",
+        "Keyi Panyor",
+        "Kra Daadi",
+        "Kurung Kumey",
+        "Leparada",
+        "Lohit",
+        "Longding",
+        "Lower Dibang Valley",
+        "Lower Siang",
+        "Lower Subansiri",
+        "Namsai",
+        "Pakke Kessang",
+        "Papum Pare",
+        "Shi Yomi",
+        "Siang",
+        "Tawang",
+        "Tirap",
+        "Upper Siang",
+        "Upper Subansiri",
+        "West Kameng",
+        "West Siang"
+      ],
+      "aliases": {
+        "Lower Dibang Valley": [
+          "Upper Dibang Valley"
+        ]
+      }
+    },
+    {
+      "name": "Assam",
+      "kind": "state",
+      "lgdCode": 18,
+      "districts": [
+        "Bajali",
+        "Baksa",
+        "Barpeta",
+        "Biswanath",
+        "Bongaigaon",
+        "Cachar",
+        "Charaideo",
+        "Chirang",
+        "Darrang",
+        "Dhemaji",
+        "Dhubri",
+        "Dibrugarh",
+        "Dima Hasao",
+        "Goalpara",
+        "Golaghat",
+        "Hailakandi",
+        "Hojai",
+        "Jorhat",
+        "Kamrup",
+        "Kamrup Metro",
+        "Karbi Anglong",
+        "Kokrajhar",
+        "Lakhimpur",
+        "Majuli",
+        "Marigaon",
+        "Nagaon",
+        "Nalbari",
+        "Sivasagar",
+        "Sonitpur",
+        "South Salmara Mancachar",
+        "Sribhumi",
+        "Tamulpur",
+        "Tinsukia",
+        "Udalguri",
+        "West Karbi Anglong"
+      ],
+      "aliases": {
+        "Marigaon": [
+          "Morigaon"
+        ],
+        "Kamrup Metro": [
+          "Kamrup Metropolitan"
+        ],
+        "South Salmara Mancachar": [
+          "South Salmara"
+        ],
+        "Karbi Anglong": [
+          "Karimganj"
+        ]
+      }
+    },
+    {
+      "name": "Bihar",
+      "kind": "state",
+      "lgdCode": 10,
+      "districts": [
+        "Araria",
+        "Arwal",
+        "Aurangabad",
+        "Banka",
+        "Begusarai",
+        "Bhagalpur",
+        "Bhojpur",
+        "Buxar",
+        "Darbhanga",
+        "Gaya",
+        "Gopalganj",
+        "Jamui",
+        "Jehanabad",
+        "Kaimur",
+        "Katihar",
+        "Khagaria",
+        "Kishanganj",
+        "Lakhisarai",
+        "Madhepura",
+        "Madhubani",
+        "Munger",
+        "Muzaffarpur",
+        "Nalanda",
+        "Nawada",
+        "Pashchim Champaran",
+        "Patna",
+        "Purbi Champaran",
+        "Purnia",
+        "Rohtas",
+        "Saharsa",
+        "Samastipur",
+        "Saran",
+        "Sheikhpura",
+        "Sheohar",
+        "Sitamarhi",
+        "Siwan",
+        "Supaul",
+        "Vaishali"
+      ],
+      "aliases": {
+        "Pashchim Champaran": [
+          "East Champaran"
+        ],
+        "Purbi Champaran": [
+          "West Champaran"
+        ],
+        "Kaimur": [
+          "Kaimur (Bhabua)"
+        ]
+      }
+    },
+    {
+      "name": "Chandigarh",
+      "kind": "ut",
+      "lgdCode": 4,
+      "districts": [
+        "Chandigarh"
+      ]
+    },
+    {
+      "name": "Chhattisgarh",
+      "kind": "state",
+      "lgdCode": 22,
+      "districts": [
+        "Balod",
+        "Balodabazar-Bhatapara",
+        "Balrampur-Ramanujganj",
+        "Bastar",
+        "Bemetara",
+        "Bijapur",
+        "Bilaspur",
+        "Dakshin Bastar Dantewada",
+        "Dhamtari",
+        "Durg",
+        "Gariyaband",
+        "Gaurela-Pendra-Marwahi",
+        "Janjgir-Champa",
+        "Jashpur",
+        "Kabeerdham",
+        "Khairagarh-Chhuikhadan-Gandai",
+        "Kondagaon",
+        "Korba",
+        "Korea",
+        "Mahasamund",
+        "Manendragarh-Chirmiri-Bharatpur",
+        "Mohla-Manpur-Ambagarh Chouki",
+        "Mungeli",
+        "Narayanpur",
+        "Raigarh",
+        "Raipur",
+        "Rajnandgaon",
+        "Sakti",
+        "Sarangarh-Bilaigarh",
+        "Sukma",
+        "Surajpur",
+        "Surguja",
+        "Uttar Bastar Kanker"
+      ],
+      "aliases": {
+        "Mohla-Manpur-Ambagarh Chouki": [
+          "Mohla-Manpur-Ambagarh Chowki"
+        ],
+        "Kabeerdham": [
+          "Kabirdham"
+        ],
+        "Manendragarh-Chirmiri-Bharatpur": [
+          "Manendragarh-Chirmiri-Bharatpur(M C B)"
+        ]
+      }
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "kind": "ut",
+      "lgdCode": 38,
+      "districts": [
+        "Dadra and Nagar Haveli",
+        "Daman",
+        "Diu"
+      ]
+    },
+    {
+      "name": "Delhi",
+      "kind": "ut",
+      "lgdCode": 7,
+      "districts": [
+        "Central",
+        "Central North",
+        "East",
+        "New Delhi",
+        "North",
+        "North East",
+        "North West",
+        "Old Delhi",
+        "Outer North",
+        "South",
+        "South East",
+        "South West",
+        "West"
+      ],
+      "aliases": {
+        "New Delhi": [
+          "West Delhi"
+        ],
+        "North East": [
+          "North East Delhi"
+        ],
+        "North West": [
+          "North West Delhi"
+        ],
+        "South East": [
+          "South East Delhi"
+        ],
+        "South West": [
+          "South West Delhi"
+        ],
+        "Old Delhi": [
+          "North Delhi"
+        ],
+        "Central": [
+          "Central Delhi"
+        ],
+        "South": [
+          "South Delhi"
+        ]
+      },
+      "note": "LGD lists 13 districts (the 2025 reorganisation); names are as LGD writes them."
+    },
+    {
+      "name": "Goa",
+      "kind": "state",
+      "lgdCode": 30,
+      "districts": [
+        "Kushavati",
+        "North Goa",
+        "South Goa"
+      ]
+    },
+    {
+      "name": "Gujarat",
+      "kind": "state",
+      "lgdCode": 24,
+      "districts": [
+        "Ahmedabad",
+        "Amreli",
+        "Anand",
+        "Aravalli",
+        "Banaskantha",
+        "Bharuch",
+        "Bhavnagar",
+        "Botad",
+        "Chhota Udepur",
+        "Dahod",
+        "Dang",
+        "Devbhumi Dwarka",
+        "Gandhinagar",
+        "Gir Somnath",
+        "Jamnagar",
+        "Junagadh",
+        "Kheda",
+        "Kutch",
+        "Mahisagar",
+        "Mehsana",
+        "Morbi",
+        "Narmada",
+        "Navsari",
+        "Panchmahal",
+        "Patan",
+        "Porbandar",
+        "Rajkot",
+        "Sabarkantha",
+        "Surat",
+        "Surendranagar",
+        "Tapi",
+        "Vadodara",
+        "Valsad",
+        "Vav-Tharad"
+      ],
+      "aliases": {
+        "Chhota Udepur": [
+          "Chhota Udaipur"
+        ],
+        "Vadodara": [
+          "Baroda"
+        ],
+        "Ahmedabad": [
+          "Amdavad",
+          "Ahmadabad"
+        ],
+        "Kutch": [
+          "Kachchh",
+          "Kachh"
+        ],
+        "Dahod": [
+          "Dohad"
+        ],
+        "Panchmahal": [
+          "Panch Mahals",
+          "Panchmahals"
+        ],
+        "Dang": [
+          "The Dangs",
+          "Dangs"
+        ],
+        "Devbhumi Dwarka": [
+          "Dwarka"
+        ],
+        "Mehsana": [
+          "Mahesana"
+        ],
+        "Kheda": [
+          "Kaira"
+        ],
+        "Bharuch": [
+          "Broach"
+        ],
+        "Aravalli": [
+          "Arvalli"
+        ]
+      }
+    },
+    {
+      "name": "Haryana",
+      "kind": "state",
+      "lgdCode": 6,
+      "districts": [
+        "Ambala",
+        "Bhiwani",
+        "Charkhi Dadri",
+        "Faridabad",
+        "Fatehabad",
+        "Gurugram",
+        "Hansi",
+        "Hisar",
+        "Jhajjar",
+        "Jind",
+        "Kaithal",
+        "Karnal",
+        "Kurukshetra",
+        "Mahendragarh",
+        "Nuh",
+        "Palwal",
+        "Panchkula",
+        "Panipat",
+        "Rewari",
+        "Rohtak",
+        "Sirsa",
+        "Sonipat",
+        "Yamunanagar"
+      ],
+      "note": "LGD lists 23 districts. The Government of Haryana's district page (last updated 19.05.2020) lists 22 and does not include Hansi, the newest."
+    },
+    {
+      "name": "Himachal Pradesh",
+      "kind": "state",
+      "lgdCode": 2,
+      "districts": [
+        "Bilaspur",
+        "Chamba",
+        "Hamirpur",
+        "Kangra",
+        "Kinnaur",
+        "Kullu",
+        "Lahaul and Spiti",
+        "Mandi",
+        "Shimla",
+        "Sirmaur",
+        "Solan",
+        "Una"
+      ]
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "kind": "ut",
+      "lgdCode": 1,
+      "districts": [
+        "Anantnag",
+        "Bandipora",
+        "Baramulla",
+        "Budgam",
+        "Doda",
+        "Ganderbal",
+        "Jammu",
+        "Kathua",
+        "Kishtwar",
+        "Kulgam",
+        "Kupwara",
+        "Poonch",
+        "Pulwama",
+        "Rajouri",
+        "Ramban",
+        "Reasi",
+        "Samba",
+        "Shopian",
+        "Srinagar",
+        "Udhampur"
+      ],
+      "aliases": {
+        "Bandipora": [
+          "Bandipore"
+        ]
+      }
+    },
+    {
+      "name": "Jharkhand",
+      "kind": "state",
+      "lgdCode": 20,
+      "districts": [
+        "Bokaro",
+        "Chatra",
+        "Deoghar",
+        "Dhanbad",
+        "Dumka",
+        "East Singhbum",
+        "Garhwa",
+        "Giridih",
+        "Godda",
+        "Gumla",
+        "Hazaribagh",
+        "Jamtara",
+        "Khunti",
+        "Koderma",
+        "Latehar",
+        "Lohardaga",
+        "Pakur",
+        "Palamu",
+        "Ramgarh",
+        "Ranchi",
+        "Sahebganj",
+        "Saraikela Kharsawan",
+        "Simdega",
+        "West Singhbhum"
+      ],
+      "aliases": {
+        "Saraikela Kharsawan": [
+          "Seraikela-Kharsawan"
+        ],
+        "East Singhbum": [
+          "East Singhbhum"
+        ],
+        "Hazaribagh": [
+          "Hazaribag"
+        ],
+        "Sahebganj": [
+          "Sahibganj"
+        ]
+      }
+    },
+    {
+      "name": "Karnataka",
+      "kind": "state",
+      "lgdCode": 29,
+      "districts": [
+        "Bagalkote",
+        "Ballari",
+        "Belagavi",
+        "Bengaluru Rural",
+        "Bengaluru South",
+        "Bengaluru Urban",
+        "Bidar",
+        "Chamarajanagar",
+        "Chikkaballapura",
+        "Chikkamagaluru",
+        "Chitradurga",
+        "Dakshina Kannada",
+        "Davanagere",
+        "Dharwad",
+        "Gadag",
+        "Hassan",
+        "Haveri",
+        "Kalaburagi",
+        "Kodagu",
+        "Kolar",
+        "Koppal",
+        "Mandya",
+        "Mysuru",
+        "Raichur",
+        "Shivamogga",
+        "Tumakuru",
+        "Udupi",
+        "Uttara Kannada",
+        "Vijayanagara",
+        "Vijayapura",
+        "Yadgir"
+      ],
+      "aliases": {
+        "Chikkaballapura": [
+          "Chikkaballapur"
+        ],
+        "Bagalkote": [
+          "Bagalkot"
+        ],
+        "Gadag": [
+          "Gadaga"
+        ],
+        "Bengaluru Rural": [
+          "Bangalore Rural"
+        ],
+        "Bengaluru Urban": [
+          "Bangalore Urban"
+        ],
+        "Chikkamagaluru": [
+          "Chikmagalur"
+        ],
+        "Shivamogga": [
+          "Shimoga"
+        ],
+        "Mysuru": [
+          "Mysore"
+        ],
+        "Vijayapura": [
+          "Bijapur"
+        ]
+      }
+    },
+    {
+      "name": "Kerala",
+      "kind": "state",
+      "lgdCode": 32,
+      "districts": [
+        "Alappuzha",
+        "Ernakulam",
+        "Idukki",
+        "Kannur",
+        "Kasaragod",
+        "Kollam",
+        "Kottayam",
+        "Kozhikode",
+        "Malappuram",
+        "Palakkad",
+        "Pathanamthitta",
+        "Thiruvananthapuram",
+        "Thrissur",
+        "Wayanad"
+      ]
+    },
+    {
+      "name": "Ladakh",
+      "kind": "ut",
+      "lgdCode": 37,
+      "districts": [
+        "Changthang",
+        "Drass",
+        "Kargil",
+        "Leh",
+        "Nubra",
+        "Sankoo",
+        "Sham",
+        "Zanskar"
+      ],
+      "aliases": {
+        "Leh": [
+          "Leh Ladakh"
+        ]
+      }
+    },
+    {
+      "name": "Lakshadweep",
+      "kind": "ut",
+      "lgdCode": 31,
+      "districts": [
+        "Lakshadweep"
+      ],
+      "aliases": {
+        "Lakshadweep District": [
+          "Lakshadweep"
+        ],
+        "Lakshadweep": [
+          "Lakshadweep District"
+        ]
+      }
+    },
+    {
+      "name": "Madhya Pradesh",
+      "kind": "state",
+      "lgdCode": 23,
+      "districts": [
+        "Agar-Malwa",
+        "Alirajpur",
+        "Anuppur",
+        "Ashoknagar",
+        "Balaghat",
+        "Barwani",
+        "Betul",
+        "Bhind",
+        "Bhopal",
+        "Burhanpur",
+        "Chhatarpur",
+        "Chhindwara",
+        "Damoh",
+        "Datia",
+        "Dewas",
+        "Dhar",
+        "Dindori",
+        "Guna",
+        "Gwalior",
+        "Harda",
+        "Indore",
+        "Jabalpur",
+        "Jhabua",
+        "Katni",
+        "Khandwa",
+        "Khargone",
+        "Maihar",
+        "Mandla",
+        "Mandsaur",
+        "MAUGANJ",
+        "Morena",
+        "Narmadapuram",
+        "Narsimhapur",
+        "Neemuch",
+        "Niwari",
+        "Pandhurna",
+        "Panna",
+        "Raisen",
+        "Rajgarh",
+        "Ratlam",
+        "Rewa",
+        "Sagar",
+        "Satna",
+        "Sehore",
+        "Seoni",
+        "Shahdol",
+        "Shajapur",
+        "Sheopur",
+        "Shivpuri",
+        "Sidhi",
+        "Singrauli",
+        "Tikamgarh",
+        "Ujjain",
+        "Umaria",
+        "Vidisha"
+      ],
+      "aliases": {
+        "Narsimhapur": [
+          "Narsinghpur"
+        ],
+        "Khandwa": [
+          "Khandwa (East Nimar)"
+        ],
+        "Khargone": [
+          "Khargone (West Nimar)"
+        ]
+      }
+    },
+    {
+      "name": "Maharashtra",
+      "kind": "state",
+      "lgdCode": 27,
+      "districts": [
+        "Ahilyanagar",
+        "Akola",
+        "Amravati",
+        "Beed",
+        "Bhandara",
+        "Buldhana",
+        "Chandrapur",
+        "Chhatrapati Sambhajinagar",
+        "Dharashiv",
+        "Dhule",
+        "Gadchiroli",
+        "Gondia",
+        "Hingoli",
+        "Jalgaon",
+        "Jalna",
+        "Kolhapur",
+        "Latur",
+        "Mumbai",
+        "Mumbai Suburban",
+        "Nagpur",
+        "Nanded",
+        "Nandurbar",
+        "Nashik",
+        "Palghar",
+        "Parbhani",
+        "Pune",
+        "Raigad",
+        "Ratnagiri",
+        "Sangli",
+        "Satara",
+        "Sindhudurg",
+        "Solapur",
+        "Thane",
+        "Wardha",
+        "Washim",
+        "Yavatmal"
+      ],
+      "aliases": {
+        "Ahilyanagar": [
+          "Ahmednagar"
+        ],
+        "Mumbai": [
+          "Mumbai City"
+        ],
+        "Raigad": [
+          "Aurangabad"
+        ]
+      }
+    },
+    {
+      "name": "Manipur",
+      "kind": "state",
+      "lgdCode": 14,
+      "districts": [
+        "Bishnupur",
+        "Chandel",
+        "Churachandpur",
+        "Imphal East",
+        "Imphal West",
+        "Jiribam",
+        "Kakching",
+        "Kamjong",
+        "Kangpokpi",
+        "Noney",
+        "Pherzawl",
+        "Senapati",
+        "Tamenglong",
+        "Tengnoupal",
+        "Thoubal",
+        "Ukhrul"
+      ]
+    },
+    {
+      "name": "Meghalaya",
+      "kind": "state",
+      "lgdCode": 17,
+      "districts": [
+        "East Garo Hills",
+        "East Jaintia Hills",
+        "East Khasi Hills",
+        "Eastern West Khasi Hills",
+        "North Garo Hills",
+        "Ri Bhoi",
+        "South Garo Hills",
+        "South West Garo Hills",
+        "South West Khasi Hills",
+        "West Garo Hills",
+        "West Jaintia Hills",
+        "West Khasi Hills"
+      ]
+    },
+    {
+      "name": "Mizoram",
+      "kind": "state",
+      "lgdCode": 15,
+      "districts": [
+        "Aizawl",
+        "Champhai",
+        "Hnahthial",
+        "Khawzawl",
+        "Kolasib",
+        "Lawngtlai",
+        "Lunglei",
+        "Mamit",
+        "Saitual",
+        "Serchhip",
+        "Siaha"
+      ],
+      "aliases": {
+        "Siaha": [
+          "Saiha"
+        ]
+      }
+    },
+    {
+      "name": "Nagaland",
+      "kind": "state",
+      "lgdCode": 13,
+      "districts": [
+        "Chumoukedima",
+        "Dimapur",
+        "Kiphire",
+        "Kohima",
+        "Longleng",
+        "Meluri",
+        "Mokokchung",
+        "Mon",
+        "Niuland",
+        "Noklak",
+        "Peren",
+        "Phek",
+        "Shamator",
+        "Tseminyu",
+        "Tuensang",
+        "Wokha",
+        "Zunheboto"
+      ]
+    },
+    {
+      "name": "Odisha",
+      "kind": "state",
+      "lgdCode": 21,
+      "districts": [
+        "Anugola",
+        "Balangir",
+        "Baleshwar",
+        "Baragada",
+        "Bhadrak",
+        "Boudh",
+        "Debagada",
+        "Dhenkanal",
+        "Gajapati",
+        "Ganjam",
+        "Jagatsinghapur",
+        "Jajpur",
+        "Jharsuguda",
+        "Kalahandi",
+        "Kandhamala",
+        "Kataka",
+        "Kendrapada",
+        "Kendujhar",
+        "Khordha",
+        "Koraput",
+        "Malkangiri",
+        "Mayurbhanj",
+        "Nabarangpur",
+        "Nayagada",
+        "Nuapada",
+        "Puri",
+        "Rayagada",
+        "Sambalpur",
+        "Subarnapur",
+        "Sundaragada"
+      ],
+      "aliases": {
+        "Jagatsinghapur": [
+          "Jagatsinghpur"
+        ],
+        "Kandhamala": [
+          "Kandhamal"
+        ],
+        "Kendrapada": [
+          "Kendrapara"
+        ],
+        "Debagada": [
+          "Debagarh"
+        ],
+        "Nayagada": [
+          "Nayagarh"
+        ],
+        "Sundaragada": [
+          "Sundargarh"
+        ],
+        "Baragada": [
+          "Bargarh"
+        ],
+        "Anugola": [
+          "Angul"
+        ],
+        "Balangir": [
+          "Balasore"
+        ]
+      }
+    },
+    {
+      "name": "Puducherry",
+      "kind": "ut",
+      "lgdCode": 34,
+      "districts": [
+        "Karaikal",
+        "Mahé",
+        "Puducherry",
+        "Yanam"
+      ],
+      "note": "LGD lists 2 districts (Karaikal, Puducherry). Mahé and Yanam are added because the Census of India lists them as districts of the territory."
+    },
+    {
+      "name": "Punjab",
+      "kind": "state",
+      "lgdCode": 3,
+      "districts": [
+        "Amritsar",
+        "Barnala",
+        "Bathinda",
+        "Faridkot",
+        "Fatehgarh Sahib",
+        "Fazilka",
+        "Ferozepur",
+        "Gurdaspur",
+        "Hoshiarpur",
+        "Jalandhar",
+        "Kapurthala",
+        "Ludhiana",
+        "Malerkotla",
+        "Mansa",
+        "Moga",
+        "Pathankot",
+        "Patiala",
+        "Rupnagar",
+        "S.A.S Nagar",
+        "Sangrur",
+        "Shahid Bhagat Singh Nagar",
+        "Sri Muktsar Sahib",
+        "Tarn Taran"
+      ],
+      "aliases": {
+        "Ferozepur": [
+          "Firozpur"
+        ],
+        "Shahid Bhagat Singh Nagar": [
+          "Sahibzada Ajit Singh Nagar"
+        ]
+      }
+    },
+    {
+      "name": "Rajasthan",
+      "kind": "state",
+      "lgdCode": 8,
+      "districts": [
+        "Ajmer",
+        "Alwar",
+        "Balotra",
+        "Banswara",
+        "Baran",
+        "Barmer",
+        "Beawar",
+        "Bharatpur",
+        "Bhilwara",
+        "Bikaner",
+        "Bundi",
+        "Chittorgarh",
+        "Churu",
+        "Dausa",
+        "Deeg",
+        "Dholpur",
+        "Didwana-Kuchaman",
+        "Dungarpur",
+        "Ganganagar",
+        "Hanumangarh",
+        "Jaipur",
+        "Jaisalmer",
+        "Jalore",
+        "Jhalawar",
+        "Jhunjhunu",
+        "Jodhpur",
+        "Karauli",
+        "Khairthal-Tijara",
+        "Kota",
+        "Kotputli-Behror",
+        "Nagaur",
+        "Pali",
+        "Phalodi",
+        "Pratapgarh",
+        "Rajsamand",
+        "Salumbar",
+        "Sawai Madhopur",
+        "Sikar",
+        "Sirohi",
+        "Tonk",
+        "Udaipur"
+      ],
+      "aliases": {
+        "Ganganagar": [
+          "Sri Ganganagar"
+        ]
+      }
+    },
+    {
+      "name": "Sikkim",
+      "kind": "state",
+      "lgdCode": 11,
+      "districts": [
+        "Gangtok",
+        "Gyalshing",
+        "Mangan",
+        "Namchi",
+        "Pakyong",
+        "Soreng"
+      ]
+    },
+    {
+      "name": "Tamil Nadu",
+      "kind": "state",
+      "lgdCode": 33,
+      "districts": [
+        "Ariyalur",
+        "Chengalpattu",
+        "Chennai",
+        "Coimbatore",
+        "Cuddalore",
+        "Dharmapuri",
+        "Dindigul",
+        "Erode",
+        "Kallakurichi",
+        "Kancheepuram",
+        "Kanniyakumari",
+        "Karur",
+        "Krishnagiri",
+        "Madurai",
+        "Mayiladuthurai",
+        "Nagapattinam",
+        "Namakkal",
+        "Perambalur",
+        "Pudukkottai",
+        "Ramanathapuram",
+        "Ranipet",
+        "Salem",
+        "Sivaganga",
+        "Tenkasi",
+        "Thanjavur",
+        "The Nilgiris",
+        "Theni",
+        "Thiruvallur",
+        "Thiruvarur",
+        "Thoothukkudi",
+        "Tiruchirappalli",
+        "Tirunelveli",
+        "Tirupathur",
+        "Tiruppur",
+        "Tiruvannamalai",
+        "Vellore",
+        "Viluppuram",
+        "Virudhunagar"
+      ],
+      "aliases": {
+        "Kancheepuram": [
+          "Kanchipuram"
+        ],
+        "Thoothukkudi": [
+          "Thoothukudi"
+        ],
+        "Thiruvallur": [
+          "Tiruvallur"
+        ],
+        "Tirupathur": [
+          "Tirupattur"
+        ],
+        "Thiruvarur": [
+          "Tiruvarur"
+        ],
+        "Kanniyakumari": [
+          "Kanyakumari"
+        ],
+        "The Nilgiris": [
+          "Nilgiris"
+        ]
+      }
+    },
+    {
+      "name": "Telangana",
+      "kind": "state",
+      "lgdCode": 36,
+      "districts": [
+        "Adilabad",
+        "Bhadradri Kothagudem",
+        "Hanumakonda",
+        "Hyderabad",
+        "Jagitial",
+        "Jangoan",
+        "Jayashankar Bhupalapally",
+        "Jogulamba Gadwal",
+        "Kamareddy",
+        "Karimnagar",
+        "Khammam",
+        "Kumuram Bheem Asifabad",
+        "Mahabubabad",
+        "Mahabubnagar",
+        "Mancherial",
+        "Medak",
+        "Medchal Malkajgiri",
+        "Mulugu",
+        "Nagarkurnool",
+        "Nalgonda",
+        "Narayanpet",
+        "Nirmal",
+        "Nizamabad",
+        "Peddapalli",
+        "Rajanna Sircilla",
+        "Ranga Reddy",
+        "Sangareddy",
+        "Siddipet",
+        "Suryapet",
+        "Vikarabad",
+        "Wanaparthy",
+        "Warangal",
+        "Yadadri Bhuvanagiri"
+      ],
+      "aliases": {
+        "Jayashankar Bhupalapally": [
+          "Jayashankar Bhupalpally"
+        ],
+        "Mahabubnagar": [
+          "Mahbubnagar"
+        ],
+        "Jagitial": [
+          "Jagtial"
+        ],
+        "Hanumakonda": [
+          "Hanamkonda"
+        ],
+        "Jangoan": [
+          "Jangaon"
+        ]
+      }
+    },
+    {
+      "name": "Tripura",
+      "kind": "state",
+      "lgdCode": 16,
+      "districts": [
+        "Dhalai",
+        "Gomati",
+        "Khowai",
+        "North Tripura",
+        "Sepahijala",
+        "South Tripura",
+        "Unakoti",
+        "West Tripura"
+      ]
+    },
+    {
+      "name": "Uttar Pradesh",
+      "kind": "state",
+      "lgdCode": 9,
+      "districts": [
+        "Agra",
+        "Aligarh",
+        "Ambedkar Nagar",
+        "Amethi",
+        "Amroha",
+        "Auraiya",
+        "Ayodhya",
+        "Azamgarh",
+        "Baghpat",
+        "Bahraich",
+        "Ballia",
+        "Balrampur",
+        "Banda",
+        "Bara Banki",
+        "Bareilly",
+        "Basti",
+        "Bhadohi",
+        "Bijnor",
+        "Budaun",
+        "Bulandshahr",
+        "Chandauli",
+        "Chitrakoot",
+        "Deoria",
+        "Etah",
+        "Etawah",
+        "Farrukhabad",
+        "Fatehpur",
+        "Firozabad",
+        "Gautam Buddha Nagar",
+        "Ghaziabad",
+        "Ghazipur",
+        "Gonda",
+        "Gorakhpur",
+        "Hamirpur",
+        "Hapur",
+        "Hardoi",
+        "Hathras",
+        "Jalaun",
+        "Jaunpur",
+        "Jhansi",
+        "Kannauj",
+        "Kanpur Dehat",
+        "Kanpur Nagar",
+        "Kasganj",
+        "Kaushambi",
+        "Kheri",
+        "Kushinagar",
+        "Lalitpur",
+        "Lucknow",
+        "Mahoba",
+        "Mahrajganj",
+        "Mainpuri",
+        "Mathura",
+        "Mau",
+        "Meerut",
+        "Mirzapur",
+        "Moradabad",
+        "Muzaffarnagar",
+        "Pilibhit",
+        "Pratapgarh",
+        "Prayagraj",
+        "Rae Bareli",
+        "Rampur",
+        "Saharanpur",
+        "Sambhal",
+        "Sant Kabir Nagar",
+        "Shahjahanpur",
+        "Shamli",
+        "Shrawasti",
+        "Siddharthnagar",
+        "Sitapur",
+        "Sonbhadra",
+        "Sultanpur",
+        "Unnao",
+        "Varanasi"
+      ],
+      "aliases": {
+        "Mahrajganj": [
+          "Maharajganj"
+        ],
+        "Baghpat": [
+          "Bagpat"
+        ]
+      }
+    },
+    {
+      "name": "Uttarakhand",
+      "kind": "state",
+      "lgdCode": 5,
+      "districts": [
+        "Almora",
+        "Bageshwar",
+        "Chamoli",
+        "Champawat",
+        "Dehradun",
+        "Haridwar",
+        "Nainital",
+        "Pauri Garhwal",
+        "Pithoragarh",
+        "Rudraprayag",
+        "Tehri Garhwal",
+        "Udham Singh Nagar",
+        "Uttarkashi"
+      ]
+    },
+    {
+      "name": "West Bengal",
+      "kind": "state",
+      "lgdCode": 19,
+      "districts": [
+        "Alipurduar",
+        "Bankura",
+        "Birbhum",
+        "Cooch Behar",
+        "Dakshin Dinajpur",
+        "Darjeeling",
+        "Hooghly",
+        "Howrah",
+        "Jalpaiguri",
+        "Jhargram",
+        "Kalimpong",
+        "Kolkata",
+        "Malda",
+        "Murshidabad",
+        "Nadia",
+        "North 24 Parganas",
+        "Paschim Bardhaman",
+        "Paschim Medinipur",
+        "Purba Bardhaman",
+        "Purba Medinipur",
+        "Purulia",
+        "South 24 Parganas",
+        "Uttar Dinajpur"
+      ],
+      "aliases": {
+        "Malda": [
+          "Maldah"
+        ]
+      }
+    }
+  ]
+}

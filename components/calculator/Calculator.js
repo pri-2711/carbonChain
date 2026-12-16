@@ -25,7 +25,8 @@ export default function Calculator() {
   const { profile, ready } = useProfile();
   const name = profile.name;
   const found = tariffFor(profile);
-  const electricity = { tariff: found.supported ? found.tariff : null };
+  // "assumed": the place was not the district's own name and could not be found, so it is treated as a village
+  const electricity = { tariff: found.supported ? found.tariff : null, assumed: found.supported && profile.settlement?.basis === "assumed", place: profile.city };
   const [prices, setPrices] = useState(null); // fuel prices for the assessment location, from /api/fuel-prices
   const [values, setValues] = useState(presetValues);
   const [screen, setScreen] = useState(1); // 1-5 are the steps, 6 is the review
@@ -50,7 +51,7 @@ export default function Calculator() {
       setAutoFilled(new Set(saved.autoFilled));
       setDone(5);
       setScreen(REVIEW);
-      setOutcome({ result: saved.result });
+      setOutcome({ result: saved.result, extras: saved.extras ?? {} });
     } catch { /* nothing to restore */ }
   }, []);
 
@@ -104,7 +105,7 @@ export default function Calculator() {
     }
     if (id === request.current) {
       setOutcome(next);
-      if (next.result) sessionStorage.setItem(SNAPSHOT, JSON.stringify({ values, autoFilled: [...autoFilled], result: next.result }));
+      if (next.result) sessionStorage.setItem(SNAPSHOT, JSON.stringify({ values, autoFilled: [...autoFilled], result: next.result, extras: {} }));
     }
   }
 
@@ -139,7 +140,7 @@ export default function Calculator() {
           <main className="min-w-0 flex-1">
             {outcome?.loading && <Loading />}
             {outcome?.error && <ErrorPanel message={outcome.error} onRetry={calculate} onEdit={() => go(REVIEW)} />}
-            {outcome?.result && <Results result={outcome.result} values={values} autoFilled={autoFilled} onEdit={() => go(1)} onRestart={restart} name={name} />}
+            {outcome?.result && <Results result={outcome.result} values={values} autoFilled={autoFilled} onEdit={() => go(1)} onRestart={restart} name={name} extras={outcome.extras} />}
             {!outcome && <form onSubmit={submit} noValidate className="flex flex-col gap-7 rounded-3xl bg-surface p-5 shadow-soft sm:p-8">
               {screen < REVIEW
                 ? <StepFields key={screen} step={screen} values={values} onChange={change} onTouch={touch} onPreset={preset} electricity={electricity} prices={prices} />

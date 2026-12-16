@@ -211,9 +211,24 @@ test("calculate: electricity is estimated from money spent only with a known tar
   assert.equal(bad.status, 400);
 });
 
-test("places: needs a city and a Gujarat district; the key never reaches the browser", async () => {
-  assert.equal((await fetch(BASE + "/api/places?city=Surat")).status, 400);
-  assert.equal((await fetch(BASE + "/api/places?city=Surat&district=Atlantis")).status, 400);
-  const home = await (await fetch(BASE + "/plantation")).text();
-  assert.ok(!/GOOGLE_PLACES_API_KEY|AIza/.test(home));
+test("places: needs a place, a state and one of its districts (Haryana works like Gujarat)", async () => {
+  assert.equal((await fetch(BASE + "/api/places?city=Surat&state=Gujarat")).status, 400);
+  assert.equal((await fetch(BASE + "/api/places?city=Surat&state=Gujarat&district=Atlantis")).status, 400);
+  assert.equal((await fetch(BASE + "/api/places?city=Gurugram&state=Haryana&district=Surat")).status, 400, "a district of another state is refused");
+  assert.equal((await fetch(BASE + "/api/places?city=Gurugram&state=Atlantis&district=Gurugram")).status, 400);
+});
+
+test("report preview page is served and the old print flow and Google code are gone", async () => {
+  const page = await fetch(BASE + "/report");
+  assert.equal(page.status, 200);
+  const html = await (await fetch(BASE + "/plantation")).text();
+  assert.ok(!/GOOGLE_PLACES_API_KEY|AIza|places\.googleapis/.test(html));
+});
+
+test("location: the district's own name is a city; bad input is refused", async () => {
+  const get = (q) => fetch(BASE + "/api/location?" + new URLSearchParams(q));
+  assert.deepEqual(await (await get({ state: "Gujarat", district: "Vadodara", city: " vadodara " })).json(), { type: "urban", basis: "district" });
+  assert.equal((await get({ state: "Gujarat", district: "Vadodara" })).status, 400);
+  assert.equal((await get({ state: "Kerala", district: "Vadodara", city: "x" })).status, 400);
+  assert.deepEqual(await (await fetch(BASE + "/api/location/suggest?state=Gujarat&q=Ka")).json(), { suggestions: [] });
 });

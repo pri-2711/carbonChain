@@ -1,4 +1,4 @@
-import { canonicalDistrict } from "@/lib/location";
+import { canonicalDistrict, canonicalState } from "@/lib/geography";
 import { isPeriod } from "@/lib/period";
 import { assess } from "@/lib/server/community";
 import { FactorsUnavailable, loadFactors } from "@/lib/server/factors";
@@ -21,8 +21,8 @@ function readDetails(form) {
   const details = { kind: field("kind", 10), name: field("name", 100), district: field("district", 100), state: field("state", 100), period: field("period", 10) };
   if (!["village", "city"].includes(details.kind)) return { error: "Choose village or city." };
   if (!details.name || details.name.length > 100) return { error: "Enter the village or city name (up to 100 characters)." };
-  if (!canonicalDistrict(details.district)) return { error: "Choose a district in Gujarat." };
-  if (!details.state || details.state.length > 100) return { error: "Enter the state (up to 100 characters)." };
+  if (!canonicalState(details.state)) return { error: "Choose a state." };
+  if (!canonicalDistrict(details.state, details.district)) return { error: "Choose a district of the state." };
   if (!isPeriod(details.period)) return { error: "Choose a two-month assessment period." };
   return { details };
 }

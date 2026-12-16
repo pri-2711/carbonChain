@@ -13,6 +13,10 @@ export const PAGE_TITLES = {
   "/assess": "Choose your assessment",
   "/assess/community": "Village or city assessment",
   "/plantation": "Find Plantation Organisations & Nurseries Near You",
+  "/report": "Report preview",
+  "/plant-trees": "Plant trees with an organisation",
+  "/plant-trees/organisation": "Organisation profile",
+  "/plant-trees/drive": "Plantation drive",
 };
 export const PAGE_DESCRIPTION = "A Carbon Footprint Transparency Platform";
 const Context = createContext({ lang: "en", setLang: () => {} });

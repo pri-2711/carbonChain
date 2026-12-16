@@ -28,9 +28,19 @@ For a production run: `npm run build`, then `npm start`. Rebuild after changing 
 - **Electricity.** The "Electricity Bill" step can estimate kWh from the amount spent using the Gujarat residential slab tariff in `data/gujarat-electricity-tariff.json`. It is approximate: fixed charges, duty and fuel adjustment are not included, and the rates have **not been checked against the GERC order**. Torrent Power cities are not estimated.
 - Typed quantities and bill units always win over an estimate.
 
+## Location
+
+State and District are dropdowns fed by `data/india-geography.json` (all 28 states and 8 union territories with their districts, from the Local Government Directory). The place is classified as urban or rural automatically: the district's own name is a city, otherwise OpenStreetMap is asked, otherwise it is treated as a village. This decides the electricity tariff category. No keys are needed.
+
+## Location
+
+State and District are dropdowns fed by `data/india-geography.json` (all 28 states and 8 union territories with their districts, from the Local Government Directory). The place is classified as urban or rural automatically: the district's own name is a city, otherwise OpenStreetMap is asked, otherwise it is treated as a village. This decides the electricity tariff category. No keys are needed.
+
 ## Plantation discovery
 
-`/plantation` shows a small map and nearby nurseries, plantation organisations and forest offices. Without a key it uses OpenStreetMap. To use Google Places, set `GOOGLE_PLACES_API_KEY` in `.env.local` (server only, enable "Places API (New)", restrict the key to your server). Only real provider results are shown.
+`/plant-trees` ("Plant trees with an organisation") lists five organisations with filters and profiles (call, email, website, map, tracking information, sources) and lets you plan plantation drives, record what was planted and check how many survive. Drives stay in your browser (localStorage) and are never sent anywhere, and planted saplings are never added to your carbon results.
+
+`/plantation` shows a small map and nearby plant nurseries, garden centres, forest offices and plantation-related organisations. It uses OpenStreetMap only (Nominatim to find the place, public Overpass servers for the data): **no API key, account or billing is needed**. These public services have usage limits and no uptime guarantee; if they are down the page says so and offers a Retry button. Only places mapped in OpenStreetMap are shown, and OpenStreetMap does not map every nursery. Optional: `OVERPASS_ENDPOINTS` replaces the list of Overpass servers.
 
 ## Tests
 
@@ -52,7 +62,11 @@ node tests/browser-journey.mjs http://localhost:3000 <folder outside the project
 | `GET /api/community/template` | The blank Excel workbook |
 | `GET /api/organisations` | National plantation organisations |
 | `GET /api/fuel-prices` | Fuel prices for a listed Gujarat city |
-| `GET /api/places` | Nurseries and plantation organisations near a Gujarat city |
+| `GET /api/location` | Whether a place is urban or rural (district rule, then OpenStreetMap) |
+| `GET /api/location/suggest` | Place-name hints for the typing box |
+| `GET /api/location` | Whether a place is urban or rural (district rule, then OpenStreetMap) |
+| `GET /api/location/suggest` | Place-name hints for the typing box |
+| `GET /api/places` | Nurseries, garden centres and forest offices around a place (OpenStreetMap, no key) |
 
 ## Documentation
 

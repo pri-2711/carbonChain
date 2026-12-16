@@ -439,10 +439,6 @@
     "gu": "0 ગણાયેલાં ખાલી ખાનાં: {n}",
     "hi": "0 माने गए खाली खाने: {n}"
   },
-  "Save as PDF opens your print window. Choose “Save as PDF” as the printer.": {
-    "gu": "“PDF તરીકે સાચવો” દબાવવાથી પ્રિન્ટ વિન્ડો ખૂલશે. તેમાં પ્રિન્ટર તરીકે “Save as PDF” પસંદ કરો.",
-    "hi": "“PDF के रूप में सहेजें” दबाने पर प्रिंट विंडो खुलेगी। उसमें प्रिंटर के रूप में “Save as PDF” चुनें।"
-  },
   "Edit my entries": {
     "gu": "મારી વિગતો સુધારો",
     "hi": "मेरी प्रविष्टियाँ बदलें"
@@ -594,10 +590,6 @@
   "Your path to Net Zero": {
     "gu": "નેટ ઝીરો તરફનો તમારો માર્ગ",
     "hi": "नेट ज़ीरो की ओर आपका रास्ता"
-  },
-  "Estimate pending methodology approval": {
-    "gu": "અંદાજ: પદ્ધતિની મંજૂરી બાકી છે",
-    "hi": "अनुमान: पद्धति की मंज़ूरी बाकी है"
   },
   "There is no remaining debit on these entries, so no further action is suggested.": {
     "gu": "આ વિગતો મુજબ કોઈ કાર્બન દેવું બાકી નથી, તેથી વધારાનું કોઈ પગલું સૂચવાયું નથી.",
@@ -2099,18 +2091,6 @@
     "gu": "જિલ્લો પસંદ કરો",
     "hi": "जिला चुनें"
   },
-  "Your home is in": {
-    "gu": "તમારું ઘર ક્યાં છે",
-    "hi": "आपका घर कहाँ है"
-  },
-  "A city or town": {
-    "gu": "શહેર કે નગર",
-    "hi": "शहर या कस्बा"
-  },
-  "A village (Gram Panchayat)": {
-    "gu": "ગામ (ગ્રામ પંચાયત)",
-    "hi": "गाँव (ग्राम पंचायत)"
-  },
   "Money spent on electricity": {
     "gu": "વીજળી પાછળ ખર્ચેલી રકમ",
     "hi": "बिजली पर खर्च की गई राशि"
@@ -2211,10 +2191,6 @@
     "gu": "તમારી નજીક શોધી રહ્યા છીએ…",
     "hi": "आपके पास खोज रहे हैं…"
   },
-  "We could not find that place in Gujarat. Check the city name and district.": {
-    "gu": "ગુજરાતમાં તે જગ્યા મળી નથી. શહેરનું નામ અને જિલ્લો તપાસો.",
-    "hi": "गुजरात में वह जगह नहीं मिली। शहर का नाम और जिला जाँचें।"
-  },
   "The map service is not responding. Please try again in a few minutes.": {
     "gu": "નકશા સેવા જવાબ આપી રહી નથી. થોડી મિનિટ પછી ફરી પ્રયત્ન કરો.",
     "hi": "मानचित्र सेवा उत्तर नहीं दे रही है। कुछ मिनट बाद फिर कोशिश करें।"
@@ -2222,14 +2198,6 @@
   "Map of places near you": {
     "gu": "તમારી નજીકની જગ્યાઓનો નકશો",
     "hi": "आपके पास की जगहों का मानचित्र"
-  },
-  "No nurseries or plantation organisations were found within {km} km on the map data. The national organisations below may still help.": {
-    "gu": "નકશાના ડેટામાં {km} કિમીની અંદર કોઈ નર્સરી કે વૃક્ષારોપણ સંસ્થા મળી નથી. નીચેની રાષ્ટ્રીય સંસ્થાઓ કદાચ મદદ કરી શકે.",
-    "hi": "मानचित्र के डेटा में {km} किमी के भीतर कोई नर्सरी या वृक्षारोपण संस्था नहीं मिली। नीचे दी गई राष्ट्रीय संस्थाएँ फिर भी मदद कर सकती हैं।"
-  },
-  "Places from Google Maps. Confirm details before you visit.": {
-    "gu": "સ્થળો Google Maps પરથી છે. જતાં પહેલાં વિગતો ચકાસો.",
-    "hi": "स्थान Google Maps से हैं। जाने से पहले विवरण जाँच लें।"
   },
   "Places from OpenStreetMap contributors. Details may be incomplete. Confirm before you visit.": {
     "gu": "સ્થળો OpenStreetMap ના યોગદાનકર્તાઓ પાસેથી છે. વિગતો અધૂરી હોઈ શકે. જતાં પહેલાં ચકાસો.",
@@ -2242,10 +2210,6 @@
   "These organisations plant across India. They are not a verified local presence near you.": {
     "gu": "આ સંસ્થાઓ આખા ભારતમાં વૃક્ષારોપણ કરે છે. તમારી નજીક તેમની સ્થાનિક હાજરી ચકાસાયેલી નથી.",
     "hi": "ये संस्थाएँ पूरे भारत में वृक्षारोपण करती हैं। आपके पास इनकी स्थानीय उपस्थिति सत्यापित नहीं है।"
-  },
-  "Choose a district in Gujarat.": {
-    "gu": "ગુજરાતનો એક જિલ્લો પસંદ કરો.",
-    "hi": "गुजरात का एक जिला चुनें।"
   },
   "Unknown tariff category.": {
     "gu": "ટેરિફ શ્રેણી અજાણ છે.",
@@ -2262,5 +2226,641 @@
   "An electricity figure estimated from money spent is approximate, not a meter reading.": {
     "gu": "ખર્ચેલી રકમ પરથી કાઢેલો વીજળીનો આંકડો અંદાજિત છે, મીટરનું રીડિંગ નથી.",
     "hi": "खर्च की गई राशि से निकाला गया बिजली का आँकड़ा अनुमानित है, मीटर की रीडिंग नहीं।"
+  },
+  "Choose state": {
+    "gu": "રાજ્ય પસંદ કરો",
+    "hi": "राज्य चुनें"
+  },
+  "We could not confirm what kind of place {place} is, so it is treated as a village. If it is a town or city, enter the units from your bill instead.": {
+    "gu": "{place} કેવા પ્રકારનું સ્થળ છે તે ખાતરીપૂર્વક જાણી શકાયું નથી, તેથી તેને ગામ ગણવામાં આવ્યું છે. જો તે નગર કે શહેર હોય, તો તેના બદલે બિલમાંથી યુનિટ લખો.",
+    "hi": "{place} किस प्रकार की जगह है, यह पक्का नहीं हो सका, इसलिए इसे गाँव माना गया है। अगर यह कस्बा या शहर है, तो इसके बजाय बिल से यूनिट दर्ज करें।"
+  },
+  "Choose a state.": {
+    "gu": "રાજ્ય પસંદ કરો.",
+    "hi": "राज्य चुनें।"
+  },
+  "Choose a district of the state.": {
+    "gu": "રાજ્યનો એક જિલ્લો પસંદ કરો.",
+    "hi": "राज्य का एक जिला चुनें।"
+  },
+  "Enter a place and choose a state and district.": {
+    "gu": "સ્થળ લખો અને રાજ્ય તથા જિલ્લો પસંદ કરો.",
+    "hi": "जगह दर्ज करें और राज्य व जिला चुनें।"
+  },
+  "Retry": {
+    "gu": "ફરી પ્રયત્ન કરો",
+    "hi": "फिर कोशिश करें"
+  },
+  "No mapped nurseries or plantation organisations were found within {km} km. OpenStreetMap does not map every nursery, so this does not mean there are none. The national organisations below may still help.": {
+    "gu": "{km} કિમીની અંદર નકશામાં નોંધાયેલી કોઈ નર્સરી કે વૃક્ષારોપણ સંસ્થા મળી નથી. OpenStreetMap દરેક નર્સરી નોંધતું નથી, તેથી એવું નથી કે ક્યાંય નથી. નીચેની રાષ્ટ્રીય સંસ્થાઓ કદાચ મદદ કરી શકે.",
+    "hi": "{km} किमी के भीतर नक्शे में दर्ज कोई नर्सरी या वृक्षारोपण संस्था नहीं मिली। OpenStreetMap हर नर्सरी को दर्ज नहीं करता, इसलिए इसका मतलब यह नहीं कि कहीं नहीं है। नीचे दी गई राष्ट्रीय संस्थाएँ फिर भी मदद कर सकती हैं।"
+  },
+  "The map background could not be loaded. The places below are still listed.": {
+    "gu": "નકશાની પૃષ્ઠભૂમિ લોડ થઈ શકી નથી. નીચે જગ્યાઓ હજી પણ આપેલી છે.",
+    "hi": "नक्शे की पृष्ठभूमि लोड नहीं हो सकी। नीचे दी गई जगहें फिर भी सूचीबद्ध हैं।"
+  },
+  "We could not find that place in the chosen state. Check the place name and district.": {
+    "gu": "પસંદ કરેલા રાજ્યમાં તે જગ્યા મળી નથી. સ્થળનું નામ અને જિલ્લો તપાસો.",
+    "hi": "चुने हुए राज्य में वह जगह नहीं मिली। जगह का नाम और जिला जाँचें।"
+  },
+  "Districts for this state are not available yet.": {
+    "gu": "આ રાજ્યના જિલ્લા હજી ઉપલબ્ધ નથી.",
+    "hi": "इस राज्य के जिले अभी उपलब्ध नहीं हैं।"
+  },
+  "Save as PDF opens a preview where you can name the file before downloading.": {
+    "gu": "PDF ખોલવા પર પૂર્વાવલોકન આવે છે, જ્યાં ડાઉનલોડ પહેલાં ફાઇલનું નામ આપી શકાય છે.",
+    "hi": "पीडीएफ चुनने पर एक पूर्वावलोकन खुलता है, जहाँ डाउनलोड से पहले फ़ाइल का नाम दे सकते हैं।"
+  },
+  "Report preview": {
+    "gu": "રિપોર્ટનું પૂર્વાવલોકન",
+    "hi": "रिपोर्ट का पूर्वावलोकन"
+  },
+  "This is the report as it will appear in the PDF. Name the file, then download it.": {
+    "gu": "PDFમાં રિપોર્ટ આ રીતે દેખાશે. ફાઇલને નામ આપો, પછી ડાઉનલોડ કરો.",
+    "hi": "पीडीएफ में रिपोर्ट इसी तरह दिखेगी। फ़ाइल का नाम दें, फिर डाउनलोड करें।"
+  },
+  "There is no report to preview. Finish an assessment first, then choose Save as PDF.": {
+    "gu": "પૂર્વાવલોકન માટે કોઈ રિપોર્ટ નથી. પહેલા મૂલ્યાંકન પૂરું કરો, પછી PDF તરીકે સાચવો પસંદ કરો.",
+    "hi": "पूर्वावलोकन के लिए कोई रिपोर्ट नहीं है। पहले आकलन पूरा करें, फिर पीडीएफ के रूप में सहेजें चुनें।"
+  },
+  "File name": {
+    "gu": "ફાઇલનું નામ",
+    "hi": "फ़ाइल का नाम"
+  },
+  "It will be saved as {name}": {
+    "gu": "{name} તરીકે સાચવાશે",
+    "hi": "इसे {name} के रूप में सहेजा जाएगा"
+  },
+  "Enter a file name. “.pdf” is added for you.": {
+    "gu": "ફાઇલનું નામ લખો. “.pdf” આપોઆપ ઉમેરાશે.",
+    "hi": "फ़ाइल का नाम लिखें। “.pdf” अपने आप जुड़ जाएगा।"
+  },
+  "The file name cannot be empty. Characters that are not allowed in file names are removed.": {
+    "gu": "ફાઇલનું નામ ખાલી ન હોઈ શકે. ફાઇલ નામમાં ન ચાલતા અક્ષરો કાઢી નાખવામાં આવે છે.",
+    "hi": "फ़ाइल का नाम खाली नहीं हो सकता। फ़ाइल नाम में न चलने वाले अक्षर हटा दिए जाते हैं।"
+  },
+  "Characters that are not allowed in file names were removed or replaced.": {
+    "gu": "ફાઇલ નામમાં ન ચાલતા અક્ષરો કાઢી નાખ્યા અથવા બદલ્યા છે.",
+    "hi": "फ़ाइल नाम में न चलने वाले अक्षर हटा दिए गए या बदल दिए गए हैं।"
+  },
+  "Download PDF": {
+    "gu": "PDF ડાઉનલોડ કરો",
+    "hi": "पीडीएफ डाउनलोड करें"
+  },
+  "Preparing PDF…": {
+    "gu": "PDF તૈયાર થઈ રહી છે…",
+    "hi": "पीडीएफ तैयार हो रही है…"
+  },
+  "Downloaded {name}": {
+    "gu": "{name} ડાઉનલોડ થઈ",
+    "hi": "{name} डाउनलोड हो गई"
+  },
+  "The PDF could not be created. Please try again.": {
+    "gu": "PDF બનાવી શકાઈ નથી. ફરી પ્રયત્ન કરો.",
+    "hi": "पीडीएफ नहीं बन सकी। कृपया फिर कोशिश करें।"
+  },
+  "Selected strategy": {
+    "gu": "પસંદ કરેલી વ્યૂહરચના",
+    "hi": "चुनी गई रणनीति"
+  },
+  "Household-wise rows are not kept after you leave this page. Upload the file again to see them.": {
+    "gu": "આ પાનું છોડ્યા પછી ઘર મુજબની હરોળો રાખવામાં આવતી નથી. જોવા માટે ફાઇલ ફરી અપલોડ કરો.",
+    "hi": "इस पेज को छोड़ने के बाद घर-वार पंक्तियाँ नहीं रखी जातीं। देखने के लिए फ़ाइल फिर से अपलोड करें।"
+  },
+  "Estimate using": {
+    "gu": "ખર્ચેલા પૈસાથી",
+    "hi": "खर्च किए पैसे से"
+  },
+  "money spent": {
+    "gu": "અંદાજ લગાવો",
+    "hi": "अनुमान लगाएँ"
+  },
+  "Nurseries and organisations near you": {
+    "gu": "તમારી નજીકની નર્સરીઓ અને સંસ્થાઓ",
+    "hi": "आपके पास की नर्सरियाँ और संस्थाएँ"
+  },
+  "Across Gujarat": {
+    "gu": "સમગ્ર ગુજરાતમાં",
+    "hi": "पूरे गुजरात में"
+  },
+  "Across India": {
+    "gu": "સમગ્ર ભારતમાં",
+    "hi": "पूरे भारत में"
+  },
+  "In and around Rajkot": {
+    "gu": "રાજકોટ અને તેની આસપાસ",
+    "hi": "राजकोट और उसके आसपास"
+  },
+  "Add a survival check": {
+    "gu": "જીવિત રહેલા છોડની તપાસ ઉમેરો",
+    "hi": "जीवित पौधों की जाँच जोड़ें"
+  },
+  "Add check": {
+    "gu": "તપાસ ઉમેરો",
+    "hi": "जाँच जोड़ें"
+  },
+  "After the drive": {
+    "gu": "અભિયાન પછી",
+    "hi": "अभियान के बाद"
+  },
+  "Alive at last check": {
+    "gu": "છેલ્લી તપાસે જીવિત",
+    "hi": "पिछली जाँच में जीवित"
+  },
+  "Alive cannot be more than the number planted.": {
+    "gu": "જીવિત છોડ વાવેલા છોડથી વધુ ન હોઈ શકે.",
+    "hi": "जीवित पौधे लगाए गए पौधों से अधिक नहीं हो सकते।"
+  },
+  "All": {
+    "gu": "બધા",
+    "hi": "सभी"
+  },
+  "All fields are optional, but enter at least a name, a date, a place or a number of saplings.": {
+    "gu": "બધી વિગતો વૈકલ્પિક છે, પણ ઓછામાં ઓછું નામ, તારીખ, જગ્યા અથવા છોડની સંખ્યા લખો.",
+    "hi": "सभी जानकारी वैकल्पिक है, लेकिन कम से कम नाम, तारीख, जगह या पौधों की संख्या लिखें।"
+  },
+  "All survival checks": {
+    "gu": "જીવિત રહેવાની બધી તપાસ",
+    "hi": "जीवित रहने की सभी जाँचें"
+  },
+  "An earlier planting record is kept: {n} planted on {date}. Marking it planted again will start from it.": {
+    "gu": "અગાઉનો વાવેતર રેકોર્ડ સચવાયો છે: {date} ના રોજ {n} વાવ્યા. ફરી વાવેલું ચિહ્નિત કરશો તો તેનાથી શરૂ થશે.",
+    "hi": "पहले का रोपण रिकॉर्ड सुरक्षित है: {date} को {n} लगाए गए। फिर से रोपित चिह्नित करने पर यहीं से शुरू होगा।"
+  },
+  "Area": {
+    "gu": "વિસ્તાર",
+    "hi": "क्षेत्र"
+  },
+  "Back to my drives": {
+    "gu": "મારા અભિયાનો પર પાછા",
+    "hi": "मेरे अभियानों पर वापस"
+  },
+  "Back to organisations": {
+    "gu": "સંસ્થાઓ પર પાછા",
+    "hi": "संस्थाओं पर वापस"
+  },
+  "Back to planned": {
+    "gu": "આયોજિત પર પાછા",
+    "hi": "योजना पर वापस"
+  },
+  "Back to planned keeps the planting record and survival checks. They show again if you mark the drive as planted.": {
+    "gu": "“આયોજિત પર પાછા” વાવેતર રેકોર્ડ અને તપાસ સાચવી રાખે છે. અભિયાનને ફરી વાવેલું ચિહ્નિત કરશો તો તે ફરી દેખાશે.",
+    "hi": "“योजना पर वापस” रोपण रिकॉर्ड और जाँचें सुरक्षित रखता है। अभियान को फिर से रोपित चिह्नित करने पर वे दोबारा दिखेंगी।"
+  },
+  "Banyan": {
+    "gu": "વડ",
+    "hi": "बरगद"
+  },
+  "Peepal": {
+    "gu": "પીપળો",
+    "hi": "पीपल"
+  },
+  "False Ashoka (Mast Tree)": {
+    "gu": "આસોપાલવ (મસ્ટ ટ્રી)",
+    "hi": "अशोक (मस्त वृक्ष)"
+  },
+  "Call": {
+    "gu": "ફોન કરો",
+    "hi": "फ़ोन करें"
+  },
+  "Cancel": {
+    "gu": "રદ કરો",
+    "hi": "रद्द करें"
+  },
+  "Carbon Chain does not send anything. These buttons open your own apps with this message, and you review and send it there.": {
+    "gu": "Carbon Chain કંઈ મોકલતું નથી. આ બટનો તમારી પોતાની એપ આ સંદેશ સાથે ખોલે છે, અને ત્યાં તમે તપાસીને મોકલો છો.",
+    "hi": "Carbon Chain कुछ नहीं भेजता। ये बटन आपके अपने ऐप को इस संदेश के साथ खोलते हैं, और वहाँ आप जाँचकर भेजते हैं।"
+  },
+  "Change the plan": {
+    "gu": "યોજના બદલો",
+    "hi": "योजना बदलें"
+  },
+  "Choose a valid date.": {
+    "gu": "માન્ય તારીખ પસંદ કરો.",
+    "hi": "मान्य तारीख चुनें।"
+  },
+  "Choose an organisation or On our own.": {
+    "gu": "સંસ્થા અથવા “જાતે” પસંદ કરો.",
+    "hi": "संस्था या “हम खुद” चुनें।"
+  },
+  "Close": {
+    "gu": "બંધ કરો",
+    "hi": "बंद करें"
+  },
+  "Contact": {
+    "gu": "સંપર્ક",
+    "hi": "संपर्क"
+  },
+  "Copied. Paste it into any app.": {
+    "gu": "નકલ થઈ ગઈ. કોઈ પણ એપમાં પેસ્ટ કરો.",
+    "hi": "कॉपी हो गया। किसी भी ऐप में पेस्ट करें।"
+  },
+  "Copy": {
+    "gu": "નકલ કરો",
+    "hi": "कॉपी करें"
+  },
+  "Could not copy. Select the text and copy it yourself.": {
+    "gu": "નકલ થઈ શકી નહીં. લખાણ પસંદ કરીને જાતે નકલ કરો.",
+    "hi": "कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।"
+  },
+  "Date checked": {
+    "gu": "તપાસ્યાની તારીખ",
+    "hi": "जाँच की तारीख"
+  },
+  "Date of planting": {
+    "gu": "વાવેતરની તારીખ",
+    "hi": "रोपण की तारीख"
+  },
+  "Date of the check": {
+    "gu": "તપાસની તારીખ",
+    "hi": "जाँच की तारीख"
+  },
+  "Day (choose from the calendar)": {
+    "gu": "દિવસ (કેલેન્ડરમાંથી પસંદ કરો)",
+    "hi": "दिन (कैलेंडर से चुनें)"
+  },
+  "Delete": {
+    "gu": "કાઢી નાખો",
+    "hi": "हटाएँ"
+  },
+  "Delete this drive": {
+    "gu": "આ અભિયાન કાઢી નાખો",
+    "hi": "यह अभियान हटाएँ"
+  },
+  "Delete this drive?": {
+    "gu": "આ અભિયાન કાઢી નાખવું છે?",
+    "hi": "क्या यह अभियान हटाना है?"
+  },
+  "Discover organisations, participate in plantation drives, and keep track of the trees you plant.": {
+    "gu": "સંસ્થાઓ શોધો, વૃક્ષારોપણ અભિયાનોમાં ભાગ લો અને તમે વાવેલા વૃક્ષોનો હિસાબ રાખો.",
+    "hi": "संस्थाएँ खोजें, वृक्षारोपण अभियानों में भाग लें और अपने लगाए पेड़ों का हिसाब रखें।"
+  },
+  "Drive": {
+    "gu": "અભિયાન",
+    "hi": "अभियान"
+  },
+  "Drive name": {
+    "gu": "અભિયાનનું નામ",
+    "hi": "अभियान का नाम"
+  },
+  "Enter at least a name, a date, a place or a number of saplings.": {
+    "gu": "ઓછામાં ઓછું નામ, તારીખ, જગ્યા અથવા છોડની સંખ્યા લખો.",
+    "hi": "कम से कम नाम, तारीख, जगह या पौधों की संख्या लिखें।"
+  },
+  "Enter how many saplings are alive.": {
+    "gu": "કેટલા છોડ જીવિત છે તે લખો.",
+    "hi": "कितने पौधे जीवित हैं, यह लिखें।"
+  },
+  "Enter how many saplings were planted.": {
+    "gu": "કેટલા છોડ વાવ્યા તે લખો.",
+    "hi": "कितने पौधे लगाए गए, यह लिखें।"
+  },
+  "Enter the number alive as a whole number.": {
+    "gu": "જીવિત છોડની સંખ્યા પૂર્ણાંકમાં લખો.",
+    "hi": "जीवित पौधों की संख्या पूर्ण संख्या में लिखें।"
+  },
+  "Enter the number of saplings as a whole number, 0 to 1,000,000.": {
+    "gu": "છોડની સંખ્યા પૂર્ણાંકમાં લખો, 0 થી 1,000,000.",
+    "hi": "पौधों की संख्या पूर्ण संख्या में लिखें, 0 से 1,000,000।"
+  },
+  "Enter the number planted as a whole number, 0 to 1,000,000.": {
+    "gu": "વાવેલા છોડની સંખ્યા પૂર્ણાંકમાં લખો, 0 થી 1,000,000.",
+    "hi": "लगाए गए पौधों की संख्या पूर्ण संख्या में लिखें, 0 से 1,000,000।"
+  },
+  "Filter organisations": {
+    "gu": "સંસ્થાઓ ગાળો",
+    "hi": "संस्थाएँ छाँटें"
+  },
+  "Find organisations": {
+    "gu": "સંસ્થાઓ શોધો",
+    "hi": "संस्थाएँ खोजें"
+  },
+  "Following your trees": {
+    "gu": "તમારા વૃક્ષોને અનુસરવા",
+    "hi": "अपने पेड़ों को ट्रैक करना"
+  },
+  "Hello {org},": {
+    "gu": "નમસ્તે {org},",
+    "hi": "नमस्ते {org},"
+  },
+  "Hello,": {
+    "gu": "નમસ્તે,",
+    "hi": "नमस्ते,"
+  },
+  "Hope to see you there!": {
+    "gu": "ત્યાં મળીશું એવી આશા!",
+    "hi": "वहाँ मिलने की उम्मीद है!"
+  },
+  "I am planning a plantation drive and would like to know whether you can help.": {
+    "gu": "હું વૃક્ષારોપણ અભિયાનનું આયોજન કરું છું અને જાણવા માગું છું કે તમે મદદ કરી શકશો કે કેમ.",
+    "hi": "मैं एक वृक्षारोपण अभियान की योजना बना रहा/रही हूँ और जानना चाहता/चाहती हूँ कि क्या आप मदद कर सकते हैं।"
+  },
+  "I am planning a plantation drive and would like you to join.": {
+    "gu": "હું વૃક્ષારોપણ અભિયાનનું આયોજન કરું છું અને તમે જોડાઓ એવું ઇચ્છું છું.",
+    "hi": "मैं एक वृक्षारोपण अभियान की योजना बना रहा/रही हूँ और चाहता/चाहती हूँ कि आप जुड़ें।"
+  },
+  "I found your organisation through Carbon Chain. I would like to plant trees with you. Could you please tell me how I can take part and what is available?": {
+    "gu": "મને તમારી સંસ્થા Carbon Chain દ્વારા મળી. હું તમારી સાથે વૃક્ષો વાવવા માગું છું. કૃપા કરીને જણાવશો કે હું કેવી રીતે ભાગ લઈ શકું અને શું ઉપલબ્ધ છે?",
+    "hi": "मुझे आपकी संस्था Carbon Chain के ज़रिए मिली। मैं आपके साथ पेड़ लगाना चाहता/चाहती हूँ। कृपया बताएँ कि मैं कैसे भाग ले सकता/सकती हूँ और क्या उपलब्ध है?"
+  },
+  "Latest survival check": {
+    "gu": "છેલ્લી તપાસ",
+    "hi": "पिछली जाँच"
+  },
+  "Main activity": {
+    "gu": "મુખ્ય પ્રવૃત્તિ",
+    "hi": "मुख्य गतिविधि"
+  },
+  "Mark as planted": {
+    "gu": "વાવેલું ચિહ્નિત કરો",
+    "hi": "रोपित चिह्नित करें"
+  },
+  "Message (you can edit it)": {
+    "gu": "સંદેશ (તમે બદલી શકો છો)",
+    "hi": "संदेश (आप इसे बदल सकते हैं)"
+  },
+  "Message to {org}": {
+    "gu": "{org} ને સંદેશ",
+    "hi": "{org} को संदेश"
+  },
+  "My Plantation Drives": {
+    "gu": "મારા વૃક્ષારોપણ અભિયાનો",
+    "hi": "मेरे वृक्षारोपण अभियान"
+  },
+  "Newly planted saplings are not included in your carbon results. Only established trees count, once they have grown and you enter them in the Tree count step.": {
+    "gu": "નવા વાવેલા છોડ તમારા કાર્બન પરિણામોમાં ગણાતા નથી. ફક્ત સ્થાપિત વૃક્ષો જ ગણાય છે, જ્યારે તે ઉછરી જાય અને તમે તેમને વૃક્ષ ગણતરીના પગલામાં લખો.",
+    "hi": "नए लगाए गए पौधे आपके कार्बन परिणामों में शामिल नहीं होते। केवल स्थापित पेड़ गिने जाते हैं, जब वे बड़े हो जाएँ और आप उन्हें पेड़ों की गिनती वाले चरण में दर्ज करें।"
+  },
+  "No offering is recorded yet.": {
+    "gu": "હજી કોઈ સેવા નોંધાઈ નથી.",
+    "hi": "अभी कोई सेवा दर्ज नहीं है।"
+  },
+  "No organisation matches this filter. Choose All to see every organisation.": {
+    "gu": "આ ગાળક સાથે કોઈ સંસ્થા મળતી નથી. બધી સંસ્થાઓ જોવા “બધા” પસંદ કરો.",
+    "hi": "इस फ़िल्टर से कोई संस्था नहीं मिलती। सभी संस्थाएँ देखने के लिए “सभी” चुनें।"
+  },
+  "No public contact details are on record for this organisation.": {
+    "gu": "આ સંસ્થાની કોઈ જાહેર સંપર્ક વિગતો નોંધાયેલી નથી.",
+    "hi": "इस संस्था की कोई सार्वजनिक संपर्क जानकारी दर्ज नहीं है।"
+  },
+  "No public email address is on record for this organisation, so choose who to send it to in your email app.": {
+    "gu": "આ સંસ્થાનું કોઈ જાહેર ઇમેઇલ સરનામું નોંધાયેલું નથી, તેથી તમારી ઇમેઇલ એપમાં કોને મોકલવું તે પસંદ કરો.",
+    "hi": "इस संस्था का कोई सार्वजनिक ईमेल पता दर्ज नहीं है, इसलिए अपने ईमेल ऐप में चुनें कि किसे भेजना है।"
+  },
+  "No survival check yet.": {
+    "gu": "હજી કોઈ તપાસ નથી.",
+    "hi": "अभी कोई जाँच नहीं है।"
+  },
+  "Not chosen yet": {
+    "gu": "હજી પસંદ કર્યું નથી",
+    "hi": "अभी चुना नहीं गया"
+  },
+  "Not confirmed": {
+    "gu": "પુષ્ટિ થઈ નથી",
+    "hi": "पुष्टि नहीं हुई"
+  },
+  "Notes": {
+    "gu": "નોંધ",
+    "hi": "टिप्पणी"
+  },
+  "Number of saplings": {
+    "gu": "છોડની સંખ્યા",
+    "hi": "पौधों की संख्या"
+  },
+  "Official tracking information": {
+    "gu": "સત્તાવાર ટ્રેકિંગ માહિતી",
+    "hi": "आधिकारिक ट्रैकिंग जानकारी"
+  },
+  "On our own": {
+    "gu": "જાતે",
+    "hi": "हम खुद"
+  },
+  "Online tracking": {
+    "gu": "ઓનલાઇન ટ્રેકિંગ",
+    "hi": "ऑनलाइन ट्रैकिंग"
+  },
+  "Open in OpenStreetMap": {
+    "gu": "OpenStreetMap માં ખોલો",
+    "hi": "OpenStreetMap में खोलें"
+  },
+  "Organisations": {
+    "gu": "સંસ્થાઓ",
+    "hi": "संस्थाएँ"
+  },
+  "Percentage not available because the planted count is zero.": {
+    "gu": "વાવેલી સંખ્યા શૂન્ય હોવાથી ટકાવારી ઉપલબ્ધ નથી.",
+    "hi": "रोपित संख्या शून्य होने के कारण प्रतिशत उपलब्ध नहीं है।"
+  },
+  "Place": {
+    "gu": "જગ્યા",
+    "hi": "जगह"
+  },
+  "Plan a drive": {
+    "gu": "અભિયાનનું આયોજન કરો",
+    "hi": "अभियान की योजना बनाएँ"
+  },
+  "Plan a plantation drive to keep its date, place and saplings in one place, then note how many survive.": {
+    "gu": "વૃક્ષારોપણ અભિયાનનું આયોજન કરો, જેથી તારીખ, જગ્યા અને છોડ એક જ જગ્યાએ રહે, પછી કેટલા જીવે છે તે નોંધો.",
+    "hi": "वृक्षारोपण अभियान की योजना बनाएँ ताकि तारीख, जगह और पौधे एक जगह रहें, फिर नोट करें कि कितने जीवित हैं।"
+  },
+  "Planned": {
+    "gu": "આયોજિત",
+    "hi": "योजना बनी"
+  },
+  "Plant trees with an organisation": {
+    "gu": "સંસ્થા સાથે વૃક્ષો વાવો",
+    "hi": "संस्था के साथ पेड़ लगाएँ"
+  },
+  "Plant with an organisation": {
+    "gu": "સંસ્થા સાથે વાવો",
+    "hi": "संस्था के साथ लगाएँ"
+  },
+  "Plantation activities and programmes": {
+    "gu": "વૃક્ષારોપણ પ્રવૃત્તિઓ અને કાર્યક્રમો",
+    "hi": "वृक्षारोपण गतिविधियाँ और कार्यक्रम"
+  },
+  "Plantation drive": {
+    "gu": "વૃક્ષારોપણ અભિયાન",
+    "hi": "वृक्षारोपण अभियान"
+  },
+  "Planted": {
+    "gu": "વાવ્યું",
+    "hi": "रोपित"
+  },
+  "Planting trees with you": {
+    "gu": "તમારી સાથે વૃક્ષારોપણ",
+    "hi": "आपके साथ वृक्षारोपण"
+  },
+  "Plants for you": {
+    "gu": "તમારા માટે વાવેતર",
+    "hi": "आपके लिए रोपण"
+  },
+  "Please contact the organisation and confirm availability and details before visiting or participating.": {
+    "gu": "મુલાકાત લેતા કે ભાગ લેતા પહેલાં કૃપા કરીને સંસ્થાનો સંપર્ક કરીને ઉપલબ્ધતા અને વિગતોની પુષ્ટિ કરો.",
+    "hi": "जाने या भाग लेने से पहले कृपया संस्था से संपर्क करके उपलब्धता और जानकारी की पुष्टि करें।"
+  },
+  "Please let me know what is possible. Thank you.": {
+    "gu": "કૃપા કરીને જણાવો કે શું શક્ય છે. આભાર.",
+    "hi": "कृपया बताएँ कि क्या संभव है। धन्यवाद।"
+  },
+  "Remove": {
+    "gu": "કાઢી નાખો",
+    "hi": "हटाएँ"
+  },
+  "Remove check": {
+    "gu": "તપાસ કાઢી નાખો",
+    "hi": "जाँच हटाएँ"
+  },
+  "Remove this survival check?": {
+    "gu": "આ તપાસ કાઢી નાખવી છે?",
+    "hi": "क्या यह जाँच हटानी है?"
+  },
+  "Saplings": {
+    "gu": "છોડ",
+    "hi": "पौधे"
+  },
+  "Saplings actually planted": {
+    "gu": "ખરેખર વાવેલા છોડ",
+    "hi": "वास्तव में लगाए गए पौधे"
+  },
+  "Saplings alive": {
+    "gu": "જીવિત છોડ",
+    "hi": "जीवित पौधे"
+  },
+  "Save drive": {
+    "gu": "અભિયાન સાચવો",
+    "hi": "अभियान सहेजें"
+  },
+  "Send by email": {
+    "gu": "ઇમેઇલથી મોકલો",
+    "hi": "ईमेल से भेजें"
+  },
+  "Send it to {org}": {
+    "gu": "{org} ને મોકલો",
+    "hi": "{org} को भेजें"
+  },
+  "Share the plan": {
+    "gu": "યોજના શેર કરો",
+    "hi": "योजना साझा करें"
+  },
+  "Share…": {
+    "gu": "શેર કરો…",
+    "hi": "साझा करें…"
+  },
+  "Show on the map": {
+    "gu": "નકશા પર બતાવો",
+    "hi": "नक्शे पर दिखाएँ"
+  },
+  "Some saved drive information could not be read and was skipped.": {
+    "gu": "સાચવેલી કેટલીક અભિયાન માહિતી વાંચી શકાઈ નહીં અને છોડી દેવાઈ.",
+    "hi": "सहेजी गई कुछ अभियान जानकारी पढ़ी नहीं जा सकी और छोड़ दी गई।"
+  },
+  "Sources": {
+    "gu": "સ્રોત",
+    "hi": "स्रोत"
+  },
+  "Take part": {
+    "gu": "ભાગ લો",
+    "hi": "भाग लें"
+  },
+  "Thank you.": {
+    "gu": "આભાર.",
+    "hi": "धन्यवाद।"
+  },
+  "The check cannot be before the planting date.": {
+    "gu": "તપાસ વાવેતરની તારીખ પહેલાંની ન હોઈ શકે.",
+    "hi": "जाँच रोपण की तारीख से पहले की नहीं हो सकती।"
+  },
+  "The check on {date} ({n} alive) will be removed.": {
+    "gu": "{date} ની તપાસ ({n} જીવિત) કાઢી નાખવામાં આવશે.",
+    "hi": "{date} की जाँच ({n} जीवित) हटा दी जाएगी।"
+  },
+  "The name can be at most 80 characters.": {
+    "gu": "નામ વધુમાં વધુ 80 અક્ષરનું હોઈ શકે.",
+    "hi": "नाम अधिकतम 80 अक्षरों का हो सकता है।"
+  },
+  "The notes can be at most 500 characters.": {
+    "gu": "નોંધ વધુમાં વધુ 500 અક્ષરની હોઈ શકે.",
+    "hi": "टिप्पणी अधिकतम 500 अक्षरों की हो सकती है।"
+  },
+  "The place can be at most 120 characters.": {
+    "gu": "જગ્યા વધુમાં વધુ 120 અક્ષરની હોઈ શકે.",
+    "hi": "जगह अधिकतम 120 अक्षरों की हो सकती है।"
+  },
+  "To achieve this strategy, you need {n} established trees. Newly planted saplings count only after they have grown and you enter them in the Tree count step.": {
+    "gu": "આ વ્યૂહરચના પૂરી કરવા માટે તમને {n} સ્થાપિત વૃક્ષો જોઈએ. નવા વાવેલા છોડ ઉછરી જાય અને તમે તેમને વૃક્ષ ગણતરીના પગલામાં લખો પછી જ ગણાય છે.",
+    "hi": "इस रणनीति को पूरा करने के लिए आपको {n} स्थापित पेड़ चाहिए। नए लगाए पौधे तभी गिने जाते हैं जब वे बड़े हो जाएँ और आप उन्हें पेड़ों की गिनती वाले चरण में दर्ज करें।"
+  },
+  "Untitled drive": {
+    "gu": "નામ વગરનું અભિયાન",
+    "hi": "बिना नाम का अभियान"
+  },
+  "View profile": {
+    "gu": "પ્રોફાઇલ જુઓ",
+    "hi": "प्रोफ़ाइल देखें"
+  },
+  "We could not find that drive on this device.": {
+    "gu": "આ ઉપકરણ પર તે અભિયાન મળ્યું નથી.",
+    "hi": "इस डिवाइस पर वह अभियान नहीं मिला।"
+  },
+  "We could not find that organisation.": {
+    "gu": "તે સંસ્થા મળી નથી.",
+    "hi": "वह संस्था नहीं मिली।"
+  },
+  "Website": {
+    "gu": "વેબસાઇટ",
+    "hi": "वेबसाइट"
+  },
+  "What it offers": {
+    "gu": "તે શું આપે છે",
+    "hi": "यह क्या देती है"
+  },
+  "Write a message": {
+    "gu": "સંદેશ લખો",
+    "hi": "संदेश लिखें"
+  },
+  "Write an email": {
+    "gu": "ઇમેઇલ લખો",
+    "hi": "ईमेल लिखें"
+  },
+  "You have not planned any drive yet.": {
+    "gu": "તમે હજી કોઈ અભિયાનનું આયોજન કર્યું નથી.",
+    "hi": "आपने अभी तक कोई अभियान नहीं बनाया है।"
+  },
+  "You planned {planned} saplings but entered {n}. Press “Mark as planted” again if that is correct.": {
+    "gu": "તમે {planned} છોડનું આયોજન કર્યું હતું પણ {n} લખ્યા. જો સાચું હોય તો ફરી “વાવેલું ચિહ્નિત કરો” દબાવો.",
+    "hi": "आपने {planned} पौधों की योजना बनाई थी लेकिन {n} लिखे। यदि सही है तो फिर से “रोपित चिह्नित करें” दबाएँ।"
+  },
+  "Your browser is not allowing Carbon Chain to save on this device, so your drives will be lost when you leave this page.": {
+    "gu": "તમારું બ્રાઉઝર Carbon Chain ને આ ઉપકરણ પર સાચવવા દેતું નથી, તેથી આ પાનું છોડતાં તમારા અભિયાનો ખોવાઈ જશે.",
+    "hi": "आपका ब्राउज़र Carbon Chain को इस डिवाइस पर सहेजने नहीं दे रहा, इसलिए इस पेज को छोड़ते ही आपके अभियान खो जाएँगे।"
+  },
+  "Your drives are kept only on this device. They are not sent anywhere.": {
+    "gu": "તમારા અભિયાનો ફક્ત આ ઉપકરણ પર રહે છે. તે ક્યાંય મોકલાતા નથી.",
+    "hi": "आपके अभियान केवल इसी डिवाइस पर रहते हैं। वे कहीं नहीं भेजे जाते।"
+  },
+  "Your plantation drives": {
+    "gu": "તમારા વૃક્ષારોપણ અભિયાનો",
+    "hi": "आपके वृक्षारोपण अभियान"
+  },
+  "of those planted": {
+    "gu": "વાવેલામાંથી",
+    "hi": "लगाए गए में से"
+  },
+  "{n} alive": {
+    "gu": "{n} જીવિત",
+    "hi": "{n} जीवित"
+  },
+  "{n} plantation drives planned": {
+    "gu": "{n} વૃક્ષારોપણ અભિયાનો આયોજિત",
+    "hi": "{n} वृक्षारोपण अभियान नियोजित"
+  },
+  "{n} saplings planted on {date}.": {
+    "gu": "{date} ના રોજ {n} છોડ વાવ્યા.",
+    "hi": "{date} को {n} पौधे लगाए गए।"
+  },
+  "“{name}” and its planting and survival records will be removed from this device. This cannot be undone.": {
+    "gu": "“{name}” અને તેના વાવેતર તથા જીવિત રહેવાના રેકોર્ડ આ ઉપકરણમાંથી કાઢી નાખવામાં આવશે. આ પાછું લઈ શકાશે નહીં.",
+    "hi": "“{name}” और उसके रोपण व जीवित रहने के रिकॉर्ड इस डिवाइस से हटा दिए जाएँगे। इसे वापस नहीं किया जा सकता।"
   }
 }

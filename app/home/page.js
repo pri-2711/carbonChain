@@ -5,6 +5,7 @@ import Logo from "@/components/Logo";
 import EarthScene from "@/components/art/EarthScene";
 import GroveScene from "@/components/art/GroveScene";
 import SolarScene from "@/components/art/SolarScene";
+import HomeCard from "@/components/plant/HomeCard";
 
 export const metadata = { title: "Carbon Chain: calculate your carbon footprint" };
 
@@ -105,6 +106,8 @@ export default function LandingPage() {
           ))}
         </div>
       </section>
+
+      <HomeCard />
 
       <section className="mx-auto flex w-full max-w-[1160px] flex-col items-center gap-7 rounded-[32px] bg-[#E4F0DA] px-6 py-16 text-center">
         <h2 className="max-w-[640px] font-heading text-[34px] leading-tight font-extrabold text-forest">

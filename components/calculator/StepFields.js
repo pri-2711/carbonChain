@@ -11,6 +11,8 @@ import { BillGuide, RooftopArt } from "./StepArt";
 
 const FUEL_ICONS = { lpgCylinders: "cylinder", png: "pipe", wood: "log", petrol: "drop", diesel: "car", cng: "cylinder" };
 const ESTIMATE_BUTTON = "min-h-11 cursor-pointer self-start rounded-full border-[1.5px] border-[#C5D6CB] bg-surface px-4 text-[13px] font-semibold text-forest";
+// The three vehicle-fuel buttons: dark forest green, white text, two centred lines.
+const FUEL_ESTIMATE_BUTTON = "min-h-11 cursor-pointer self-start rounded-full border-[1.5px] border-[#173D32] bg-[#173D32] px-4 py-1.5 text-center text-[13px] leading-tight font-semibold text-white";
 const NOTE = "rounded-xl bg-[#EAF3E3] px-3 py-2 text-[13px] font-semibold text-forest";
 
 function TotalCapacity({ values }) {
@@ -76,6 +78,7 @@ function ElectricityEstimate({ values, onChange, onTouch, electricity }) {
             <p role="status" className={NOTE}>{t("Automatic estimation is not available for your area. Please enter the units from your bill.")}</p>
           ) : (
             <>
+              {electricity.assumed && <p role="status" className={NOTE}>{t("We could not confirm what kind of place {place} is, so it is treated as a village. If it is a town or city, enter the units from your bill instead.", { place: <span key="p" lang="en">{electricity.place}</span> })}</p>}
               {spend}
               {has(values, "kwh") ? (
                 estimate && <p role="status" className={NOTE}>{t("Your units are used, not the estimate of {n} kWh.", { n: Math.round(estimate.kwh) })}</p>
@@ -121,7 +124,7 @@ function FuelCard({ fuel, values, onChange, onTouch, onPreset, prices }) {
       <NumberField name={fuel} value={has(values, fuel) || values[fuel] ? values[fuel] : estimate === null ? "" : showNumber(estimate)}
         estimated={!values[fuel] && estimate !== null} onChange={onChange} onTouch={onTouch} />
       <div className="flex flex-col gap-3">
-        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} data-estimate={fuel} className={ESTIMATE_BUTTON}>{t("Estimate using money spent")}</button>
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} data-estimate={fuel} className={FUEL_ESTIMATE_BUTTON}><span className="block">{t("Estimate using")}</span>{" "}<span className="block">{t("money spent")}</span></button>
         {open && (
           <div className="fade flex flex-col gap-3 rounded-2xl bg-[#F3F8EF] p-3.5">
             {reference ? (
