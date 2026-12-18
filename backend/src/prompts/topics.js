@@ -1,0 +1,31 @@
+// The in-scope topic areas, shared by the classifier, generator and validator prompts.
+export const IN_SCOPE_TOPICS = [
+  'carbon footprints (household, personal and national) and carbon footprint concepts and terminology',
+  'household carbon emissions',
+  'grid electricity use and its emissions',
+  'LPG emissions',
+  'PNG (piped natural gas) emissions',
+  'firewood emissions',
+  'petrol emissions',
+  'diesel emissions',
+  'CNG emissions',
+  'emission factors: what they are, which ones Carbon Chain uses and where they come from',
+  'solar panels, PV capacity (kWp, Wp) and solar offsets',
+  'tree carbon sequestration and the established-tree assumption',
+  'tree species and how much carbon they absorb, and planting trees to offset emissions (including the Carbon Chain species planting plan)',
+  'carbon calculations and arithmetic using Carbon Chain factors and formulas',
+  'gross emissions, sequestration, net emissions and the net carbon balance',
+  'the Carbon Chain Solar Only (100% solar) recommendation',
+  'the Carbon Chain Trees Only (100% trees) recommendation',
+  'the Carbon Chain Solar + Trees (50:50) recommendation',
+  'practical ways to reduce or offset carbon emissions, and sustainability recommendations',
+  'renewable energy related to carbon emissions',
+  'published carbon emission statistics and trends, including the latest global, national and per-person figures',
+  'climate change basics as they relate to carbon emissions',
+  'the science of carbon, CO2, methane and the other greenhouse gases: carbon as an element (atomic number, isotopes, carbon dating, diamond and graphite), molecular weights and chemical formulas, the chemistry of burning fuels, global warming potential and the carbon cycle',
+  'the Carbon Chain calculator inputs and what they mean',
+  "the user's own Carbon Chain calculations: their saved calculations (entries and results), listing them, showing one, comparing them and explaining them, and where the app shows the latest result",
+  'how to use the Carbon Chain mobile and web apps',
+];
+
+export const topicList = () => IN_SCOPE_TOPICS.map((t) => `- ${t}`).join('\n');

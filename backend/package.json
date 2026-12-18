@@ -1,0 +1,33 @@
+{
+  "name": "carbon-chain-ai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carbon Chain AI chat backend shared by the Carbon Chain mobile and web apps.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1 \"tests/unit/*.test.js\" \"tests/integration/*.test.js\"",
+    "test:live": "node --test --test-concurrency=1 \"tests/live/*.test.js\"",
+    "check:groq": "node scripts/check-groq.js",
+    "check:guardrails": "node ../scripts/chat-guardrail-check.js",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  }
+}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useT } from "@/components/i18n/LanguageProvider";
 import Icon from "@/components/Icon";
-import { derivedKwp, FIELDS, FUELS, has, LPG_CHOICES, LPG_CYLINDER_KG, showNumber, STEPS } from "@/lib/entries";
+import { derivedKwp, FIELDS, kwpToWp, FUELS, has, LPG_CHOICES, LPG_CYLINDER_KG, showNumber, STEPS } from "@/lib/entries";
 import { estimateKwh } from "@/lib/tariff";
 import BillUpload from "./BillUpload";
 import NumberField from "./NumberField";
@@ -24,7 +24,7 @@ function TotalCapacity({ values }) {
       <output className="text-2xl font-bold text-forest tabular-nums">{total === null ? "—" : `${showNumber(total)} kWp`}</output>
       <span className="text-[13px] text-muted">
         {total === null ? t("Enter the number of panels and the capacity of one panel.")
-          : t("{n} panels × {wp} Wp", { n: values.panels, wp: values.wp })}
+          : t("{n} panels × {wp} Wp", { n: values.panels, wp: kwpToWp(values.wp) })}
       </span>
     </div>
   );

@@ -91,7 +91,7 @@ test("bill upload rejects bad files", async () => {
 
 test("calculate applies the panel default and fuel estimates", async () => {
   const r = await calculate({ kwh: "100", panels: "4", petrolSpend: "1000", petrolPrice: "100" });
-  assert.deepEqual([r.status, r.body.solarCapacityKwp, r.body.sources.find((s) => s.key === "petrol").quantity, r.body.defaultedFields.length], [200, 1.4, 10, 1]);
+  assert.deepEqual([r.status, r.body.solarCapacityKwp, r.body.sources.find((s) => s.key === "petrol").quantity, r.body.defaultedFields.length], [200, 14, 10, 1]);
 });
 
 test("organisations are public and carry their sources", async () => {

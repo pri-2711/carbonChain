@@ -118,7 +118,7 @@ await shot("vehicle-open.png");
 await click("Estimate using money spent", "[data-estimate=cng]"); await fill("#cngSpend", "989.5");
 check("vehicle: petrol, diesel and CNG estimate buttons are #173D32 with white text on two lines", await js(`(() => ['petrol','diesel','cng'].every(k => { const b = document.querySelector('[data-estimate=' + k + ']'); const cs = getComputedStyle(b); const spans = [...b.querySelectorAll('span')]; return cs.backgroundColor === 'rgb(23, 61, 50)' && cs.color === 'rgb(255, 255, 255)' && cs.textAlign === 'center' && spans.length === 2 && spans[0].textContent === 'Estimate using' && spans[1].textContent === 'money spent' && spans[1].getBoundingClientRect().top > spans[0].getBoundingClientRect().top && b.textContent === 'Estimate using money spent'; }))()`));
 check("CNG: ₹989.50 ÷ ₹98.95 fills 10 kg", await js("document.querySelector('#cng').value") === "10", await js("document.querySelector('#cng').value"));
-await step(4); await fill("#panels", "2"); await step(5); await fill("#trees", "1");
+await step(4); await fill("#panels", "2"); await fill("#wp", "0.35"); await step(5); await fill("#trees", "1");
 await review();
 t = await main();
 check("results: name in the heading", t.includes("Asha Patel’s Carbon Footprint Report"), t.slice(0, 200));

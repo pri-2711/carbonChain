@@ -8,7 +8,7 @@ export function methodRows(method, t) {
   const { solarPerKwp, solarYield, gridFactor, periodMonths, treeFactor, lpgCylinderKg } = method;
   return [
     [t("Gross emissions"), t("Sum of quantity × emission factor for the seven sources")],
-    [t("Solar capacity"), t("Number of panels × capacity of one panel (Wp) ÷ 1000 = kWp")],
+    [t("Solar capacity"), t("Number of panels × capacity of one panel (kWp) = kWp")],
     [t("LPG"), t("Cylinders × {kg} kg", { kg: num(lpgCylinderKg) })],
     [t("Panel capacity"), t("A blank panel capacity is taken as {wp} Wp.", { wp: num(method.defaultPanelWp) })],
     [t("Vehicle fuel"), t("The actual quantity is used when entered. Otherwise it is estimated from the money spent.")],

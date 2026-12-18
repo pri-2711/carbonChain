@@ -33,3 +33,10 @@ body {
 /* Gujarati and Devanagari letters must not be tightened and need more line height. */
 :root:lang(gu) *, :root:lang(hi) * { letter-spacing: normal !important; }
 :root:lang(gu) :is(h1, h2, h3), :root:lang(hi) :is(h1, h2, h3) { line-height: 1.35 !important; }
+
+/* Carbon Chain AI chat: placed with plain CSS so it stays at the bottom right of the screen on every page. */
+.chat-fab { padding: 0; border: 0; position: fixed; right: 24px; bottom: 24px; z-index: 2147483000; }
+.chat-panel { position: fixed; right: 24px; bottom: 96px; z-index: 2147483000; width: 390px; height: min(560px, calc(100dvh - 120px)); }
+@media (max-width: 520px) {
+  .chat-panel { right: 12px; left: 12px; bottom: 84px; width: auto; }
+}

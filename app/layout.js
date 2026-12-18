@@ -1,6 +1,7 @@
 import { Inter, Manrope, Noto_Sans_Devanagari, Noto_Sans_Gujarati } from "next/font/google";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
+import ChatWidget from "@/components/chat/ChatWidget";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -24,6 +25,7 @@ export default function RootLayout({ children }) {
           {/* Fixed, outside every page, so it stays in the same place while the page scrolls. */}
           <LanguageSwitcher className="fixed top-3 right-3 z-50 shadow-soft print:hidden" />
           {children}
+          <ChatWidget />
         </LanguageProvider>
       </body>
     </html>

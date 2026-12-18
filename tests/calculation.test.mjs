@@ -26,15 +26,15 @@ test("House 1 and House 2 net balances", () => {
 
 test("result states depend on what was typed", () => {
   const cases = [[{}, "none"], [{ panels: "4" }, "no-consumption"], [{ trees: "5" }, "no-consumption"],
-    [{ trees: "5", lpgCylinders: "-3" }, "no-consumption"], [{ kwh: "0" }, "zero-reported"], [{ kwh: "240", panels: "1", wp: "1000" }, "net-zero"],
-    [{ kwh: "0", panels: "5", wp: "1000" }, "net-negative"], [{ lpgCylinders: "1" }, "debit"]];
+    [{ trees: "5", lpgCylinders: "-3" }, "no-consumption"], [{ kwh: "0" }, "zero-reported"], [{ kwh: "240", panels: "1", wp: "1" }, "net-zero"],
+    [{ kwh: "0", panels: "5", wp: "1" }, "net-negative"], [{ lpgCylinders: "1" }, "debit"]];
   for (const [input, status] of cases) assert.equal(calc(input).status, status, JSON.stringify(input));
-  const offsetsOnly = calc({ panels: "5", wp: "1000", trees: "5" });
+  const offsetsOnly = calc({ panels: "5", wp: "1", trees: "5" });
   assert.deepEqual([offsetsOnly.net, offsetsOnly.progress, offsetsOnly.recommendations], [null, null, null]);
 });
 
 test("a surplus is reported as 0, never negative", () => {
-  const r = calc({ kwh: "10", panels: "20", wp: "250" });
+  const r = calc({ kwh: "10", panels: "20", wp: "0.25" });
   assert.deepEqual([r.net, r.status, r.recommendations], [0, "net-negative", null]);
 });
 
@@ -58,12 +58,12 @@ test("entry helpers", () => {
 });
 
 test("solar capacity is panels x capacity of one panel", () => {
-  assert.equal(calc({ panels: "12", wp: "350" }).solarCapacityKwp, 4.2);
-  assert.equal(calc({ panels: "12", wp: "350", kwp: "99" }).solarCapacityKwp, 4.2);
+  assert.equal(calc({ panels: "12", wp: "0.35" }).solarCapacityKwp, 4.2);
+  assert.equal(calc({ panels: "12", wp: "0.35", kwp: "99" }).solarCapacityKwp, 4.2);
 });
 
 test("all three strategies are offered whenever there is a debit, with or without existing solar", () => {
-  for (const input of [{ kwh: "1000" }, { kwh: "1000", wp: "350" }, { kwh: "1000", panels: "0" }, { kwh: "1000", panels: "4", wp: "0" }, { kwh: "1000", panels: "4", wp: "350" }]) {
+  for (const input of [{ kwh: "1000" }, { kwh: "1000", wp: "0.35" }, { kwh: "1000", panels: "0" }, { kwh: "1000", panels: "4", wp: "0" }, { kwh: "1000", panels: "4", wp: "0.35" }]) {
     const rec = calc(input).recommendations;
     assert.ok(rec.treesOnly.count > 0 && rec.solarOnly.requiredKwp > 0 && rec.combined.solar.requiredKwp > 0 && rec.combined.trees.count > 0, JSON.stringify(input));
     // A panel count needs a panel rating; a typed 0 is not one.
@@ -80,24 +80,24 @@ test("three strategies for House 2", () => {
   assert.deepEqual([combined.solar.panels, f(combined.solar.offset), combined.trees.count, f(combined.offset), f(combined.surplus)], [4, "342.72", 59, "637.72", "51.58"]);
 });
 
-test("House 1 has no solar: all three strategies use the default 350 Wp panel", () => {
+test("House 1 has no solar: all three strategies use the default 3.5 kWp panel", () => {
   const { solarOnly, treesOnly, combined } = calc(HOUSE_1).recommendations;
   assert.equal(treesOnly.count, 379);
-  assert.deepEqual([solarOnly.panelWp, solarOnly.panels, solarOnly.actualKwp], [350, 23, 8.05]);
-  assert.deepEqual([combined.solar.panels, combined.trees.count], [12, 190]);
+  assert.deepEqual([solarOnly.panelWp, solarOnly.panels, solarOnly.actualKwp], [3500, 3, 10.5]);
+  assert.deepEqual([combined.solar.panels, combined.trees.count], [2, 190]);
 });
 
 test("panel rounding does not add a panel", () => {
   const solar = (kwh, wp) => calc({ kwh, panels: "1", wp }).recommendations.solarOnly;
-  assert.equal(solar("264", "100").panels, 10); // debit 244.8 after one 100 Wp panel
-  assert.equal(calc({ kwh: String((1.995 * 244.8 + 0.333 * 244.8) / 1.02), panels: "1", wp: "333" }).recommendations.solarOnly.panels, 6);
+  assert.equal(solar("264", "0.1").panels, 10); // debit 244.8 after one 0.1 kWp (100 Wp) panel
+  assert.equal(calc({ kwh: String((1.995 * 244.8 + 0.333 * 244.8) / 1.02), panels: "1", wp: "0.333" }).recommendations.solarOnly.panels, 6);
 });
 
-test("a blank panel capacity is taken as 350 Wp, a typed one wins", () => {
+test("a blank panel capacity is taken as 3.5 kWp, a typed one wins", () => {
   const blank = calc({ kwh: "1000", panels: "12" });
-  assert.deepEqual([blank.solarCapacityKwp, f(blank.sequestration.solar), blank.defaultedFields], [4.2, "1028.16", [{ key: "wp", value: "350" }]]);
+  assert.deepEqual([blank.solarCapacityKwp, f(blank.sequestration.solar), blank.defaultedFields], [42, "10281.60", [{ key: "wp", value: "3.5" }]]);
   assert.ok(!blank.blankFieldsCountedAsZero.includes("wp"));
-  assert.equal(calc({ panels: "12", wp: "500" }).solarCapacityKwp, 6);
+  assert.equal(calc({ panels: "12", wp: "0.5" }).solarCapacityKwp, 6);
   assert.equal(calc({ panels: "12", wp: "0" }).solarCapacityKwp, 0);
   assert.equal(calc({}).status, "none"); // the default alone is not an entry
 });

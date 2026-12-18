@@ -2,7 +2,7 @@
 
 import { useT } from "@/components/i18n/LanguageProvider";
 import { estimateKwh } from "@/lib/tariff";
-import { DEFAULT_PANEL_WP, derivedKwp, estimatedQuantity, FIELDS, FUELS, has, LPG_CYLINDER_KG, missingItems, showNumber, STEPS } from "@/lib/entries";
+import { DEFAULT_PANEL_KWP, derivedKwp, kwpToWp, estimatedQuantity, FIELDS, FUELS, has, LPG_CYLINDER_KG, missingItems, showNumber, STEPS } from "@/lib/entries";
 
 export default function Review({ values, onEdit, electricity }) {
   const t = useT();
@@ -12,7 +12,7 @@ export default function Review({ values, onEdit, electricity }) {
     <div className="fade flex flex-col gap-5">
       <div className="flex flex-col gap-1.5">
         <h1 className="font-heading text-[28px] font-extrabold text-forest">{t("Review your entries")}</h1>
-        <p className="text-sm text-muted">{t("All usage is for two months. Fields you left blank are counted as 0.")} {t("A blank panel capacity is taken as {wp} Wp.", { wp: DEFAULT_PANEL_WP })}</p>
+        <p className="text-sm text-muted">{t("All usage is for two months. Fields you left blank are counted as 0.")} {t("A blank panel capacity is taken as {wp} Wp.", { wp: kwpToWp(DEFAULT_PANEL_KWP) })}</p>
       </div>
 
       {missing.length > 0 && (

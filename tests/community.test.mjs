@@ -24,7 +24,8 @@ test("two-month periods", () => {
 });
 
 test("village totals are the sum of the household calculations", () => {
-  const rows = [HOUSE_1, HOUSE_2].map((inputs, i) => ({ villageId: "v", villageName: "v", localityId: "l" + i, localityName: "l" + i, hasHousehold: true, inputs }));
+  // Workbook rows hold the panel rating in Wp; HOUSE_2 is in the calculator's kWp.
+  const rows = [HOUSE_1, { ...HOUSE_2, wp: "350" }].map((inputs, i) => ({ villageId: "v", villageName: "v", localityId: "l" + i, localityName: "l" + i, hasHousehold: true, inputs }));
   const g = groupRows(rows, FACTORS);
   assert.equal(f(g.total.gross), f(calculate(HOUSE_1, FACTORS).gross + calculate(HOUSE_2, FACTORS).gross));
   assert.deepEqual([f(g.total.gross), f(g.total.sequestration), f(g.total.net)], ["3530.53", "1053.16", "2477.37"]);

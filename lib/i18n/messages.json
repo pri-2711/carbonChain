@@ -547,10 +547,6 @@
     "gu": "સોલર ક્ષમતા",
     "hi": "सोलर क्षमता"
   },
-  "Number of panels × capacity of one panel (Wp) ÷ 1000 = kWp": {
-    "gu": "પેનલની સંખ્યા × એક પેનલની ક્ષમતા (Wp) ÷ 1000 = kWp",
-    "hi": "पैनलों की संख्या × एक पैनल की क्षमता (Wp) ÷ 1000 = kWp"
-  },
   "Cylinders × {kg} kg": {
     "gu": "સિલિન્ડર × {kg} કિગ્રા",
     "hi": "सिलेंडर × {kg} किग्रा"
@@ -2862,5 +2858,77 @@
   "“{name}” and its planting and survival records will be removed from this device. This cannot be undone.": {
     "gu": "“{name}” અને તેના વાવેતર તથા જીવિત રહેવાના રેકોર્ડ આ ઉપકરણમાંથી કાઢી નાખવામાં આવશે. આ પાછું લઈ શકાશે નહીં.",
     "hi": "“{name}” और उसके रोपण व जीवित रहने के रिकॉर्ड इस डिवाइस से हटा दिए जाएँगे। इसे वापस नहीं किया जा सकता।"
+  },
+  "Number of panels × capacity of one panel (kWp) = kWp": {
+    "gu": "પેનલની સંખ્યા × એક પેનલની ક્ષમતા (kWp) = kWp",
+    "hi": "पैनलों की संख्या × एक पैनल की क्षमता (kWp) = kWp"
+  },
+  "Carbon Chain AI": {
+    "gu": "કાર્બન ચેઇન AI",
+    "hi": "कार्बन चेन AI"
+  },
+  "Chat with Carbon Chain AI": {
+    "gu": "કાર્બન ચેઇન AI સાથે ચેટ કરો",
+    "hi": "कार्बन चेन AI से चैट करें"
+  },
+  "Close chat": {
+    "gu": "ચેટ બંધ કરો",
+    "hi": "चैट बंद करें"
+  },
+  "New conversation": {
+    "gu": "નવી વાતચીત",
+    "hi": "नई बातचीत"
+  },
+  "Conversation": {
+    "gu": "વાતચીત",
+    "hi": "बातचीत"
+  },
+  "Ask me about your carbon footprint, emissions, sustainability and Net Zero.": {
+    "gu": "તમારા કાર્બન ફૂટપ્રિન્ટ, ઉત્સર્જન, ટકાઉપણું અને નેટ ઝીરો વિશે મને પૂછો.",
+    "hi": "अपने कार्बन फ़ुटप्रिंट, उत्सर्जन, टिकाऊपन और नेट ज़ीरो के बारे में मुझसे पूछें।"
+  },
+  "Thinking…": {
+    "gu": "વિચારી રહ્યો છું…",
+    "hi": "सोच रहा हूँ…"
+  },
+  "Try again in {n} s": {
+    "gu": "{n} સેકન્ડમાં ફરી પ્રયાસ કરો",
+    "hi": "{n} सेकंड में फिर से कोशिश करें"
+  },
+  "Your message": {
+    "gu": "તમારો સંદેશ",
+    "hi": "आपका संदेश"
+  },
+  "Type your question": {
+    "gu": "તમારો પ્રશ્ન લખો",
+    "hi": "अपना प्रश्न लिखें"
+  },
+  "Send message": {
+    "gu": "સંદેશ મોકલો",
+    "hi": "संदेश भेजें"
+  },
+  "This message could not be sent. Try rephrasing it or making it shorter.": {
+    "gu": "આ સંદેશ મોકલી શકાયો નથી. તેને બીજી રીતે લખો અથવા ટૂંકો કરો.",
+    "hi": "यह संदेश भेजा नहीं जा सका। इसे दूसरे शब्दों में लिखें या छोटा करें।"
+  },
+  "Too many messages in a short time. Please wait a moment and try again.": {
+    "gu": "થોડા સમયમાં ઘણા સંદેશા થયા. કૃપા કરીને થોડી વાર રાહ જુઓ અને ફરી પ્રયાસ કરો.",
+    "hi": "थोड़े समय में बहुत ज़्यादा संदेश हो गए। कृपया थोड़ी देर रुकें और फिर से कोशिश करें।"
+  },
+  "Carbon Chain AI is having trouble right now. Please try again.": {
+    "gu": "કાર્બન ચેઇન AI માં હમણાં સમસ્યા છે. કૃપા કરીને ફરી પ્રયાસ કરો.",
+    "hi": "कार्बन चेन AI में अभी समस्या है। कृपया फिर से कोशिश करें।"
+  },
+  "Could not reach Carbon Chain AI. Check your internet connection and try again.": {
+    "gu": "કાર્બન ચેઇન AI સુધી પહોંચી શકાયું નથી. તમારું ઇન્ટરનેટ કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
+    "hi": "कार्बन चेन AI तक नहीं पहुँच सके। अपना इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।"
+  },
+  "Carbon Chain AI took too long to reply. Please try again.": {
+    "gu": "કાર્બન ચેઇન AI એ જવાબ આપવામાં ઘણો સમય લીધો. કૃપા કરીને ફરી પ્રયાસ કરો.",
+    "hi": "कार्बन चेन AI ने जवाब देने में बहुत समय लिया। कृपया फिर से कोशिश करें।"
+  },
+  "Carbon Chain AI sent a reply the app could not read. Please try again.": {
+    "gu": "કાર્બન ચેઇન AI એ એવો જવાબ મોકલ્યો જે એપ વાંચી શકી નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.",
+    "hi": "कार्बन चेन AI ने ऐसा जवाब भेजा जिसे ऐप पढ़ नहीं सका। कृपया फिर से कोशिश करें।"
   }
 }
