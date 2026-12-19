@@ -15,7 +15,7 @@ export async function GET(request) {
   const district = state && canonicalDistrict(state, params.get("district"));
   if (!city || !district) return Response.json({ error: "Enter a place and choose a state and district." }, { status: 400 });
   try {
-    return Response.json(await findPlaces(city, district, state), { headers: { "cache-control": "no-store" } });
+    return Response.json(await findPlaces(city, district, state, params.get("scope") === "district" ? { scope: "district" } : {}), { headers: { "cache-control": "no-store" } });
   } catch (error) {
     if (!(error instanceof PlacesError)) throw error;
     const status = error.code === "not_found" ? 404 : 502;

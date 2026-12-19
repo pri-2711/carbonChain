@@ -2930,5 +2930,197 @@
   "Carbon Chain AI sent a reply the app could not read. Please try again.": {
     "gu": "કાર્બન ચેઇન AI એ એવો જવાબ મોકલ્યો જે એપ વાંચી શકી નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.",
     "hi": "कार्बन चेन AI ने ऐसा जवाब भेजा जिसे ऐप पढ़ नहीं सका। कृपया फिर से कोशिश करें।"
+  },
+  "2D PCA projection of household clusters (k=5) with cluster boundaries": {
+    "gu": "ક્લસ્ટર સીમાઓ સાથે ઘરોના ક્લસ્ટરનું 2D PCA પ્રક્ષેપણ (k=5)",
+    "hi": "क्लस्टर सीमाओं के साथ घरों के क्लस्टर का 2D PCA प्रक्षेपण (k=5)"
+  },
+  "Benchmark adopters; maintain existing PV & minor top-up only if Net CO2 > 0": {
+    "gu": "માપદંડરૂપ અપનાવનારા; હાલનું સોલર PV જાળવો અને ચોખ્ખું CO2 > 0 હોય તો જ નાનો વધારો કરો",
+    "hi": "आदर्श अपनाने वाले; मौजूदा सोलर PV बनाए रखें और केवल शुद्ध CO2 > 0 होने पर थोड़ा जोड़ें"
+  },
+  "Box plot of the net carbon debit of the households in each cluster": {
+    "gu": "દરેક ક્લસ્ટરના ઘરોના ચોખ્ખા કાર્બન દેવાનો બૉક્સ પ્લોટ",
+    "hi": "प्रत्येक क्लस्टर के घरों के शुद्ध कार्बन ऋण का बॉक्स प्लॉट"
+  },
+  "Carbon neutral (net = 0)": {
+    "gu": "કાર્બન તટસ્થ (ચોખ્ખું = 0)",
+    "hi": "कार्बन तटस्थ (शुद्ध = 0)"
+  },
+  "Cluster": {
+    "gu": "ક્લસ્ટર",
+    "hi": "क्लस्टर"
+  },
+  "Cluster carbon profile: mean emissions vs. offsets": {
+    "gu": "ક્લસ્ટરની કાર્બન રૂપરેખા: સરેરાશ ઉત્સર્જન વિરુદ્ધ ઘટાડો",
+    "hi": "क्लस्टर की कार्बन रूपरेखा: औसत उत्सर्जन बनाम कटौती"
+  },
+  "Cluster summary": {
+    "gu": "ક્લસ્ટરનો સારાંશ",
+    "hi": "क्लस्टर का सारांश"
+  },
+  "Grid Electricity": {
+    "gu": "ગ્રિડ વીજળી",
+    "hi": "ग्रिड बिजली"
+  },
+  "High Firewood": {
+    "gu": "વધુ લાકડાં",
+    "hi": "अधिक लकड़ी"
+  },
+  "High Grid & Vehicle": {
+    "gu": "વધુ ગ્રિડ અને વાહન",
+    "hi": "अधिक ग्रिड और वाहन"
+  },
+  "High tree count; add targeted rooftop Solar PV to close remaining net debit": {
+    "gu": "વૃક્ષોની સંખ્યા વધુ; બાકી ચોખ્ખું દેવું પૂરું કરવા લક્ષિત રૂફટોપ સોલર PV ઉમેરો",
+    "hi": "वृक्षों की संख्या अधिक; शेष शुद्ध ऋण पूरा करने के लिए लक्षित रूफटॉप सोलर PV जोड़ें"
+  },
+  "High-capacity rooftop Solar PV + EV / efficient mobility intervention": {
+    "gu": "વધુ ક્ષમતાનું રૂફટોપ સોલર PV + EV / કાર્યક્ષમ પરિવહન ઉપાય",
+    "hi": "अधिक क्षमता का रूफटॉप सोलर PV + EV / कुशल परिवहन उपाय"
+  },
+  "Household clusters (Khoj K-Means model, k = 5)": {
+    "gu": "ઘરોના ક્લસ્ટર (ખોજ K-Means મૉડલ, k = 5)",
+    "hi": "घरों के क्लस्टर (खोज K-Means मॉडल, k = 5)"
+  },
+  "LPG Gas": {
+    "gu": "LPG ગૅસ",
+    "hi": "LPG गैस"
+  },
+  "Low Footprint": {
+    "gu": "ઓછું ફૂટપ્રિન્ટ",
+    "hi": "कम फ़ुटप्रिंट"
+  },
+  "Mean gross emissions": {
+    "gu": "સરેરાશ કુલ ઉત્સર્જન",
+    "hi": "औसत कुल उत्सर्जन"
+  },
+  "Mean kg CO₂e for two months (+ emissions, − offsets)": {
+    "gu": "બે મહિના માટે સરેરાશ kg CO₂e (+ ઉત્સર્જન, − ઘટાડો)",
+    "hi": "दो महीने का औसत kg CO₂e (+ उत्सर्जन, − कटौती)"
+  },
+  "Mean net debit": {
+    "gu": "સરેરાશ ચોખ્ખું દેવું",
+    "hi": "औसत शुद्ध ऋण"
+  },
+  "Model: trained on {n} households; silhouette score {s}, Davies-Bouldin {d}.": {
+    "gu": "મૉડલ: {n} ઘરો પર તાલીમ પામેલું; સિલુએટ સ્કોર {s}, ડેવિસ-બાઉલ્ડિન {d}.",
+    "hi": "मॉडल: {n} घरों पर प्रशिक्षित; सिल्हूट स्कोर {s}, डेविस-बोल्डिन {d}।"
+  },
+  "Modest Solar PV (1-2 kWp) or community tree planting for net-zero": {
+    "gu": "નેટ-ઝીરો માટે મધ્યમ સોલર PV (1-2 kWp) અથવા સામૂહિક વૃક્ષારોપણ",
+    "hi": "नेट-ज़ीरो के लिए सीमित सोलर PV (1-2 kWp) या सामुदायिक वृक्षारोपण"
+  },
+  "Net carbon debit (kg CO₂e for two months)": {
+    "gu": "ચોખ્ખું કાર્બન દેવું (બે મહિના માટે kg CO₂e)",
+    "hi": "शुद्ध कार्बन ऋण (दो महीने के लिए kg CO₂e)"
+  },
+  "Net carbon debit distribution by cluster": {
+    "gu": "ક્લસ્ટર પ્રમાણે ચોખ્ખા કાર્બન દેવાનું વિતરણ",
+    "hi": "क्लस्टर के अनुसार शुद्ध कार्बन ऋण का वितरण"
+  },
+  "No household entered any consumption, so the model had nothing to group.": {
+    "gu": "કોઈ ઘરે વપરાશ દાખલ કર્યો ન હોવાથી મૉડલ પાસે જૂથ બનાવવા કંઈ નહોતું.",
+    "hi": "किसी घर ने खपत दर्ज नहीं की, इसलिए मॉडल के पास समूह बनाने के लिए कुछ नहीं था।"
+  },
+  "PC1 ({n}% variance explained)": {
+    "gu": "PC1 ({n}% વિચરણ સમજાવ્યું)",
+    "hi": "PC1 ({n}% प्रसरण समझाया गया)"
+  },
+  "PC2 ({n}% variance explained)": {
+    "gu": "PC2 ({n}% વિચરણ સમજાવ્યું)",
+    "hi": "PC2 ({n}% प्रसरण समझाया गया)"
+  },
+  "Priority clean-cooking transition (LPG/induction) + Solar PV & tree plantation": {
+    "gu": "સ્વચ્છ રસોઈ તરફ અગ્રતા સંક્રમણ (LPG/ઇન્ડક્શન) + સોલર PV અને વૃક્ષારોપણ",
+    "hi": "स्वच्छ खाना पकाने की ओर प्राथमिक बदलाव (LPG/इंडक्शन) + सोलर PV और वृक्षारोपण"
+  },
+  "Recommended strategy": {
+    "gu": "ભલામણ કરેલ વ્યૂહરચના",
+    "hi": "अनुशंसित रणनीति"
+  },
+  "Scatter chart of the households on the first two principal components, coloured by cluster": {
+    "gu": "પ્રથમ બે મુખ્ય ઘટકો પર ઘરોનો સ્કેટર ચાર્ટ, ક્લસ્ટર પ્રમાણે રંગીન",
+    "hi": "पहले दो मुख्य घटकों पर घरों का स्कैटर चार्ट, क्लस्टर के अनुसार रंगीन"
+  },
+  "Share": {
+    "gu": "હિસ્સો",
+    "hi": "हिस्सा"
+  },
+  "Solar Adopters": {
+    "gu": "સોલર અપનાવનારા",
+    "hi": "सोलर अपनाने वाले"
+  },
+  "Solar Offset": {
+    "gu": "સોલર ઘટાડો",
+    "hi": "सोलर कटौती"
+  },
+  "Stacked bar chart of the mean emissions and offsets of each cluster": {
+    "gu": "દરેક ક્લસ્ટરના સરેરાશ ઉત્સર્જન અને ઘટાડાનો સ્ટૅક્ડ બાર ચાર્ટ",
+    "hi": "प्रत्येक क्लस्टर के औसत उत्सर्जन और कटौती का स्टैक्ड बार चार्ट"
+  },
+  "Suggested solar and trees are the model's own estimate for each household that is in debit: 80% of the debit by solar (in 0.5 kWp steps) and 20% by trees. They are not the same as the strategies above, which cover the whole village or city debit.": {
+    "gu": "સૂચવેલ સોલર અને વૃક્ષો દેવામાં હોય તેવા દરેક ઘર માટે મૉડલનો પોતાનો અંદાજ છે: દેવાનો 80% સોલરથી (0.5 kWp ના ગાળામાં) અને 20% વૃક્ષોથી. તે ઉપરના વ્યૂહરચનાઓ જેવા નથી, જે આખા ગામ કે શહેરના દેવાને આવરી લે છે.",
+    "hi": "सुझाए गए सोलर और वृक्ष ऋण वाले हर घर के लिए मॉडल का अपना अनुमान हैं: ऋण का 80% सोलर से (0.5 kWp के चरणों में) और 20% वृक्षों से। ये ऊपर की रणनीतियों जैसे नहीं हैं, जो पूरे गाँव या शहर के ऋण को कवर करती हैं।"
+  },
+  "Suggested solar, kWp (mean)": {
+    "gu": "સૂચવેલ સોલર, kWp (સરેરાશ)",
+    "hi": "सुझाया गया सोलर, kWp (औसत)"
+  },
+  "Suggested trees (mean)": {
+    "gu": "સૂચવેલ વૃક્ષો (સરેરાશ)",
+    "hi": "सुझाए गए वृक्ष (औसत)"
+  },
+  "The Khoj K-Means model sorts households into five groups by their grid electricity, firewood and vehicle emissions, solar offset and tree sequestration. Your households were placed in these groups with the model as it is; it was not retrained on your data.": {
+    "gu": "ખોજ K-Means મૉડલ ઘરોને તેમના ગ્રિડ વીજળી, લાકડાં અને વાહનના ઉત્સર્જન, સોલર ઘટાડા અને વૃક્ષોના શોષણ પ્રમાણે પાંચ જૂથોમાં વહેંચે છે. તમારા ઘરોને મૉડલ જેવું છે તેવું જ વાપરીને આ જૂથોમાં મૂકવામાં આવ્યા છે; તમારા ડેટા પર તેને ફરી તાલીમ આપવામાં આવી નથી.",
+    "hi": "खोज K-Means मॉडल घरों को उनकी ग्रिड बिजली, लकड़ी और वाहन के उत्सर्जन, सोलर कटौती और वृक्षों के अवशोषण के आधार पर पाँच समूहों में बाँटता है। आपके घरों को मॉडल जैसा है वैसा ही उपयोग करके इन समूहों में रखा गया है; उसे आपके डेटा पर दोबारा प्रशिक्षित नहीं किया गया।"
+  },
+  "The household scatter chart is not kept after you leave this page. Upload the file again to see it.": {
+    "gu": "આ પેજ છોડ્યા પછી ઘરોનો સ્કેટર ચાર્ટ રાખવામાં આવતો નથી. તે જોવા ફાઇલ ફરી અપલોડ કરો.",
+    "hi": "इस पेज को छोड़ने के बाद घरों का स्कैटर चार्ट नहीं रखा जाता। इसे देखने के लिए फ़ाइल दोबारा अपलोड करें।"
+  },
+  "Tree Offsetters": {
+    "gu": "વૃક્ષ દ્વારા ઘટાડો કરનારા",
+    "hi": "वृक्षों से कटौती करने वाले"
+  },
+  "Tree Sequestration": {
+    "gu": "વૃક્ષ દ્વારા શોષણ",
+    "hi": "वृक्षों द्वारा अवशोषण"
+  },
+  "Vehicle Fuel": {
+    "gu": "વાહન બળતણ",
+    "hi": "वाहन ईंधन"
+  },
+  "dashed line = cluster boundary, X = centroid": {
+    "gu": "ડૅશ રેખા = ક્લસ્ટર સીમા, X = કેન્દ્ર",
+    "hi": "बिंदीदार रेखा = क्लस्टर सीमा, X = केंद्र"
+  },
+  "median": {
+    "gu": "મધ્યક",
+    "hi": "माध्यिका"
+  },
+  "No mapped nurseries or plantation organisations were found in {district} district. OpenStreetMap does not map every nursery, so this does not mean there are none. The national organisations below may still help.": {
+    "gu": "{district} જિલ્લામાં નકશામાં નોંધાયેલી કોઈ નર્સરી કે વૃક્ષારોપણ સંસ્થા મળી નથી. OpenStreetMap દરેક નર્સરી નોંધતું નથી, તેથી એવું નથી કે ક્યાંય નથી. નીચેની રાષ્ટ્રીય સંસ્થાઓ કદાચ મદદ કરી શકે.",
+    "hi": "{district} जिले में नक्शे में दर्ज कोई नर्सरी या वृक्षारोपण संस्था नहीं मिली। OpenStreetMap हर नर्सरी को दर्ज नहीं करता, इसलिए इसका मतलब यह नहीं कि कहीं नहीं है। नीचे दी गई राष्ट्रीय संस्थाएँ फिर भी मदद कर सकती हैं।"
+  },
+  "See more": {
+    "gu": "વધુ જુઓ",
+    "hi": "और देखें"
+  },
+  "Show less": {
+    "gu": "ઓછું બતાવો",
+    "hi": "कम दिखाएँ"
+  },
+  "Showing {a} of {b} households": {
+    "gu": "{b} માંથી {a} ઘરો બતાવ્યા છે",
+    "hi": "{b} में से {a} घर दिखाए गए हैं"
+  },
+  "Results kept on this device": {
+    "gu": "આ ઉપકરણ પર રાખેલા પરિણામો",
+    "hi": "इस डिवाइस पर रखे गए परिणाम"
+  },
+  "View saved results": {
+    "gu": "સાચવેલા પરિણામો જુઓ",
+    "hi": "सहेजे गए परिणाम देखें"
   }
 }

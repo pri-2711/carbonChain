@@ -156,3 +156,52 @@ test("no Google Places code, key or setting is left", () => {
     assert.ok(!/google|GOOGLE_PLACES|places\.googleapis/i.test(text), `${file} mentions Google`);
   }
 });
+
+test("district-only search asks for the district's boundary area and keeps places far from the place, with no radius limit", async () => {
+  resetPlacesState();
+  const calls = [];
+  const fetchStub = async (url, init) => {
+    calls.push({ url: String(url), body: init?.body ? String(init.body) : "" });
+    if (String(url).includes("nominatim")) {
+      const q = new URL(url).searchParams.get("q");
+      return new Response(JSON.stringify(q.includes("district") ? [{ osm_type: "relation", osm_id: 1953588, class: "boundary", lat: "22.5", lon: "72.9", display_name: "Anand, Gujarat, India" }] : [{ lat: "22.56", lon: "72.93", display_name: "Anand, Gujarat, India" }]), { status: 200 });
+    }
+    return new Response(JSON.stringify({ elements: [{ type: "node", id: 1, lat: 22.9, lon: 73.2, tags: { name: "Far Nursery", shop: "garden_centre" } }] }), { status: 200 });
+  };
+  const out = await findPlaces("Rampura", "Anand", "Gujarat", { fetch: fetchStub, env: {}, sleep: async () => {}, scope: "district" });
+  const overpass = calls.find((c) => c.url.includes("overpass"));
+  assert.ok(decodeURIComponent(overpass.body).includes("area(3601953588)->.d;") && decodeURIComponent(overpass.body).includes("(area.d)") && !decodeURIComponent(overpass.body).includes("around:"));
+  assert.deepEqual([out.scope, out.radiusKm, out.places.length, out.places[0].name], ["district", null, 1, "Far Nursery"]); // about 50 km away, still listed
+});
+
+test("district-only search falls back to the district's centre (25 km, then 50 km) when nothing is mapped inside the boundary", async () => {
+  resetPlacesState();
+  const queries = [];
+  const fetchStub = async (url, init) => {
+    if (String(url).includes("nominatim")) {
+      const q = new URL(url).searchParams.get("q");
+      return new Response(JSON.stringify(q.includes("district") ? [{ osm_type: "relation", osm_id: 1953588, class: "boundary", lat: "22.5", lon: "72.9", display_name: "Anand, Gujarat, India" }] : [{ lat: "22.56", lon: "72.93", display_name: "Anand, Gujarat, India" }]), { status: 200 });
+    }
+    const q = decodeURIComponent(String(init.body));
+    queries.push(q);
+    return new Response(JSON.stringify({ elements: q.includes("around:50000,22.5,72.9") ? [{ type: "node", id: 7, lat: 22.6, lon: 72.95, tags: { name: "Near Nursery", shop: "garden_centre" } }] : [] }), { status: 200 });
+  };
+  const out = await findPlaces("Rampura", "Anand", "Gujarat", { fetch: fetchStub, env: {}, sleep: async () => {}, scope: "district" });
+  assert.equal(queries.length, 3); // the boundary, then 25 km, then 50 km around the district centre
+  assert.deepEqual([out.scope, out.radiusKm, out.places.map((p) => p.name)], ["district", 50, ["Near Nursery"]]);
+});
+
+test("district-only search still works when the village name cannot be found: the district's centre is used", async () => {
+  resetPlacesState();
+  const fetchStub = async (url) => {
+    if (String(url).includes("nominatim")) {
+      const q = new URL(url).searchParams.get("q");
+      return new Response(JSON.stringify(q.includes("district") ? [{ osm_type: "relation", osm_id: 1953588, class: "boundary", lat: "22.5", lon: "72.9", display_name: "Anand, Gujarat, India" }] : []), { status: 200 });
+    }
+    return new Response(JSON.stringify({ elements: [{ type: "node", id: 9, lat: 22.51, lon: 72.91, tags: { name: "District Nursery", shop: "garden_centre" } }] }), { status: 200 });
+  };
+  const out = await findPlaces("Unknown village", "Anand", "Gujarat", { fetch: fetchStub, env: {}, sleep: async () => {}, scope: "district" });
+  assert.deepEqual([out.center, out.places.map((p) => p.name)], [{ lat: 22.5, lng: 72.9 }, ["District Nursery"]]);
+  resetPlacesState();
+  await assert.rejects(findPlaces("Unknown village", "Anand", "Gujarat", { fetch: fetchStub, env: {}, sleep: async () => {} }), /not_found/); // the normal search still needs the place
+});

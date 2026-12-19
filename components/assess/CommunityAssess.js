@@ -8,10 +8,11 @@ import { kg, kwpUp, num } from "@/components/results/format";
 import { FIELDS } from "@/lib/entries";
 import { isLocation } from "@/lib/geography";
 import { saveProfile } from "@/lib/profile";
-import { readCommunity, saveCommunity, saveReport } from "@/lib/report-store";
+import { readCommunity, readSavedCommunity, saveCommunity, saveReport, saveSavedCommunity } from "@/lib/report-store";
 import { periodOf } from "@/lib/period";
 import StrategyTabs from "@/components/results/StrategyTabs";
 import LocationFields from "./LocationFields";
+import ModelResults from "./ModelResults";
 import { FILE_ERRORS, ROW_ERRORS } from "./messages";
 import { CARD, CATEGORY_LABELS, Field, INPUT, Notice, OUTLINE, PageShell, PeriodSelect, SOLID, Stat, Table } from "./ui";
 
@@ -42,7 +43,7 @@ function ErrorTable({ errors }) {
   );
 }
 
-function Strategies({ strategies, debit, choice, onChoice: setChoice }) {
+function Strategies({ strategies, debit, choice, onChoice: setChoice, onPlantation }) {
   const t = useT();
   if (!strategies) return <p className="text-forest">{t("There is no remaining debit on these entries, so no further action is suggested.")}</p>;
   const { treesOnly, solarOnly, combined, panelWp } = strategies;
@@ -86,7 +87,7 @@ function Strategies({ strategies, debit, choice, onChoice: setChoice }) {
     <div className="flex flex-col gap-4">
       <StrategyTabs choice={choice} onChoose={setChoice} />
       {choice && <div role="tabpanel">{cards[choice]}</div>}
-      <Link href="/plantation" target="_blank" data-plantation
+      <Link href="/plantation?from=community" data-plantation onClick={onPlantation}
         className="group flex items-center justify-between gap-4 rounded-3xl bg-forest px-6 py-5 text-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
         <span className="font-heading text-lg font-bold sm:text-xl">{t("Connect with Plantation Organisations & Nurseries")}</span>
         <span aria-hidden="true" className="flex size-11 flex-none items-center justify-center rounded-full bg-leaf text-2xl text-[#10291F] transition group-hover:translate-x-1">→</span>
@@ -95,15 +96,21 @@ function Strategies({ strategies, debit, choice, onChoice: setChoice }) {
   );
 }
 
+// The scatter chart has one point per household. Like the household-wise rows, those points are kept on screen only.
+const stripPoints = (model) => (model ? { ...model, points: [], pointsHidden: model.points.length > 0 || model.pointsHidden } : model);
+
 function Results({ data, onEdit, onAgain, initialChoice = null }) {
   const t = useT();
+  const [allRows, setAllRows] = useState(false); // the household-wise table shows 5 rows until See more
   const router = useRouter();
   const [choice, setChoice] = useState(initialChoice);
   // So Back to Results from the preview shows the same page. Kept in this tab only, and without household rows or the values
   // from rejected rows: those exist on screen only.
-  useEffect(() => saveCommunity({ data: { ...data, rows: [], errors: data.errors.map(({ value, ...rest }) => rest), rowsHidden: data.rows.length > 0 || data.rowsHidden }, choice }), [data, choice]);
-  const preview = () => { saveReport({ kind: data.details.kind === "city" ? "city" : "village", data: { ...data, rows: [], errors: data.errors.map(({ value, ...rest }) => rest) }, strategy: choice }); /* the report holds totals only */ router.push("/report"); };
-  const { totals, averages, incomplete } = data;
+  // The full result, with household-wise rows and chart points, stays on this device so it is there after leaving or refreshing.
+  useEffect(() => { saveSavedCommunity({ data: { ...data, errors: data.errors.map(({ value, ...rest }) => rest) }, choice }); }, [data, choice]);
+  useEffect(() => saveCommunity({ data: { ...data, rows: [], errors: data.errors.map(({ value, ...rest }) => rest), rowsHidden: data.rows.length > 0 || data.rowsHidden, model: stripPoints(data.model) }, choice }), [data, choice]);
+  const preview = () => { saveReport({ kind: data.details.kind === "city" ? "city" : "village", data: { ...data, rows: [], errors: data.errors.map(({ value, ...rest }) => rest), model: stripPoints(data.model) }, strategy: choice }); /* the report holds totals only */ router.push("/report"); };
+  const { totals, averages } = data;
   const unit = t("kg CO₂e");
   const percent = totals.progress === null ? null : Math.floor(totals.progress * 100);
   const largest = Math.max(...Object.values(totals.categories), 1e-9);
@@ -136,15 +143,6 @@ function Results({ data, onEdit, onAgain, initialChoice = null }) {
         <Stat label={t("Households at Net Zero or better")} value={num(data.distribution.netZeroOrBetter)} />
       </div>
 
-      {(incomplete.householdsWithBlanks > 0 || data.excludedRows > 0) && (
-        <Notice>
-          <strong>{t("Incomplete data.")}</strong>{" "}
-          {t("{a} of {b} households left at least one source blank; {c} blank entries were counted as 0. {d} rows were left out because of errors.", {
-            a: incomplete.householdsWithBlanks, b: data.households, c: incomplete.blankEntriesCountedAsZero, d: data.excludedRows,
-          })}
-        </Notice>
-      )}
-
       <section className={`${CARD} flex flex-col gap-3`}>
         <h2 className="font-heading text-xl font-bold text-forest">{t("Emissions by category")}</h2>
         {Object.entries(totals.categories).map(([key, value]) => (
@@ -158,8 +156,12 @@ function Results({ data, onEdit, onAgain, initialChoice = null }) {
 
       <section className="flex flex-col gap-3">
         <h2 className="font-heading text-2xl font-extrabold text-forest">{t("Your path to Net Zero")}</h2>
-        <Strategies strategies={data.strategies} debit={totals.net} choice={choice} onChoice={setChoice} />
+        <Strategies strategies={data.strategies} debit={totals.net} choice={choice} onChoice={setChoice}
+          // The plantation page searches near the place entered under Details; the same tab is used, as in the household assessment.
+          onPlantation={() => saveProfile({ city: data.details.name, state: data.details.state, district: data.details.district })} />
       </section>
+
+      <ModelResults model={data.model} pointsHidden={data.model?.pointsHidden} />
 
       {data.localities.length > 1 || data.localities[0]?.name ? (
         <section className={`${CARD} flex flex-col gap-3`}>
@@ -174,7 +176,13 @@ function Results({ data, onEdit, onAgain, initialChoice = null }) {
         <h2 className="font-heading text-xl font-bold text-forest">{t("Household-wise results")}</h2>
         <p className="text-xs text-muted">{t("Shown here only. The printed report contains no household-level rows.")}</p>
         <Table head={[t("Household ID"), t("Locality"), t("Total emissions"), t("Total reduction"), t("Remaining emissions")]}
-          rows={data.rows.map((r) => [r.id, r.locality || "—", kg(r.gross), kg(r.sequestration), kg(r.net ?? 0)])} />
+          rows={(allRows ? data.rows : data.rows.slice(0, 5)).map((r) => [r.id, r.locality || "—", kg(r.gross), kg(r.sequestration), kg(r.net ?? 0)])} />
+        {data.rows.length > 5 && (
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="button" data-rows-toggle aria-expanded={allRows} onClick={() => setAllRows(!allRows)} className={`${OUTLINE} min-h-10 px-5 text-sm`}>{t(allRows ? "Show less" : "See more")}</button>
+            <span className="text-xs text-muted">{t("Showing {a} of {b} households", { a: allRows ? data.rows.length : 5, b: data.rows.length })}</span>
+          </div>
+        )}
       </section>}
 
       {data.errors.length > 0 && (
@@ -201,6 +209,8 @@ export default function CommunityAssess() {
   const [file, setFile] = useState(null);
   const [check, setCheck] = useState(null); // { loading } | { error } | { fileError } | { summary, errors, preview }
   const [outcome, setOutcome] = useState(null); // { loading } | { error } | { data }
+  const [savedName, setSavedName] = useState(null); // the village or city of the result kept on this device
+  useEffect(() => setSavedName(readSavedCommunity()?.data.details.name ?? null), []);
   const input = useRef(null);
   const set = (key) => (value) => setDetails((d) => ({ ...d, [key]: value }));
 
@@ -247,14 +257,19 @@ export default function CommunityAssess() {
 
   const reset = () => { setFile(null); setCheck(null); setOutcome(null); setStep(2); try { sessionStorage.removeItem("carbon-chain-community-results"); } catch {} };
   // Back to Results from the report preview: show the saved result again without uploading or calculating anything.
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("results") !== "1") return;
-    const saved = readCommunity();
-    if (!saved?.data) return;
+  // Shows the result kept on this device (or, failing that, the one kept for this tab) without uploading or calculating anything.
+  const showSaved = () => {
+    const saved = readSavedCommunity() ?? readCommunity();
+    if (!saved?.data) return false;
     setDetails(saved.data.details);
     setOutcome({ data: saved.data, choice: saved.choice });
     setStep(4);
-  }, []);
+    window.scrollTo(0, 0);
+    return true;
+  };
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("results") === "1") showSaved();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const detailsOk = details.kind && details.name.trim() && isLocation(details);
   const isCity = details.kind === "city";
   const loading = check?.loading || outcome?.loading;
@@ -274,6 +289,13 @@ export default function CommunityAssess() {
               </button>
             ))}
           </div>
+          {savedName && (
+            <p className="flex flex-wrap items-center gap-3 rounded-2xl bg-[#EAF3E3] px-4 py-3 text-sm text-forest">
+              <span>{t("Results kept on this device")}: <strong lang="en">{savedName}</strong></span>
+              <button type="button" data-saved-results onClick={showSaved} className={`${OUTLINE} min-h-10 px-5 text-sm`}>{t("View saved results")}</button>
+            </p>
+          )}
+          <div><Link href="/assess" data-back className={OUTLINE}>{t("Back")}</Link></div>
         </section>
       )}
 
@@ -336,7 +358,10 @@ export default function CommunityAssess() {
           )}
           {outcome?.error && <p role="alert" className="text-sm font-semibold text-[#9B2C1F]">{t(outcome.error)}</p>}
           <div className="flex flex-wrap justify-between gap-3">
-            <button type="button" onClick={reset} className={OUTLINE}>{t("Replace the file")}</button>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" data-back onClick={() => setStep(2)} className={OUTLINE}>{t("Back")}</button>
+              <button type="button" onClick={reset} className={OUTLINE}>{t("Replace the file")}</button>
+            </div>
             <button type="button" disabled={!check.summary?.ready || outcome?.loading} onClick={calculate} className={SOLID}>
               {outcome?.loading ? t("Calculating…") : t("Confirm and calculate")}
             </button>

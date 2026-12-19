@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test tests/calculation.test.mjs tests/i18n.test.mjs tests/bill-parser.test.mjs tests/tariff-fuel-places.test.mjs tests/geography.test.mjs tests/places.test.mjs tests/pdf-report.test.mjs tests/drives.test.mjs tests/community.test.mjs tests/rls.test.mjs",
+    "test": "node --test tests/calculation.test.mjs tests/i18n.test.mjs tests/bill-parser.test.mjs tests/tariff-fuel-places.test.mjs tests/geography.test.mjs tests/places.test.mjs tests/pdf-report.test.mjs tests/drives.test.mjs tests/khoj-model.test.mjs tests/community.test.mjs tests/rls.test.mjs",
     "test:api": "node --test tests/api.test.mjs"
   },
   "dependencies": {

@@ -1,0 +1,129 @@
+{
+  "source": "Khoj_Model_Charts/kmeans_pipeline.joblib (train_kmeans.py)",
+  "k": 5,
+  "trainedOn": 173,
+  "features": [
+    "Grid_Em",
+    "FireWood_Em",
+    "Vehicle_Em",
+    "Solar_Offset",
+    "Tree_Seq"
+  ],
+  "caps": [
+    832.6566,
+    525.0,
+    384.7532000000002,
+    514.08,
+    32.00000000000003
+  ],
+  "mean": [
+    391.3925890999422,
+    89.98554913294798,
+    115.6239469582659,
+    75.27953757225434,
+    4.728323699421967
+  ],
+  "scale": [
+    229.9206010046653,
+    140.69828039532447,
+    102.29567387691954,
+    176.53782847600442,
+    8.930764912923241
+  ],
+  "centers": [
+    [
+      -0.5507221740728377,
+      -0.34399965221015427,
+      -0.2902969271451044,
+      -0.413815461861362,
+      -0.33312677863350026
+    ],
+    [
+      1.1329131641044008,
+      -0.329289176794796,
+      0.5457024855242802,
+      -0.32686565511206045,
+      -0.32846591900603367
+    ],
+    [
+      0.36320419263456116,
+      2.4525790963741945,
+      -0.30387843250067476,
+      -0.32424576267625677,
+      -0.264244179507569
+    ],
+    [
+      -0.17136198388187132,
+      -0.1120479998288433,
+      0.18679804021149068,
+      -0.08383210386133166,
+      2.5860277297102403
+    ],
+    [
+      -0.27455866335847595,
+      -0.25542551042097295,
+      0.1746947613639804,
+      2.485588874723179,
+      -0.022899961829305482
+    ]
+  ],
+  "pcaMean": [
+    -1.0267958609250002e-17,
+    -5.904076200318751e-17,
+    6.160775165550001e-17,
+    -3.337086548006251e-17,
+    0.0
+  ],
+  "pcaComponents": [
+    [
+      -0.34146953977738925,
+      -0.3708361008786804,
+      0.42217815625242067,
+      0.5697247513324761,
+      0.4930095859025154
+    ],
+    [
+      0.7214551295900876,
+      0.1511033441687875,
+      0.6708753359854054,
+      -0.03124323771737178,
+      0.07496945399671007
+    ]
+  ],
+  "pcaVariance": [
+    0.25668747683581006,
+    0.2259908073029635
+  ],
+  "clusters": [
+    {
+      "id": 0,
+      "persona": "Low Footprint",
+      "strategy": "Modest Solar PV (1-2 kWp) or community tree planting for net-zero"
+    },
+    {
+      "id": 1,
+      "persona": "High Grid & Vehicle",
+      "strategy": "High-capacity rooftop Solar PV + EV / efficient mobility intervention"
+    },
+    {
+      "id": 2,
+      "persona": "High Firewood",
+      "strategy": "Priority clean-cooking transition (LPG/induction) + Solar PV & tree plantation"
+    },
+    {
+      "id": 3,
+      "persona": "Tree Offsetters",
+      "strategy": "High tree count; add targeted rooftop Solar PV to close remaining net debit"
+    },
+    {
+      "id": 4,
+      "persona": "Solar Adopters",
+      "strategy": "Benchmark adopters; maintain existing PV & minor top-up only if Net CO2 > 0"
+    }
+  ],
+  "evaluation": {
+    "silhouette": 0.3185,
+    "daviesBouldin": 1.0851,
+    "calinskiHarabasz": 59.0
+  }
+}

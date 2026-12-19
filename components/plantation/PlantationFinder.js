@@ -8,9 +8,12 @@ import nationalData from "@/data/plantation-organisations.json";
 import { isLocation } from "@/lib/geography";
 import LocationFields from "@/components/assess/LocationFields";
 import { saveProfile, useProfile } from "@/lib/profile";
+import { readCommunity } from "@/lib/report-store";
 import PlaceMap from "./PlaceMap";
 
 const RESULTS_KEY = "carbon-chain-results";
+// Opened from the village or city results: only places inside the chosen district are searched.
+const fromCommunityPage = () => new URLSearchParams(window.location.search).get("from") === "community";
 
 function PlaceCard({ place, active, onSelect, t }) {
   return (
@@ -42,11 +45,16 @@ export default function PlantationFinder() {
 
   // Back goes to the saved result in this tab, so nothing is calculated again.
   const [hasResults, setHasResults] = useState(false);
-  useEffect(() => setHasResults(Boolean(sessionStorage.getItem(RESULTS_KEY))), []);
+  // Arriving from the village or city results (?from=community): Back goes to those results instead.
+  const [fromCommunity, setFromCommunity] = useState(false);
+  useEffect(() => {
+    setHasResults(Boolean(sessionStorage.getItem(RESULTS_KEY)));
+    setFromCommunity(new URLSearchParams(window.location.search).get("from") === "community" && Boolean(readCommunity()?.data));
+  }, []);
 
   const search = (city, district, state) => {
     setState({ status: "loading" });
-    fetch(`/api/places?${new URLSearchParams({ city, district, state })}`)
+    fetch(`/api/places?${new URLSearchParams({ city, district, state, ...(fromCommunityPage() && { scope: "district" }) })}`)
       .then(async (r) => (r.ok ? r.json() : Promise.reject((await r.json().catch(() => ({}))).error)))
       .then((data) => setState({ status: "done", data }))
       .catch((error) => setState({ status: error === "not_found" ? "not_found" : "failed" }));
@@ -63,7 +71,9 @@ export default function PlantationFinder() {
   };
 
   const places = state.data?.places ?? [];
-  const back = hasResults
+  const back = fromCommunity
+    ? <Link href="/assess/community?results=1" data-back-results className={`${OUTLINE} min-h-11 px-5 text-sm`}>{t("Back to Results")}</Link>
+    : hasResults
     ? <Link href="/calculator?results=1" data-back-results className={`${OUTLINE} min-h-11 px-5 text-sm`}>{t("Back to Results")}</Link>
     : <Link href="/home" className={`${OUTLINE} min-h-11 px-5 text-sm`}>{t("Back to Home")}</Link>;
 
@@ -95,7 +105,9 @@ export default function PlantationFinder() {
         <div data-layout className={`grid gap-6 ${state.status === "done" ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start" : ""}`}>
           <div ref={list} data-list className="flex min-w-0 flex-col gap-4 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:pr-2">
             {state.status === "done" && (places.length === 0 ? (
-              <Notice tone="info"><span data-empty>{t("No mapped nurseries or plantation organisations were found within {km} km. OpenStreetMap does not map every nursery, so this does not mean there are none. The national organisations below may still help.", { km: state.data.radiusKm })}</span></Notice>
+              <Notice tone="info"><span data-empty>{state.data.scope === "district" && state.data.radiusKm === null
+                ? t("No mapped nurseries or plantation organisations were found in {district} district. OpenStreetMap does not map every nursery, so this does not mean there are none. The national organisations below may still help.", { district: state.data.district })
+                : t("No mapped nurseries or plantation organisations were found within {km} km. OpenStreetMap does not map every nursery, so this does not mean there are none. The national organisations below may still help.", { km: state.data.radiusKm })}</span></Notice>
             ) : (
               <>
                 <h2 className="font-heading text-xl font-bold text-forest">{t("Nurseries and organisations near you")}</h2>

@@ -252,7 +252,7 @@ check("results: gross = sum of the households (3530.53 + 300 × 1.02)", t.includ
 check("results: three strategy tabs, none open; one card after a click", (await js("document.querySelectorAll('[role=tab]').length")) === 3 && !t.includes("Remaining debit after this strategy"));
 await js("document.querySelector('[data-strategy=solarOnly]').click(); 1"); await sleep(300);
 check("results: Solar Only shows its card only", (await main()).includes("solar panels required") && !(await main()).includes("trees required in total"));
-check("results: incomplete-data notice", t.includes("Incomplete data."));
+check("results: no incomplete-data notice", !t.includes("Incomplete data."));
 check("results: locality comparison", t.includes("Comparison between localities") && t.includes("North") && t.includes("South"));
 check("results: rows not assessed listed", t.includes("Rows not assessed"));
 const dataResults = await main();
@@ -268,8 +268,8 @@ check("village: PDF downloaded with the chosen name", !!villagePdf && villagePdf
 if (villagePdf) writeFileSync(`${out}/village.pdf`, villagePdf);
 await closeReport();
 t = await main();
-check("village: Back to Results shows the same totals and strategy, without the file or household rows", (await url()) === "/assess/community" && t.includes("3,836.53") && !t.includes("SECRET") && t.includes("Household-wise rows are not kept") && (await js("document.querySelector('[data-strategy=combined]').getAttribute('aria-selected')")) === "true", t.slice(0, 300));
-check("no accounts or storage: nothing in localStorage/sessionStorage mentions households", await js("!JSON.stringify([localStorage, sessionStorage]).includes('SECRET') && Object.keys(localStorage).every(k => !/household|SECRET/i.test(localStorage[k]))"));
+check("village: Back to Results shows the same totals and strategy, with the household-wise rows kept on this device and no new upload", (await url()) === "/assess/community" && t.includes("3,836.53") && t.includes("SECRET-1") && !t.includes("Household-wise rows are not kept") && (await js("document.querySelector('[data-strategy=combined]').getAttribute('aria-selected')")) === "true", t.slice(0, 300));
+check("storage: household ids appear only in the one result kept on this device (localStorage carbon-chain-community-saved), never in sessionStorage or other keys", await js("!JSON.stringify(sessionStorage).includes('SECRET') && Object.keys(localStorage).every(k => k === 'carbon-chain-community-saved' || !/household|SECRET/i.test(localStorage[k]))"));
 check("no Back to Home at the bottom of community results", !(await js("[...document.querySelectorAll('main a')].some(a => a.textContent.trim() === 'Back to Home')")));
 // city report, and the preview in Gujarati and Hindi (same saved report, switched to a city)
 await js("(() => { const r = JSON.parse(sessionStorage.getItem('carbon-chain-report')); r.kind = 'city'; r.data.details.kind = 'city'; r.data.details.name = 'Rampura City'; sessionStorage.setItem('carbon-chain-report', JSON.stringify(r)); })(); 1");
