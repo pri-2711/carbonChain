@@ -11,6 +11,7 @@ import { saveProfile } from "@/lib/profile";
 import { readCommunity, readSavedCommunity, saveCommunity, saveReport, saveSavedCommunity } from "@/lib/report-store";
 import { periodOf } from "@/lib/period";
 import StrategyTabs from "@/components/results/StrategyTabs";
+import AlternativeFlow from "@/components/results/AlternativeFlow";
 import LocationFields from "./LocationFields";
 import ModelResults from "./ModelResults";
 import { FILE_ERRORS, ROW_ERRORS } from "./messages";
@@ -45,6 +46,7 @@ function ErrorTable({ errors }) {
 
 function Strategies({ strategies, debit, choice, onChoice: setChoice, onPlantation }) {
   const t = useT();
+  const [alt, setAlt] = useState(null); // the educational alternative whose flowchart is open; the strategy choice itself is untouched
   if (!strategies) return <p className="text-forest">{t("There is no remaining debit on these entries, so no further action is suggested.")}</p>;
   const { treesOnly, solarOnly, combined, panelWp } = strategies;
   const PER = t("kg CO₂e / 2 months");
@@ -85,8 +87,9 @@ function Strategies({ strategies, debit, choice, onChoice: setChoice, onPlantati
   };
   return (
     <div className="flex flex-col gap-4">
-      <StrategyTabs choice={choice} onChoose={setChoice} />
-      {choice && <div role="tabpanel">{cards[choice]}</div>}
+      <StrategyTabs choice={alt ? null : choice} onChoose={(k) => { setAlt(null); setChoice(k); }} alt={alt} onAlt={setAlt} />
+      {alt && <AlternativeFlow kind={alt} onClose={() => setAlt(null)} />}
+      {!alt && choice && <div role="tabpanel">{cards[choice]}</div>}
       <Link href="/plantation?from=community" data-plantation onClick={onPlantation}
         className="group flex items-center justify-between gap-4 rounded-3xl bg-forest px-6 py-5 text-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
         <span className="font-heading text-lg font-bold sm:text-xl">{t("Connect with Plantation Organisations & Nurseries")}</span>

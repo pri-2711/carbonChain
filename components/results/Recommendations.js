@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { useT } from "@/components/i18n/LanguageProvider";
 import Link from "next/link";
 import GroveScene from "@/components/art/GroveScene";
 import SolarScene from "@/components/art/SolarScene";
 import StrategyTabs from "./StrategyTabs";
+import AlternativeFlow from "./AlternativeFlow";
 import SpeciesPicker from "./SpeciesPicker";
 import { kg, kwpUp, num } from "./format";
 
@@ -111,6 +113,8 @@ function CombinedCard({ combined, debit, onPlan, remaining, picker }) {
 export default function Recommendations({ result, onPlan, choice = null, onChoice = () => {}, chosen = {}, onChosen }) {
   const t = useT();
   const rec = result.recommendations;
+  const [alt, setAlt] = useState(null); // the educational alternative whose flowchart is open; the strategy choice itself is untouched
+  const shown = alt ? null : choice;
   const picker = (strategy) => ({ initialChosen: chosen[strategy], onChosen });
   const remaining = (offset) => `${kg(Math.max(result.net - offset, 0))} ${t(PER)}`;
   const Remaining = ({ offset }) => <p className="text-[13px] text-muted">{t("Remaining debit after this strategy")}: <strong className="text-forest">{remaining(offset)}</strong></p>;
@@ -127,9 +131,10 @@ export default function Recommendations({ result, onPlan, choice = null, onChoic
           <p className="text-sm text-muted">
             {t("Choose a strategy to cover the remaining debit of {value}.", { value: <strong key="v" className="text-forest">{kg(result.net)} {t(PER)}</strong> })}
           </p>
-          <StrategyTabs choice={choice} onChoose={onChoice} ids />
+          <StrategyTabs choice={shown} onChoose={(k) => { setAlt(null); onChoice(k); }} ids alt={alt} onAlt={setAlt} />
+          {alt && <AlternativeFlow kind={alt} onClose={() => setAlt(null)} />}
 
-          <div role="tabpanel" id="panel-treesOnly" aria-labelledby="tab-treesOnly" hidden={choice !== "treesOnly"}>
+          <div role="tabpanel" id="panel-treesOnly" aria-labelledby="tab-treesOnly" hidden={shown !== "treesOnly"}>
             <Option Scene={GroveScene} tag={t("100% trees")} title={t("Trees Only")}
               footer={<><SpeciesPicker strategy="trees-only" debit={result.net} onPlan={onPlan} {...picker("trees-only")} /><PlantWith count={rec.treesOnly.count} strategy="treesOnly" /><Remaining offset={rec.treesOnly.sequestration} /></>}>
               <Stat value={num(rec.treesOnly.count)} label={t("trees required in total")} />
@@ -138,13 +143,13 @@ export default function Recommendations({ result, onPlan, choice = null, onChoic
               <Stat value={kg(rec.treesOnly.surplus)} label={t("surplus beyond the debit, kg CO₂e")} />
             </Option>
           </div>
-          <div role="tabpanel" id="panel-solarOnly" aria-labelledby="tab-solarOnly" hidden={choice !== "solarOnly"}>
+          <div role="tabpanel" id="panel-solarOnly" aria-labelledby="tab-solarOnly" hidden={shown !== "solarOnly"}>
             <Option Scene={SolarScene} tag={t("100% solar")} title={t("Solar Only")} note={t(solarNote(rec.solarOnly))} footer={<Remaining offset={rec.solarOnly.offset} />}>
               <SolarStats solar={rec.solarOnly} />
               <Stat value={kg(rec.solarOnly.surplus)} label={t("surplus beyond the debit, kg CO₂e")} />
             </Option>
           </div>
-          <div role="tabpanel" id="panel-combined" aria-labelledby="tab-combined" hidden={choice !== "combined"}>
+          <div role="tabpanel" id="panel-combined" aria-labelledby="tab-combined" hidden={shown !== "combined"}>
             <CombinedCard combined={rec.combined} debit={result.net} onPlan={onPlan} picker={picker} remaining={remaining(rec.combined.offset)} />
           </div>
 

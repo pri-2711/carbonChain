@@ -3122,5 +3122,49 @@
   "View saved results": {
     "gu": "સાચવેલા પરિણામો જુઓ",
     "hi": "सहेजे गए परिणाम देखें"
+  },
+  "Algae": {
+    "gu": "શેવાળ (Algae)",
+    "hi": "शैवाल (Algae)"
+  },
+  "Basalt": {
+    "gu": "બેસાલ્ટ (Basalt)",
+    "hi": "बेसाल्ट (Basalt)"
+  },
+  "Other alternatives": {
+    "gu": "અન્ય વિકલ્પો",
+    "hi": "अन्य विकल्प"
+  },
+  "Educational alternative": {
+    "gu": "શૈક્ષણિક વિકલ્પ",
+    "hi": "शैक्षिक विकल्प"
+  },
+  "Close flowchart": {
+    "gu": "ફ્લોચાર્ટ બંધ કરો",
+    "hi": "फ़्लोचार्ट बंद करें"
+  },
+  "Select any step to read its explanation, procedure and precautions.": {
+    "gu": "સમજૂતી, પ્રક્રિયા અને સાવચેતી વાંચવા કોઈ પણ પગલું પસંદ કરો.",
+    "hi": "व्याख्या, प्रक्रिया और सावधानियाँ पढ़ने के लिए कोई भी चरण चुनें।"
+  },
+  "Step {n} of {total}": {
+    "gu": "પગલું {n} / {total}",
+    "hi": "चरण {n} / {total}"
+  },
+  "Procedure": {
+    "gu": "પ્રક્રિયા",
+    "hi": "प्रक्रिया"
+  },
+  "Precautions": {
+    "gu": "સાવચેતીઓ",
+    "hi": "सावधानियाँ"
+  },
+  "Previous step": {
+    "gu": "પાછલું પગલું",
+    "hi": "पिछला चरण"
+  },
+  "Next step": {
+    "gu": "આગલું પગલું",
+    "hi": "अगला चरण"
   }
 }

@@ -147,6 +147,8 @@ check("strategies: Trees Only card has the species picker", (await (async () => 
 await shot("results.png");
 // plantation CTA
 check("CTA button-card is shown with an arrow", (await js("document.querySelector('a[data-plantation]')?.textContent.trim()")) === "Connect with Plantation Organisations & Nurseries→" && !(await main()).includes("Find plantation organisations to plant with"));
+await (await import("./alternatives-checks.mjs")).checkAlternatives({ js, sleep, check, label: "household", shot, send: b.send });
+await js("document.querySelector('[data-strategy=treesOnly]').click(); 1"); await sleep(300);
 const beforePreview = await main();
 await js("window.__printed = 0; 1");
 const rep0 = await openReport();

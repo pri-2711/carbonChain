@@ -106,6 +106,7 @@ await js("sessionStorage.clear(); 1");
 await b.send("Page.navigate", { url: base + "/assess/community?results=1" }); await sleep(2500);
 check("persistence: a refresh with a new tab (no session data) still restores them", (await js("document.querySelectorAll('[data-khoj-model] svg')[0]?.querySelectorAll('circle').length")) === 70);
 check("the saved copy is on this device only: localStorage, and no request carried the households", await js("!!localStorage.getItem('carbon-chain-community-saved')"));
+await (await import("./alternatives-checks.mjs")).checkAlternatives({ js, sleep, check, label: "village", shot, send: b.send });
 // phone width
 await b.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 800, deviceScaleFactor: 1, mobile: true }); await sleep(800);
 check("phone: no sideways scrolling of the page, charts fit the screen", await js("document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('[data-khoj-model] svg')].every(s => s.getBoundingClientRect().right <= innerWidth + 1)"));

@@ -1,0 +1,58 @@
+// Flat vector illustrations for the Algae and Basalt flowcharts: basic shapes, no gradients, a small neutral palette.
+// One scene per step. Text appears only as chemical symbols (CO₂, pH, HCO₃⁻), which read the same in every language.
+const C = { cream: "#F6F1E4", off: "#FBF8F0", sage: "#C9D6B8", olive: "#8A9A5B", char: "#3A3F3B", brown: "#8B6B4A", tan: "#D9C7A6", forest: "#286B4B", glass: "#E4ECE6", water: "#CFE0D8" };
+const S = { stroke: C.char, strokeWidth: 2.5, strokeLinejoin: "round", strokeLinecap: "round" };
+
+const Bottle = ({ x = 0, y = 0, s = 1, fill, level = 0.6, cap = C.forest, vent = false }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x="-12" y="-62" width="24" height="9" rx="3" fill={cap} {...S} />
+    {vent && <path d="M-6 -58h2M0 -58h2M6 -58h2" stroke={C.cream} strokeWidth="2" />}
+    <path d="M-9 -53h18l1 10c10 4 20 10 20 24v52a8 8 0 0 1-8 8H-22a8 8 0 0 1-8-8v-52c0-14 10-20 20-24z" fill={C.glass} {...S} />
+    {fill && <path d={`M-28 ${40 - 70 * level}h56v${70 * level - 3}a6 6 0 0 1-6 6h-44a6 6 0 0 1-6-6z`} fill={fill} />}
+  </g>
+);
+const Pump = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`}><rect width="50" height="28" rx="8" fill={C.char} /><circle cx="14" cy="14" r="4" fill={C.sage} /><path d="M32 8h12M32 14h12M32 20h12" stroke={C.cream} strokeWidth="2" strokeLinecap="round" /></g>
+);
+const Beaker = ({ x, y, fill }) => (
+  <g transform={`translate(${x} ${y})`}><path d="M0 0h34l-4 40a5 5 0 0 1-5 4H9a5 5 0 0 1-5-4z" fill={C.glass} {...S} />{fill && <path d="M2 14h30l-2 26a4 4 0 0 1-4 3H9a4 4 0 0 1-4-3z" fill={fill} />}</g>
+);
+const Bubbles = ({ pts }) => pts.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={C.off} opacity=".9" />);
+const Check = ({ x, y }) => <path d={`M${x} ${y}l5 5 10-11`} fill="none" stroke={C.forest} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />;
+const Lines = ({ x, y, w = 40, n = 3, gap = 14 }) => Array.from({ length: n }, (_, i) => <path key={i} d={`M${x} ${y + i * gap}h${w}`} stroke={C.olive} strokeWidth="3" strokeLinecap="round" />);
+const Rock = ({ x, y, s = 1, fill = C.char }) => <path transform={`translate(${x} ${y}) scale(${s})`} d="M0 30l8-24 22-8 20 10 8 22-12 14H12z" fill={fill} {...S} />;
+const Ground = () => <rect x="0" y="150" width="240" height="30" fill={C.tan} />;
+
+const SCENES = {
+  algae: {
+    1: () => (<><Ground /><Bottle x={85} y={140} s={0.9} /><Beaker x={20} y={106} fill={C.olive} /><Pump x={150} y={122} /><path d="M175 136c14 0 22 6 22 14" fill="none" stroke={C.char} strokeWidth="3" strokeLinecap="round" /><path d="M120 150a22 10 0 0 1 44 0z" fill={C.brown} /></>),
+    2: () => (<><rect x="150" y="24" width="14" height="40" fill={C.char} /><path d="M150 24h46v10h-34v8h-12z" fill={C.char} /><path d="M158 64v40" stroke={C.olive} strokeWidth="4" strokeLinecap="round" strokeDasharray="2 10" /><g transform="rotate(-35 100 110)"><Bottle x={100} y={150} s={0.9} /></g><circle cx="78" cy="118" r="14" fill={C.olive} /><path d="M50 160h140" stroke={C.tan} strokeWidth="6" strokeLinecap="round" /></>),
+    3: () => (<><Ground /><Bottle x={100} y={146} s={0.95} fill={C.water} level={0.6} /><Beaker x={30} y={30} fill={C.water} /><path d="M52 52l36 20" stroke={C.water} strokeWidth="5" strokeLinecap="round" /><path d="M160 50l22-6" stroke={C.char} strokeWidth="3" strokeLinecap="round" /><ellipse cx="156" cy="52" rx="9" ry="5" fill={C.char} /><path d="M160 60v14M168 62v12" stroke={C.brown} strokeWidth="3" strokeLinecap="round" strokeDasharray="1 7" /><path d="M150 150a22 10 0 0 1 44 0z" fill={C.brown} /></>),
+    4: () => (<><Ground /><Bottle x={110} y={146} s={0.95} fill={C.olive} level={0.5} /><g transform="rotate(-40 150 48)"><Beaker x={134} y={20} fill={C.olive} /></g><path d="M118 56v26" stroke={C.olive} strokeWidth="6" strokeLinecap="round" /><Bubbles pts={[[96, 126, 3], [112, 118, 4], [124, 132, 3]]} /></>),
+    5: () => (<><Ground /><Bottle x={80} y={146} s={1} fill={C.olive} level={0.62} vent /><Bubbles pts={[[68, 120, 4], [84, 108, 5], [96, 126, 3], [76, 134, 3], [90, 96, 3]]} /><path d="M80 80V30c0-12 12-18 30-18h40c14 0 20 10 20 24v96" fill="none" stroke={C.char} strokeWidth="3" strokeLinecap="round" /><Pump x={150} y={122} /></>),
+    6: () => (<><Ground /><path d="M30 70L120 30l90 40z" fill={C.brown} {...S} /><path d="M52 70v80M188 70v80" stroke={C.char} strokeWidth="5" strokeLinecap="round" /><circle cx="205" cy="26" r="12" fill={C.tan} /><Bottle x={110} y={146} s={0.8} fill={C.olive} level={0.6} vent /><path d="M158 150c-2-20 0-34 12-44M170 150c4-18 14-28 28-30" fill="none" stroke={C.forest} strokeWidth="4" strokeLinecap="round" /><ellipse cx="171" cy="104" rx="9" ry="6" fill={C.forest} /><ellipse cx="200" cy="118" rx="9" ry="6" fill={C.forest} /></>),
+    7: () => (<><Ground /><Bottle x={80} y={146} s={0.95} fill={C.olive} level={0.6} vent /><rect x="132" y="28" width="22" height="86" rx="11" fill={C.off} {...S} /><circle cx="143" cy="120" r="13" fill={C.off} {...S} /><circle cx="143" cy="120" r="6" fill={C.brown} /><rect x="140" y="58" width="6" height="56" fill={C.brown} /><path d="M160 44h8M160 62h8M160 80h8" stroke={C.char} strokeWidth="2.5" strokeLinecap="round" /><rect x="172" y="100" width="52" height="56" rx="6" fill={C.off} {...S} /><Check x={178} y={116} /><Check x={178} y={132} /><Check x={178} y={146} /><Lines x={198} y={114} w={20} n={3} gap={16} /></>),
+    8: () => (<><Ground /><rect x="24" y="34" width="84" height="112" rx="8" fill={C.off} {...S} /><Check x={36} y={62} /><Check x={36} y={92} /><Check x={36} y={122} /><Lines x={60} y={58} w={36} n={3} gap={30} /><path d="M150 70h10v-12h22v12h10a8 8 0 0 1 8 8v66a8 8 0 0 1-8 8h-42a8 8 0 0 1-8-8V78a8 8 0 0 1 8-8z" fill={C.off} {...S} /><path d="M170 124c-10-8-4-22 0-28 4 6 10 20 0 28z" fill={C.forest} /></>),
+  },
+  basalt: {
+    1: () => (<><Ground /><Rock x={20} y={98} s={1.3} /><Rock x={70} y={110} s={0.95} fill="#555B56" /><rect x="132" y="22" width="84" height="116" rx="6" fill={C.off} {...S} /><Check x={144} y={52} /><Check x={144} y={78} /><Check x={144} y={104} /><Lines x={166} y={48} w={38} n={3} gap={26} /><path d="M146 126h56" stroke={C.brown} strokeWidth="3" strokeLinecap="round" /></>),
+    2: () => (<><Ground /><path d="M30 30h80l-18 40H48z" fill={C.char} /><rect x="48" y="70" width="44" height="16" fill="#555B56" /><path d="M68 90v22M78 94v18" stroke={C.olive} strokeWidth="4" strokeLinecap="round" strokeDasharray="1 8" /><path d="M110 150l-6-52h58l-6 52z" fill={C.tan} {...S} /><path d="M112 98c4-8 40-8 44 0z" fill={C.char} /><path d="M180 150a28 16 0 0 1 56 0z" fill="#555B56" /></>),
+    3: () => (<><Ground /><rect x="24" y="30" width="62" height="92" rx="8" fill={C.off} {...S} /><rect x="36" y="42" width="38" height="24" rx="4" fill={C.sage} /><text x="55" y="60" fontSize="16" fontWeight="700" textAnchor="middle" fill={C.char} fontFamily="sans-serif">pH</text><circle cx="55" cy="90" r="9" fill={C.olive} /><path d="M110 40v52a9 9 0 0 0 18 0V40zM140 40v52a9 9 0 0 0 18 0V40zM170 40v52a9 9 0 0 0 18 0V40z" fill={C.glass} {...S} /><path d="M112 70h14v20a7 7 0 0 1-14 0zM142 60h14v30a7 7 0 0 1-14 0zM172 76h14v14a7 7 0 0 1-14 0z" fill={C.olive} /><rect x="108" y="124" width="52" height="26" rx="5" fill={C.brown} {...S} /><rect x="168" y="124" width="52" height="26" rx="5" fill="#8C918B" {...S} /></>),
+    4: () => (<><rect y="110" width="240" height="70" fill={C.tan} /><path d="M0 128h240M0 148h240M0 168h240" stroke={C.brown} strokeWidth="3" opacity=".5" /><rect x="40" y="52" width="70" height="30" rx="6" fill={C.olive} {...S} /><rect x="110" y="36" width="42" height="46" rx="6" fill={C.sage} {...S} /><path d="M86 52V38h28" fill="none" stroke={C.char} strokeWidth="3" /><circle cx="130" cy="98" r="22" fill={C.char} /><circle cx="130" cy="98" r="9" fill={C.cream} /><circle cx="60" cy="102" r="14" fill={C.char} /><path d="M20 112l-12 18M26 116l-14 20M32 118l-12 26" stroke={C.off} strokeWidth="5" strokeLinecap="round" /><path d="M30 120h64" stroke={C.off} strokeWidth="5" strokeLinecap="round" strokeDasharray="2 9" /></>),
+    5: () => (<><rect y="90" width="240" height="90" fill={C.tan} /><rect y="90" width="240" height="14" fill={C.brown} opacity=".6" /><path d="M40 90c0-14 4-24 10-30M44 80c-8-2-12-8-12-14M150 90c0-14-4-24-10-30M120 90c0-16 4-26 8-34" fill="none" stroke={C.forest} strokeWidth="4" strokeLinecap="round" /><Rock x={22} y={120} s={0.85} /><path d="M130 22c0-10 14-14 22-8 6-6 20-2 20 8 6 2 6 14-4 14h-48c-10 0-10-12 10-14z" fill={C.glass} {...S} /><path d="M142 52v8M158 54v8M174 52v8" stroke={C.olive} strokeWidth="3" strokeLinecap="round" /><circle cx="176" cy="116" r="24" fill={C.water} {...S} /><text x="176" y="121" fontSize="14" fontWeight="700" textAnchor="middle" fill={C.char} fontFamily="sans-serif">CO₂</text><path d="M92 136l34-8" stroke={C.char} strokeWidth="3" strokeLinecap="round" /><path d="M120 122l8 6-8 6" fill="none" stroke={C.char} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></>),
+    6: () => (<><rect y="20" width="240" height="90" fill={C.tan} /><rect y="110" width="240" height="60" fill={C.water} /><path d="M0 130c30-10 50 10 80 0s50 10 80 0 50 10 80 0" fill="none" stroke={C.off} strokeWidth="3" /><path d="M50 36v40M92 36v40M134 36v40" stroke={C.forest} strokeWidth="4" strokeLinecap="round" /><path d="M42 68l8 10 8-10M84 68l8 10 8-10M126 68l8 10 8-10" fill="none" stroke={C.forest} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /><Rock x={160} y={50} s={0.5} /><Rock x={18} y={80} s={0.4} /><text x="180" y="146" fontSize="16" fontWeight="700" textAnchor="middle" fill={C.char} fontFamily="sans-serif">HCO₃⁻</text><path d="M20 152h40M52 146l8 6-8 6" fill="none" stroke={C.char} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></>),
+    7: () => (<><rect y="110" width="240" height="70" fill={C.tan} /><path d="M120 40v140" stroke={C.char} strokeWidth="3" strokeDasharray="6 6" /><rect x="40" y="42" width="56" height="24" rx="4" fill={C.off} {...S} /><Check x={56} y={50} /><rect x="144" y="42" width="56" height="24" rx="4" fill={C.off} {...S} /><path d="M160 54h24" stroke={C.char} strokeWidth="3" strokeLinecap="round" /><path d="M68 66v36M172 66v36" stroke={C.char} strokeWidth="3" /><path d="M36 150c0-18 4-30 10-38M56 150c0-14 4-26 12-34M76 150c0-18-2-30-8-38M150 150c0-8 2-14 6-20M176 150c0-8 2-14 6-20" fill="none" stroke={C.forest} strokeWidth="4" strokeLinecap="round" /><circle cx="100" cy="132" r="9" fill={C.brown} /><path d="M92 138l-14 12" stroke={C.char} strokeWidth="3" strokeLinecap="round" /></>),
+    8: () => (<><Ground /><rect x="56" y="18" width="92" height="124" rx="8" fill={C.off} {...S} /><rect x="86" y="10" width="32" height="14" rx="5" fill={C.char} /><Check x={68} y={44} /><Check x={68} y={68} /><Check x={68} y={92} /><Lines x={92} y={40} w={44} n={3} gap={24} /><path d="M66 120h72" stroke={C.char} strokeWidth="3" strokeLinecap="round" /><path d="M72 130h24" stroke={C.forest} strokeWidth="5" strokeLinecap="round" /><rect x="156" y="108" width="52" height="30" rx="4" fill={C.brown} {...S} /><rect x="208" y="118" width="20" height="20" rx="3" fill={C.olive} {...S} /><circle cx="172" cy="142" r="9" fill={C.char} /><circle cx="214" cy="142" r="9" fill={C.char} /><path d="M160 108l10-12h28l10 12z" fill={C.char} /></>),
+  },
+};
+
+export default function StepArt({ kind, id, className = "" }) {
+  const Scene = SCENES[kind]?.[id];
+  if (!Scene) return null;
+  return (
+    <svg viewBox="0 0 240 180" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet" className={`block ${className}`}>
+      <rect width="240" height="180" fill={C.cream} />
+      <Scene />
+    </svg>
+  );
+}
