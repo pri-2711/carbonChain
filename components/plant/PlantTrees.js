@@ -19,7 +19,7 @@ export function dateText(iso, locale) {
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-function Organisations({ target, strategy }) {
+function Organisations({ target, strategy, returnTo }) {
   const t = useT();
   const [filter, setFilter] = useState("all");
   const shown = new Set(filterOrganisations(filter).map((o) => o.id));
@@ -114,7 +114,7 @@ export default function PlantTrees() {
             className={`min-h-11 cursor-pointer rounded-full border-[1.5px] px-6 text-[15px] font-semibold ${tab === id ? "border-forest bg-forest text-white" : "border-[#C5D6CB] bg-surface text-forest"}`}>{t(label)}</button>
         ))}
       </div>
-      {tab === "orgs" ? <Organisations target={target} /> : <Drives />}
+      {tab === "orgs" ? <Organisations target={target} returnTo={returnTo} /> : <Drives />}
     </PageShell>
   );
 }
