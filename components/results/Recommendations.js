@@ -76,7 +76,7 @@ function Half({ Scene, title, note, footer, children }) {
 // Opens the plant-with-an-organisation page with the established-tree requirement already worked out by the strategy.
 function PlantWith({ count, strategy }) {
   const t = useT();
-  return <Link href={`/plant-trees?trees=${count}&strategy=${strategy}`} data-plant-with className="inline-flex min-h-11 items-center justify-center self-start rounded-full border-[1.5px] border-primary bg-surface px-5 text-sm font-semibold text-primary">{t("Plant with an organisation")}</Link>;
+  return <Link href={`/plant-trees?trees=${count}&strategy=${strategy}&returnTo=%2Fcalculator%3Fresults%3D1`} data-plant-with className="inline-flex min-h-11 items-center justify-center self-start rounded-full border-[1.5px] border-primary bg-surface px-5 text-sm font-semibold text-primary">{t("Plant with an organisation")}</Link>;
 }
 
 function CombinedCard({ combined, debit, onPlan, remaining, picker }) {

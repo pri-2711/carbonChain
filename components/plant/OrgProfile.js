@@ -23,7 +23,10 @@ export default function OrgProfile() {
   const t = useT();
   const query = useQuery();
   const [writing, setWriting] = useState(false);
-  const back = <Link href="/plant-trees" className={`${OUTLINE} min-h-11 px-5 text-sm`}>{t("Back to organisations")}</Link>;
+  const returnTo = query?.get("returnTo") === "/calculator?results=1" ? "/calculator?results=1" : null;
+  const back = returnTo
+    ? <Link href={returnTo} data-back-results className={`${OUTLINE} min-h-11 px-5 text-sm`}>{t("Back to Results")}</Link>
+    : <Link href="/plant-trees" className={`${OUTLINE} min-h-11 px-5 text-sm`}>{t("Back to organisations")}</Link>;
   if (!query) return <PageShell title={t("Plant trees with an organisation")} action={back}><p role="status" className="text-muted">{t("Loading…")}</p></PageShell>;
   const org = orgById(query.get("id"));
   if (!org) {

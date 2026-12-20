@@ -6,7 +6,7 @@ import { CARD } from "@/components/assess/ui";
 import { TAG_LABELS } from "@/lib/drives";
 
 // Organisation facts are shown in English, as on the plantation page (names and addresses are not translated).
-export default function OrgCard({ org }) {
+export default function OrgCard({ org, returnTo = null }) {
   const t = useT();
   return (
     <article data-org={org.id} className={`${CARD} flex flex-col gap-3 p-5 break-words`}>
@@ -23,7 +23,7 @@ export default function OrgCard({ org }) {
         {org.tags.map((tag) => <li key={tag} data-tag={tag} className="rounded-full bg-[#EAF3E3] px-3 py-1 text-xs font-semibold text-forest">{t(TAG_LABELS[tag])}</li>)}
         {org.tags.length === 0 && <li className="text-xs text-muted">{t("No offering is recorded yet.")}</li>}
       </ul>
-      <Link href={`/plant-trees/organisation?id=${org.id}`} data-open-org className="mt-auto inline-flex min-h-10 items-center justify-center self-start rounded-full bg-forest px-5 text-sm font-semibold text-white">{t("View profile")}</Link>
+      <Link href={`/plant-trees/organisation?id=${org.id}${returnTo ? `&returnTo=${encodeURIComponent(returnTo)}` : ""}`} data-open-org className="mt-auto inline-flex min-h-10 items-center justify-center self-start rounded-full bg-forest px-5 text-sm font-semibold text-white">{t("View profile")}</Link>
     </article>
   );
 }

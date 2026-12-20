@@ -112,7 +112,7 @@ function Results({ data, onEdit, onAgain, initialChoice = null }) {
   // The full result, with household-wise rows and chart points, stays on this device so it is there after leaving or refreshing.
   useEffect(() => { saveSavedCommunity({ data: { ...data, errors: data.errors.map(({ value, ...rest }) => rest) }, choice }); }, [data, choice]);
   useEffect(() => saveCommunity({ data: { ...data, rows: [], errors: data.errors.map(({ value, ...rest }) => rest), rowsHidden: data.rows.length > 0 || data.rowsHidden, model: stripPoints(data.model) }, choice }), [data, choice]);
-  const preview = () => { saveReport({ kind: data.details.kind === "city" ? "city" : "village", data: { ...data, rows: [], errors: data.errors.map(({ value, ...rest }) => rest), model: stripPoints(data.model) }, strategy: choice }); /* the report holds totals only */ router.push("/report"); };
+  const preview = () => { saveReport({ kind: data.details.kind === "city" ? "city" : "village", data: { ...data, rows: [], errors: data.errors.map(({ value, ...rest }) => rest) }, strategy: choice }); router.push("/report"); };
   const { totals, averages } = data;
   const unit = t("kg CO₂e");
   const percent = totals.progress === null ? null : Math.floor(totals.progress * 100);

@@ -61,7 +61,7 @@ const linear = (lo, hi, from, to) => { const f = (v) => from + ((v - lo) / (hi -
 
 function ChartCard({ title, label, note, children }) {
   return (
-    <section className={`${CARD} flex flex-col gap-3`}>
+    <section className={`${CARD} flex flex-col gap-3`} style={{ breakInside: "avoid" }}>
       <h3 className="font-heading text-lg font-bold text-forest">{title}</h3>
       <svg viewBox="0 0 760 460" role="img" aria-label={label} className="h-auto w-full" fontFamily="inherit">{children}</svg>
       {note}

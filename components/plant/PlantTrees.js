@@ -42,7 +42,7 @@ function Organisations({ target, strategy }) {
         return (
           <section key={g.id} data-group={g.id} className="flex flex-col gap-3">
             <h2 className="font-heading text-xl font-bold text-forest">{t(g.title)}</h2>
-            <div className="grid gap-4 md:grid-cols-2">{orgs.map((o) => <OrgCard key={o.id} org={o} />)}</div>
+            <div className="grid gap-4 md:grid-cols-2">{orgs.map((o) => <OrgCard key={o.id} org={o} returnTo={returnTo} />)}</div>
           </section>
         );
       })}
@@ -103,9 +103,11 @@ export default function PlantTrees() {
   const [tab, setTab] = useState("orgs");
   useEffect(() => { if (query?.get("tab") === "drives") setTab("drives"); }, [query]);
   const target = parseTreeTarget(query?.get("trees"));
+  const returnTo = query?.get("returnTo") === "/calculator?results=1" ? "/calculator?results=1" : null;
   const tabs = [["orgs", "Organisations"], ["drives", "My Plantation Drives"]];
   return (
-    <PageShell title={t("Plant trees with an organisation")} intro={t("Discover organisations, participate in plantation drives, and keep track of the trees you plant.")}>
+    <PageShell title={t("Plant trees with an organisation")} intro={t("Discover organisations, participate in plantation drives, and keep track of the trees you plant.")}
+      action={returnTo ? <Link href={returnTo} data-back-results className={`${OUTLINE} min-h-11 px-5 text-sm`}>{t("Back to Results")}</Link> : undefined}>
       <div role="tablist" aria-label={t("Plant trees with an organisation")} className="flex flex-wrap gap-2">
         {tabs.map(([id, label]) => (
           <button key={id} type="button" role="tab" id={`tab-${id}`} data-tab={id} aria-selected={tab === id} onClick={() => setTab(id)}

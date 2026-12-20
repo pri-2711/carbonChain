@@ -5,6 +5,7 @@ import { kg, kwpUp, num } from "@/components/results/format";
 import { periodLabel } from "@/lib/period";
 import { ROW_ERRORS } from "./messages";
 import { CATEGORY_LABELS, useLocale } from "./ui";
+import ModelResults from "./ModelResults";
 
 function Block({ title, head, rows, children }) {
   return (
@@ -73,6 +74,8 @@ export default function CommunityReport({ data, strategy = null }) {
       ]} />
 
       <Block title={t("Emissions by category")} head={[t("Source"), unit]} rows={Object.entries(totals.categories).map(([k, v]) => [t(CATEGORY_LABELS[k]), kg(v)])} />
+
+      {data.model && <section className="mt-5" style={{ breakBefore: "page" }}><ModelResults model={data.model} pointsHidden={data.model.pointsHidden} /></section>}
 
       {data.localities.length > 1 || data.localities[0]?.name ? (
         <Block title={t("Comparison between localities")} head={[t("Locality"), t("Households"), t("Total emissions"), t("Total reduction"), t("Remaining emissions")]}
