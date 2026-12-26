@@ -33,9 +33,20 @@ test("result states depend on what was typed", () => {
   assert.deepEqual([offsetsOnly.net, offsetsOnly.progress, offsetsOnly.recommendations], [null, null, null]);
 });
 
-test("a surplus is reported as 0, never negative", () => {
+test("a household surplus retains its negative net debit", () => {
   const r = calc({ kwh: "10", panels: "20", wp: "0.25" });
-  assert.deepEqual([r.net, r.status, r.recommendations], [0, "net-negative", null]);
+  assert.deepEqual([f(r.net), r.status, r.recommendations], ["-1213.80", "net-negative", null]);
+});
+
+test("household net debit preserves positive, zero and negative signed results", () => {
+  const factors = { kwh: 1, png: 1, lpg: 1, wood: 1, petrol: 1, diesel: 1, cng: 1, solar_yield: 1, period_months: 1, tree: 1 };
+  const result = (wp, trees) => calculate({ kwh: "1000", panels: "1", wp: String(wp), trees: String(trees) }, factors);
+  const positive = result(700, 200);
+  const zero = result(700, 300);
+  const negative = result(800, 300);
+  assert.deepEqual([positive.net, positive.status], [100, "debit"]);
+  assert.deepEqual([zero.net, zero.status], [0, "net-zero"]);
+  assert.deepEqual([negative.net, negative.status], [-100, "net-negative"]);
 });
 
 test("LPG is entered as cylinders of 14.2 kg", () => {

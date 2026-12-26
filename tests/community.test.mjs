@@ -110,7 +110,7 @@ test("community totals: each household is calculated alone, then added; averages
   assert.equal(f(a.totals.gross), f(own.reduce((n, x) => n + x.gross, 0)));
   assert.equal(f(a.totals.solar), f(own[1].sequestration.solar));
   assert.equal(f(a.totals.trees), "25.00");
-  assert.equal(f(a.totals.net), f(Math.max(a.totals.gross - a.totals.sequestration, 0)));
+  assert.equal(f(a.totals.net), f(a.totals.gross - a.totals.sequestration));
   assert.equal(f(a.averages.gross), f(a.totals.gross / 3));
   assert.equal(f(a.averages.net), f(a.totals.net / 3));
   assert.deepEqual(a.localities.map((l) => [l.name, l.households]), [["North", 2], ["South", 1]]);
@@ -139,11 +139,36 @@ test("community strategies: trees, solar and combined, using the household formu
   assert.equal(strategies(0, FACTORS), null);
 });
 
-test("a community with enough offset reports Net Zero and no strategies", () => {
+test("a community with enough offset reports its negative net and no strategies", () => {
   const a = assess([{ id: "A", locality: "", inputs: { kwh: "10", panels: "20" }, blanks: [] }], FACTORS);
   assert.equal(a.totals.netZero, true);
-  assert.equal(a.totals.net, 0);
+  assert.equal(a.totals.net, -1703.4);
   assert.equal(a.strategies, null);
+});
+
+test("village and city net debit, localities, household rows and averages preserve signed results", () => {
+  const factors = { kwh: 1, png: 1, lpg: 1, wood: 1, petrol: 1, diesel: 1, cng: 1, solar_yield: 1, period_months: 1, tree: 1 };
+  const assessNet = (wp, trees) => assess([{
+    id: "A", locality: "Ward 1", inputs: { kwh: "1000", panels: "1", wp: String(wp * 1000), trees: String(trees) }, blanks: [],
+  }], factors);
+  for (const [wp, trees, expected] of [[700, 200, 100], [700, 300, 0], [800, 300, -100]]) {
+    const result = assessNet(wp, trees);
+    assert.equal(result.totals.net, expected);
+    assert.equal(result.averages.net, expected);
+    assert.equal(result.localities[0].net, expected);
+    assert.equal(result.rows[0].net, expected);
+  }
+});
+
+test("generic village aggregation retains a negative community net debit", () => {
+  const factors = { kwh: 1, png: 1, lpg: 1, wood: 1, petrol: 1, diesel: 1, cng: 1, solar_yield: 1, period_months: 1, tree: 1 };
+  const result = groupRows([{
+    villageId: "v", villageName: "Village", localityId: "l", localityName: "Ward 1", hasHousehold: true,
+    inputs: { kwh: "1000", panels: "1", wp: "800000", trees: "300" },
+  }], factors);
+  assert.equal(result.total.net, -100);
+  assert.equal(result.villages[0].net, -100);
+  assert.equal(result.localities[0].net, -100);
 });
 
 test("organisations: every entry has a source and at least one way to make contact", () => {

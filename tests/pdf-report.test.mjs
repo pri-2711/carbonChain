@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { cleanFilename, defaultFilename, pdfFilename } from "../lib/filename.js";
 import { planPages } from "../lib/pdf-pages.js";
+import { kg } from "../components/results/format.js";
+
+test("signed net debit keeps its minus sign in report and result formatting", () => {
+  assert.equal(kg(-100), "-100.00");
+});
 
 test("file names: .pdf is added once, spaces become underscores", () => {
   assert.equal(pdfFilename("My Report"), "My_Report.pdf");
